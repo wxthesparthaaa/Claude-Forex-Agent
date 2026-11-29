@@ -1,0 +1,71 @@
+ENGINE v2 RERUN, 2026-11-29. Mean over each script's cells of the pooled gross / net R per trade; legacy = old engine (ENGINE_LEGACY=1, includes the TP1-credit fix of 2026-11-27), opt = gap-aware stops with the OPTIMISTIC same-candle order, v2 = new default (pessimistic same-candle order, gap-aware stops, RSI exits at the next open). YES / PROF = number of cells with a gross-edge / profitable verdict. 'no parsed cells' = the script prints a different format (see its output).
+
+script                             mode    cells trades(med) gross mean       gross range  net mean         net range  bestp YES PROF err
+breakout_fib                       legacy      3          84     -0.009  -0.323.. +0.148    -0.138  -0.442.. +0.035  0.039   0    0   no
+breakout_fib                       v2          3          84     -0.033  -0.329.. +0.140    -0.159  -0.460.. +0.019  0.125   0    0   no
+breakout_m5                        legacy      4        3686     -0.083  -0.099.. -0.066    -0.308  -0.339.. -0.280  0.952   0    0   no
+breakout_m5                        opt         4        3686     -0.084  -0.101.. -0.067    -0.316  -0.350.. -0.285  0.956   0    0   no
+breakout_m5                        v2          4        3694     -0.099  -0.114.. -0.082    -0.335  -0.364.. -0.309  0.982   0    0   no
+breakout_rsi_addendum              legacy      2         938     +0.040  +0.014.. +0.066    -0.084  -0.124.. -0.045  0.148   0    0   no
+breakout_rsi_addendum              opt         2         938     +0.040  +0.014.. +0.066    -0.086  -0.127.. -0.046  0.150   0    0   no
+breakout_rsi_addendum              v2          2         943     +0.024  -0.002.. +0.050    -0.104  -0.145.. -0.063  0.212   0    0   no
+breakout_strict_fib_rr             legacy     10         391     -0.091  -0.431.. +0.092    -0.201  -0.576.. -0.032  0.108   0    0   no
+breakout_strict_fib_rr             v2         11         391     -0.175  -1.000.. +0.091    -0.276  -1.000.. -0.035  0.109   0    0   no
+breakout_swing                     legacy      4        3086     -0.021  -0.025.. -0.018    -0.156  -0.179.. -0.134  0.713   0    0   no
+breakout_swing                     opt         4        3086     -0.023  -0.028.. -0.020    -0.159  -0.183.. -0.137  0.737   0    0   no
+breakout_swing                     v2          4        3089     -0.058  -0.066.. -0.051    -0.193  -0.212.. -0.177  0.971   0    0   no
+breakout_timeframes                legacy     12         276     -0.060  -0.241.. +0.083    -0.148  -0.297.. +0.008  0.142   0    0   no
+breakout_timeframes                opt        12         276     -0.061  -0.242.. +0.083    -0.149  -0.299.. +0.008  0.142   0    0   no
+breakout_timeframes                v2         12         276     -0.061  -0.242.. +0.083    -0.149  -0.299.. +0.008  0.142   0    0   no
+breakout_untried                   legacy     12         833     +0.101  +0.029.. +0.174    -0.031  -0.131.. +0.064  0.003   0    0   no
+breakout_untried                   v2         12         833     +0.101  +0.028.. +0.174    -0.032  -0.133.. +0.064  0.003   0    0   no
+confirmations                      legacy     20        1425     +0.004  -0.106.. +0.093    -0.065  -0.203.. +0.053  0.096   0    0   no
+confirmations                      v2         20        1425     +0.004  -0.106.. +0.093    -0.065  -0.203.. +0.053  0.096   0    0   no
+double_touch                       legacy      3       25145     +0.012  +0.008.. +0.018    -0.295  -0.301.. -0.290  0.144   0    0   no
+double_touch                       opt         3       25145     +0.012  +0.008.. +0.017    -0.299  -0.305.. -0.294  0.149   0    0   no
+double_touch                       v2          3       25157     +0.008  -0.002.. +0.017    -0.303  -0.309.. -0.294  0.149   0    0   no
+double_touch_bounce                legacy     12       11054     -0.005  -0.029.. +0.020    -0.248  -0.309.. -0.188  0.026   0    0   no
+double_touch_bounce                opt        12       11054     -0.006  -0.030.. +0.018    -0.250  -0.312.. -0.190  0.034   0    0   no
+double_touch_bounce                v2         12       11074     -0.070  -0.098.. -0.044    -0.296  -0.380.. -0.226  1.000   0    0   no
+double_touch_candle                legacy      6        6145     -0.005  -0.023.. +0.020    -0.231  -0.308.. -0.177  0.026   0    0   no
+double_touch_candle                opt         6        6145     -0.006  -0.024.. +0.018    -0.234  -0.311.. -0.180  0.034   0    0   no
+double_touch_candle                v2          6        6148     -0.062  -0.087.. -0.043    -0.277  -0.370.. -0.210  0.993   0    0   no
+double_touch_filters               legacy     14       10753     +0.006  -0.013.. +0.023    -0.246  -0.359.. -0.165  0.017   0    0   no
+double_touch_filters               opt        14       10753     +0.005  -0.014.. +0.022    -0.249  -0.364.. -0.166  0.024   0    0   no
+double_touch_filters               v2         14       10760     -0.057  -0.081.. -0.038    -0.294  -0.414.. -0.212  0.997   0    0   no
+double_touch_indices               legacy      8        2722     -0.047  -0.080.. -0.010    -0.147  -0.191.. -0.107  0.676   0    0   no
+double_touch_indices               v2          8        2727     -0.101  -0.143.. -0.070    -0.198  -0.253.. -0.150  1.000   0    0   no
+double_touch_indices_open          legacy      -   (no parsed cells; lines 125; error False)
+double_touch_indices_open          v2          -   (no parsed cells; lines 125; error False)
+double_touch_intl                  legacy      4       14026     -0.040  -0.064.. -0.026    -0.267  -0.346.. -0.199  0.992   0    0   no
+double_touch_intl                  v2          4       14026     -0.045  -0.072.. -0.029    -0.279  -0.366.. -0.204  0.997   0    0   no
+double_touch_stops_hours           legacy      9        2657     +0.016  -0.015.. +0.046    -0.188  -0.338.. -0.092  0.133   0    0   no
+double_touch_stops_hours           opt         9        2657     +0.016  -0.016.. +0.046    -0.189  -0.341.. -0.092  0.133   0    0   no
+double_touch_stops_hours           v2          9        2657     -0.010  -0.031.. +0.036    -0.209  -0.367.. -0.103  0.286   0    0   no
+double_touch_targets               legacy      3       15063     +0.019  +0.014.. +0.026    -0.340  -0.347.. -0.336  0.065   0    0   no
+double_touch_targets               opt         3       15063     +0.019  +0.014.. +0.026    -0.343  -0.350.. -0.339  0.065   0    0   no
+double_touch_targets               v2          3       15063     +0.004  -0.030.. +0.026    -0.352  -0.367.. -0.339  0.065   0    0   no
+fib_inside                         legacy      3        8484     -0.011  -0.015.. -0.008    -0.103  -0.106.. -0.101  0.806   0    0   no
+fib_inside                         opt         3        8484     -0.011  -0.015.. -0.009    -0.104  -0.107.. -0.101  0.807   0    0   no
+fib_inside                         v2          3        8502     -0.023  -0.044.. -0.010    -0.116  -0.140.. -0.101  0.807   0    0   no
+fib_inside_srstop                  legacy      6        1716     -0.035  -0.100.. +0.012    -0.205  -0.251.. -0.162  0.311   0    0   no
+fib_inside_srstop                  opt         6        1716     -0.035  -0.100.. +0.011    -0.210  -0.261.. -0.163  0.316   0    0   no
+fib_inside_srstop                  v2          6        1716     -0.042  -0.100.. +0.011    -0.215  -0.261.. -0.163  0.316   0    0   no
+parallel_channel_fib               legacy     20         759     -0.020  -0.246.. +0.134    -0.195  -0.439.. -0.035  0.033   0    0   no
+parallel_channel_fib               v2         20         759     -0.020  -0.246.. +0.134    -0.195  -0.439.. -0.035  0.033   0    0   no
+parallel_channel_tf                legacy     15        1040     +0.054  -0.073.. +0.322    -0.127  -0.294.. +0.194  0.027   0    0   no
+parallel_channel_tf                v2         15        1040     +0.054  -0.073.. +0.322    -0.127  -0.294.. +0.194  0.027   0    0   no
+rsi_bands_hours                    legacy     16        7989     +0.067  -0.027.. +0.254    -0.070  -0.256.. +0.188  0.000   4    2   no
+rsi_bands_hours                    v2         16        7988     +0.068  -0.026.. +0.254    -0.070  -0.256.. +0.188  0.000   4    2   no
+rsi_channel_bounce                 legacy     12        3270     -0.004  -0.022.. +0.015    -0.091  -0.128.. -0.060  0.291   0    0   no
+rsi_channel_bounce                 v2         12        3263     -0.004  -0.021.. +0.015    -0.091  -0.128.. -0.061  0.290   0    0   no
+rsi_channel_setup1_relaxed         legacy      8         500     +0.022  +0.004.. +0.056    -0.009  -0.028.. +0.025  0.012   0    0   no
+rsi_channel_setup1_relaxed         v2          8         500     +0.023  +0.005.. +0.057    -0.009  -0.028.. +0.025  0.012   0    0   no
+rsi_channel_setups                 legacy     12        1500     +0.022  +0.002.. +0.061    -0.005  -0.026.. +0.031  0.012   0    0   no
+rsi_channel_setups                 v2         12        1500     +0.022  +0.002.. +0.061    -0.006  -0.027.. +0.031  0.011   0    0   no
+rsi_open_costs                     legacy      -   (no parsed cells; lines 34; error False)
+rsi_open_costs                     v2          -   (no parsed cells; lines 34; error False)
+rsi_open_improve                   legacy      -   (no parsed cells; lines 53; error False)
+rsi_open_improve                   v2          -   (no parsed cells; lines 53; error False)
+rsi_open_risk                      legacy      -   (no parsed cells; lines 64; error False)
+rsi_open_risk                      v2          -   (no parsed cells; lines 64; error False)
