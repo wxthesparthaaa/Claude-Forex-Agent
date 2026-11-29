@@ -1,5 +1,7 @@
 # Research index: everything already tested (read this BEFORE proposing an idea)
 
+How the tests are run (data, simulation, statistics, decision rules, validation, known defects): see `METHODOLOGY.md`. This file only lists verdicts.
+
 Compact verdict list so neither the daily cloud routine nor an interactive session repeats work. Details, numbers and scripts are in `DEVELOPMENT_LOG.md`
 (search by the family name) and `scripts/research_*`. Updated 2026-11-27. Standard verdict language: RULED OUT = failed the pre-registered bar; WEAK = positive but not
 significant / too rare; REAL-BUT-GONE = a genuine edge that no longer exists. Nothing has passed the strict shipping bar (EVIDENCE_BAR.md) or the practice-trial bar.
