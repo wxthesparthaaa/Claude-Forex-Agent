@@ -25,6 +25,7 @@ import sys
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(__file__))
+import engine_exits as ENG  # noqa: E402
 import research_channel_breakout_backtest_2026_11_27 as BT  # noqa: E402
 
 V2, PC, E, V = BT.V2, BT.PC, BT.E, BT.V
@@ -71,13 +72,13 @@ def selftest(raws):
         rg = np.random.default_rng(seed)
         n = len(tt0)
         K = 20
-        steps = rg.normal(0, sig / math.sqrt(K), (n, K))
+        steps = rg.normal(ENG.null_log_mean(sig, K), sig / math.sqrt(K), (n, K))
         path = 1.1 * np.exp(np.cumsum(steps.reshape(-1)).reshape(n, K))
         cl = path[:, -1]
         op = np.concatenate([[1.1], cl[:-1]])
         syn = {"t": tt0, "vol": d["vol"]}
         for side in ("bid", "ask"):
-            syn[f"{side}_o"], syn[f"{side}_c"], syn[f"{side}_h"], syn[f"{side}_l"] = op, cl, path.max(axis=1), path.min(axis=1)
+            syn[f"{side}_o"], syn[f"{side}_c"], syn[f"{side}_h"], syn[f"{side}_l"] = op, cl, *ENG.with_open_extrema(op, path.max(axis=1), path.min(axis=1))
         Sy = find(syn)
         allrows += BT.select({"SYN": Sy}, {"SYN": BT.simulate_pair(Sy, syn, 0)}, False, False)
         del path, steps

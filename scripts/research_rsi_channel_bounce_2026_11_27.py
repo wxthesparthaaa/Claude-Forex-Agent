@@ -18,6 +18,7 @@ import sys
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(__file__))
+import engine_exits as ENG  # noqa: E402
 import research_rsi_channel_setups_2026_11_27 as R  # noqa: E402
 
 E, PC, V = R.E, R.PC, R.V
@@ -81,7 +82,7 @@ def simulate(S, sigs, hi_line, lo_line, exit_mode, rawm, delay=0):
                 if r[q] >= hi_line:
                     reached = True
                 elif reached and r[q] < hi_line:
-                    x2, how, px = q, "rsi", rawm["bid_c"][q]; break
+                    x2, px = ENG.rsi_exit_index_and_px(1, q, end, rawm); how = "rsi"; break
             else:
                 if rawm["ask_h"][q] >= stop:
                     x2, how, px = q, "stop", max(stop, rawm["ask_o"][q]); break
@@ -90,7 +91,7 @@ def simulate(S, sigs, hi_line, lo_line, exit_mode, rawm, delay=0):
                 if r[q] <= lo_line:
                     reached = True
                 elif reached and r[q] > lo_line:
-                    x2, how, px = q, "rsi", rawm["ask_c"][q]; break
+                    x2, px = ENG.rsi_exit_index_and_px(-1, q, end, rawm); how = "rsi"; break
         if px is None:
             px = rawm["bid_c"][end] if d == 1 else rawm["ask_c"][end]
         free = x2
@@ -129,7 +130,7 @@ def main(dirpath):
                 label = f"BOUNCE set-up 1 / RSI {ln[0]}/{ln[1]} / {z} / exit {ex}"
                 print(f"\n=== {label} ===", flush=True)
                 cell = {mode: cell_rows(ctxs, ln, z, ex, f, dl) for mode, f, dl in PC.MODES}
-                v = PC.report(label, cell, alpha=ALPHA)
+                v = PC.report(label, cell, alpha=ALPHA, bench=bench[(ln, z, ex)][:2])   # benchmark gate enforced centrally (engine v2)
                 if len(cell["gross"]) > 3:
                     gm, gse, _ = E.stats(cell["gross"])
                     bm, bse, bn = bench[(ln, z, ex)]
@@ -138,8 +139,6 @@ def main(dirpath):
                     how = {k: np.mean([r["how"] == k for r in net]) for k in ("stop", "target", "rsi", "time")}
                     med = sorted(R.pips(r["pair"], r["risk"]) for r in net)[len(net) // 2]
                     print(f"     random-walk benchmark {bm:+.3f} (se {bse:.3f}, n {bn}); gross excess z {zz:+.2f} | cost per trade {gm - E.stats(net)[0]:+.3f} R | net R/week {sum(r['R'] for r in net) / PC.weeks_of(net):+.2f} | median stop {med:.0f} pips | mean hold {np.mean([r['hold'] for r in net]):.0f} bars | ends: " + ", ".join(f"{k} {v_:.0%}" for k, v_ in how.items()))
-                    if v and v[0] and not (zz >= 2.0):
-                        v = (False, False)
                 summary[label] = v
     print("\nSUMMARY (gross edge incl. the benchmark / profitable), K = 12:")
     for k, v in summary.items():

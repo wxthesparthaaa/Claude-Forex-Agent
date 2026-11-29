@@ -44,6 +44,7 @@ import numpy as np
 from numpy.lib.stride_tricks import sliding_window_view
 
 sys.path.insert(0, os.path.dirname(__file__))
+import engine_exits as ENG  # noqa: E402
 import research_orb10et_2026_11_21 as O
 
 NY = ZoneInfo("America/New_York")
@@ -290,7 +291,7 @@ def selftest(dirpath, sched):
     rng = np.random.default_rng(5)
     n = len(t)
     K = 40
-    steps = rng.normal(0, sig / math.sqrt(K), (n, K))
+    steps = rng.normal(ENG.null_log_mean(sig, K), sig / math.sqrt(K), (n, K))
     path = 1.1 * np.exp(np.cumsum(steps.reshape(-1)).reshape(n, K))
     cl = path[:, -1]
     op = np.concatenate([[1.1], cl[:-1]])

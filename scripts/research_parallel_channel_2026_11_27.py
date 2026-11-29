@@ -42,6 +42,7 @@ import numpy as np
 from numpy.lib.stride_tricks import sliding_window_view
 
 sys.path.insert(0, os.path.dirname(__file__))
+import engine_exits as ENG  # noqa: E402
 import research_rsi_breakout_2026_11_24 as RB  # noqa: E402
 import research_rsi_breakout_followup_2026_11_24 as RF  # noqa: E402
 
@@ -272,7 +273,11 @@ def weeks_of(rows):
     return max((datetime.fromisoformat(max(r["date"] for r in rows)) - datetime.fromisoformat(min(r["date"] for r in rows))).days / 7, 1)
 
 
-def report(label, res_by_mode, alpha=ALPHA, verbose=True):
+def report(label, res_by_mode, alpha=ALPHA, verbose=True, bench=None, majority=True):
+    """Central verdict policy (engine v2, 2026-11-29). Every gate of METHODOLOGY.md section 9 is enforced HERE and a failed gate is named in the output:
+    pooled gross > 0 with p < alpha; gross > 0 in discovery and holdout; gross > 0 for longs and shorts; gross > 0 on a MAJORITY of instruments (needs a 'pair' field and >= 3 pairs);
+    random-walk benchmark: bench=(mean, se) of the same cell on synthetic data, excess z >= 2 (callers that cannot pass it get 'benchmark gate NOT APPLIED' printed);
+    profitable additionally needs holdout net > 0 with p < alpha, > 0 at +20% spread and with one-bar delay, and fresh net > 0; fewer than 150 holdout trades = INSUFFICIENT."""
     net, gross, stress, delayed = (res_by_mode[k] for k in ("net", "gross", "stress", "delay"))
     if len(net) < 3:
         print(f"  {label}: trades {len(net)} -> INSUFFICIENT")
@@ -285,6 +290,29 @@ def report(label, res_by_mode, alpha=ALPHA, verbose=True):
         how[r["how"]] += 1
     print(f"  {label}: trades {len(net)} ({len(net) / wk:.1f}/wk) win {sum(1 for r in net if r['R'] > 0) / len(net):4.0%} | exits {dict(how)} | POOLED GROSS {gm:+.3f} (se {gse:.3f}, p {E.pval(gm, gse):.4f}) NET {E.stats(net)[0]:+.3f} | gross long {ml:+.3f} short {ms:+.3f}", flush=True)
     ok = gm > 0 and E.pval(gm, gse) < alpha and ml > 0 and ms > 0
+    why = []
+    if not gm > 0:
+        why.append("pooled gross <= 0")
+    elif not E.pval(gm, gse) < alpha:
+        why.append(f"pooled gross p {E.pval(gm, gse):.4f} >= alpha {alpha:.4f}")
+    if not ml > 0:
+        why.append("long gross <= 0")
+    if not ms > 0:
+        why.append("short gross <= 0")
+    pairs = sorted({r["pair"] for r in gross if "pair" in r})
+    if majority and len(pairs) >= 3 and all("pair" in r for r in gross):
+        npos = sum(1 for p_ in pairs if E.stats([r for r in gross if r["pair"] == p_])[0] > 0)
+        if not npos > len(pairs) / 2:
+            ok = False
+            why.append(f"gross > 0 on only {npos}/{len(pairs)} instruments")
+    bench_txt = "benchmark gate NOT APPLIED by this caller"
+    if bench is not None:
+        bm, bse = bench[0], bench[1]
+        zb = (gm - bm) / math.sqrt(gse ** 2 + bse ** 2) if bse == bse and gse == gse else float("nan")
+        bench_txt = f"benchmark {bm:+.3f} (se {bse:.3f}), excess z {zb:+.2f}"
+        if not zb >= 2.0:
+            ok = False
+            why.append(f"random-walk excess z {zb:+.2f} < 2")
     prof, insufficient = True, False
     for lab, per in (("DISCOVERY 2016-2020", disc), ("HOLDOUT 2021-01..2025-09", hold), ("FRESH 2025-10..", fresh)):
         sn, sg, ss, sd = E.win(net, *per), E.win(gross, *per), E.win(stress, *per), E.win(delayed, *per)
@@ -293,6 +321,8 @@ def report(label, res_by_mode, alpha=ALPHA, verbose=True):
         if verbose:
             print(f"     {lab:26s} n={nn:5d} net {m:+.3f} (se {se:.3f}, p {E.pval(m, se):.4f})  gross {mg:+.3f}  +20% {E.stats(ss)[0]:+.3f}  delay {E.stats(sd)[0]:+.3f}  win {sum(1 for r in sn if r['R'] > 0) / max(nn, 1):4.0%}")
         if lab.startswith("DISC") or lab.startswith("HOLD"):
+            if not mg > 0:
+                why.append(f"{lab.split()[0].lower()} gross <= 0")
             ok = ok and mg > 0
         if lab.startswith("HOLD"):
             insufficient = nn < 150
@@ -302,7 +332,7 @@ def report(label, res_by_mode, alpha=ALPHA, verbose=True):
     if insufficient:
         print("     -> INSUFFICIENT (< 150 holdout trades), no verdict")
         return None, None
-    print(f"     -> GROSS-EDGE VERDICT: {'YES' if ok else 'NO'} | PROFITABLE: {'YES' if (ok and prof) else 'NO'}")
+    print(f"     -> GROSS-EDGE VERDICT: {'YES' if ok else 'NO'} | PROFITABLE: {'YES' if (ok and prof) else 'NO'} | {bench_txt}" + (" | failed gates: " + "; ".join(why) if why else "") + f" | {ENG.ctl()}")
     return ok, ok and prof
 
 
@@ -330,13 +360,13 @@ def selftest(dirpath):
     rng = np.random.default_rng(31)
     n = len(t)
     K = 60
-    steps = rng.normal(0, sig / _m.sqrt(K), (n, K))
+    steps = rng.normal(ENG.null_log_mean(sig, K), sig / _m.sqrt(K), (n, K))
     path = 1.1 * np.exp(np.cumsum(steps.reshape(-1)).reshape(n, K))
     cl = path[:, -1]
     op = np.concatenate([[1.1], cl[:-1]])
     syn = {"t": t, "vol": d["vol"]}
     for side in ("bid", "ask"):
-        syn[f"{side}_o"], syn[f"{side}_c"], syn[f"{side}_h"], syn[f"{side}_l"] = op, cl, path.max(axis=1), path.min(axis=1)
+        syn[f"{side}_o"], syn[f"{side}_c"], syn[f"{side}_h"], syn[f"{side}_l"] = op, cl, *ENG.with_open_extrema(op, path.max(axis=1), path.min(axis=1))
     S = build(syn)
     st = {"EUR_USD": S}
     r = {"EUR_USD": sim_events(S, syn, 0, ("E1",))}

@@ -21,6 +21,7 @@ import sys
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(__file__))
+import engine_exits as ENG  # noqa: E402
 import research_channel_breakout_backtest_2026_11_27 as BT  # noqa: E402
 
 V2, PC, E, V = BT.V2, BT.PC, BT.E, BT.V
@@ -127,10 +128,10 @@ def plan_fib(S, rawm, ev, delay=0, count=False):
         x2 = end
     close_px = r["bid_c"][x2] if d == 1 else r["ask_c"][x2]
     if how == "stop":
-        R1 = R2 = -1.0
+        R1 = R2 = ENG.stop_R(d, sl, fill, risk, r, x2)
     else:
         R1 = (tp1 - fill) * d / risk if x1 is not None else (close_px - fill) * d / risk
-        R2 = {"target": (tp2 - fill) * d / risk, "breakeven": 0.0}.get(how, (close_px - fill) * d / risk)
+        R2 = {"target": (tp2 - fill) * d / risk, "breakeven": ENG.stop_R(d, fill, fill, risk, r, x2)}.get(how, (close_px - fill) * d / risk)
     if count:
         COUNT["trades"] = COUNT.get("trades", 0) + 1
     return dict(e=e, x1=x1, x2=x2, how=how, R=0.5 * R1 + 0.5 * R2, rr=abs(tp2 - fill) / risk, risk=risk)
@@ -177,13 +178,13 @@ def benchmark(raw, w):
         rg = np.random.default_rng(seed)
         n = len(raw["t"])
         K = 60
-        steps = rg.normal(0, sig / _m.sqrt(K), (n, K))
+        steps = rg.normal(ENG.null_log_mean(sig, K), sig / _m.sqrt(K), (n, K))
         path = 1.1 * np.exp(np.cumsum(steps.reshape(-1)).reshape(n, K))
         cl = path[:, -1]
         op = np.concatenate([[1.1], cl[:-1]])
         syn = {"t": raw["t"], "vol": raw["vol"]}
         for side in ("bid", "ask"):
-            syn[f"{side}_o"], syn[f"{side}_c"], syn[f"{side}_h"], syn[f"{side}_l"] = op, cl, path.max(axis=1), path.min(axis=1)
+            syn[f"{side}_o"], syn[f"{side}_c"], syn[f"{side}_h"], syn[f"{side}_l"] = op, cl, *ENG.with_open_extrema(op, path.max(axis=1), path.min(axis=1))
         Sy = V2.find_events(syn, HS, LS)
         attach(Sy)
         res = {"SYN": sim_pair(Sy, syn, 0)}

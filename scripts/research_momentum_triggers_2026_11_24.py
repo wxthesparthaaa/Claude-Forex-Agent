@@ -25,6 +25,7 @@ import numpy as np
 from numpy.lib.stride_tricks import sliding_window_view
 
 sys.path.insert(0, os.path.dirname(__file__))
+import engine_exits as ENG  # noqa: E402
 import research_rsi_breakout_2026_11_24 as RB  # noqa: E402
 import research_rsi_breakout_followup_2026_11_24 as RF  # noqa: E402
 
@@ -167,13 +168,13 @@ def selftest(us_dir):
     rng = np.random.default_rng(77)
     n = len(t)
     K = 60
-    steps = rng.normal(0, sig / math.sqrt(K), (n, K))
+    steps = rng.normal(ENG.null_log_mean(sig, K), sig / math.sqrt(K), (n, K))
     path = 4000.0 * np.exp(np.cumsum(steps.reshape(-1)).reshape(n, K))
     cl = path[:, -1]
     op = np.concatenate([[4000.0], cl[:-1]])
     syn = {"t": t, "vol": d["vol"]}
     for side in ("bid", "ask"):
-        syn[f"{side}_o"], syn[f"{side}_c"], syn[f"{side}_h"], syn[f"{side}_l"] = op, cl, path.max(axis=1), path.min(axis=1)
+        syn[f"{side}_o"], syn[f"{side}_c"], syn[f"{side}_h"], syn[f"{side}_l"] = op, cl, *ENG.with_open_extrema(op, path.max(axis=1), path.min(axis=1))
     P = E.prep(syn, "idx", 300)
     for trig in ("BRK", "BOL", "ROC", "STO"):
         rows = simulate_arrays(P, "SPX500_USD", trig)

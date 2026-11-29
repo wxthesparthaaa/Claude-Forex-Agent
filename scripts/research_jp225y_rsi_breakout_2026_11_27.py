@@ -33,6 +33,7 @@ from datetime import datetime
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(__file__))
+import engine_exits as ENG  # noqa: E402
 import research_rsi_breakout_2026_11_24 as RB  # noqa: E402
 import research_rsi_breakout_followup_2026_11_24 as FU  # noqa: E402
 import research_bond_lead_2026_10_24 as bl  # noqa: E402
@@ -61,12 +62,12 @@ def selftest(raw, step):
     sig = float(1.4826 * np.median(np.abs(dl - np.median(dl))))
     rng = np.random.default_rng(27)
     n, K = len(t), 60
-    path = 30000.0 * np.exp(np.cumsum(rng.normal(0, sig / math.sqrt(K), (n, K)).reshape(-1)).reshape(n, K))
+    path = 30000.0 * np.exp(np.cumsum(rng.normal(ENG.null_log_mean(sig, K), sig / math.sqrt(K), (n, K)).reshape(-1)).reshape(n, K))
     cl = path[:, -1]
     op = np.concatenate([[30000.0], cl[:-1]])
     syn = {"t": t, "vol": raw["vol"]}
     for side in ("bid", "ask"):
-        syn[f"{side}_o"], syn[f"{side}_c"], syn[f"{side}_h"], syn[f"{side}_l"] = op, cl, path.max(axis=1), path.min(axis=1)
+        syn[f"{side}_o"], syn[f"{side}_c"], syn[f"{side}_h"], syn[f"{side}_l"] = op, cl, *ENG.with_open_extrema(op, path.max(axis=1), path.min(axis=1))
     P = make_P(syn, step)
     rows = RB.simulate(P, NAME, "B")
     m, se, nn = E.stats(rows)

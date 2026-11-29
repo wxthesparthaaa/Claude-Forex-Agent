@@ -21,6 +21,7 @@ from zoneinfo import ZoneInfo
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(__file__))
+import engine_exits as ENG  # noqa: E402
 import research_rsi_bands_and_hours_2026_11_27 as BH  # noqa: E402
 
 RB, RF, E = BH.RB, BH.RF, BH.E
@@ -93,13 +94,13 @@ def selftest(raws_specs):
         rg = np.random.default_rng(seed)
         n = len(t)
         K = 20
-        steps = rg.normal(0, sig / math.sqrt(K), (n, K))
+        steps = rg.normal(ENG.null_log_mean(sig, K), sig / math.sqrt(K), (n, K))
         path = 1.0e4 * np.exp(np.cumsum(steps.reshape(-1)).reshape(n, K))
         cl = path[:, -1]
         op = np.concatenate([[1.0e4], cl[:-1]])
         syn = {"t": t, "vol": raw["vol"]}
         for side in ("bid", "ask"):
-            syn[f"{side}_o"], syn[f"{side}_c"], syn[f"{side}_h"], syn[f"{side}_l"] = op, cl, path.max(axis=1), path.min(axis=1)
+            syn[f"{side}_o"], syn[f"{side}_c"], syn[f"{side}_h"], syn[f"{side}_l"] = op, cl, *ENG.with_open_extrema(op, path.max(axis=1), path.min(axis=1))
         rows += [r for r in trades({name: (syn, spec)}) if r["rel"] < OPEN_WIN]
         del path, steps
     m, se, nn = E.stats(rows)

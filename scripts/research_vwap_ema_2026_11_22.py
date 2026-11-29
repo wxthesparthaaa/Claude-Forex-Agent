@@ -33,6 +33,7 @@ from zoneinfo import ZoneInfo
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(__file__))
+import engine_exits as ENG  # noqa: E402
 import research_orb10et_2026_11_21 as O
 
 NY = ZoneInfo("America/New_York")
@@ -195,7 +196,7 @@ def selftest(dirpath):
     rng = np.random.default_rng(9)
     n = len(t)
     K = 80      # sub-steps per bar: a stop level crossed between two sub-steps is filled at the level, so too few sub-steps leave a small positive overshoot bias
-    steps = rng.normal(0, sig / math.sqrt(K), (n, K))
+    steps = rng.normal(ENG.null_log_mean(sig, K), sig / math.sqrt(K), (n, K))
     path = 1.1 * np.exp(np.cumsum(steps.reshape(-1)).reshape(n, K))
     cl = path[:, -1]
     op = np.concatenate([[1.1], cl[:-1]])

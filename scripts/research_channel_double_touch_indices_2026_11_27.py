@@ -26,12 +26,13 @@ from zoneinfo import ZoneInfo
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(__file__))
+import engine_exits as ENG  # noqa: E402
 import research_channel_double_touch_2026_11_27 as DT  # noqa: E402
 
 PC, E, V = DT.PC, DT.E, DT.V
 LS, MAXHOLD = DT.LS, DT.MAXHOLD
 MIN_RR = 1.0
-PESS = False                        # True: after TP1 the stop at the entry is tested inside the TP1 candle itself (pessimistic)
+PESS = ENG.PESS_DEFAULT                     # True: after TP1 the stop at the entry is tested inside the TP1 candle itself (pessimistic)
 ALPHA = 0.05 / 4
 INDICES = ("SPX500_USD", "NAS100_USD", "US30_USD")
 STOPS = (("0.25 ATR", 0.25), ("1.0 ATR", 1.0))
@@ -127,10 +128,10 @@ def plan(S, rawm, ev, stop_atr, f1, f2, cash, delay=0):
         x2 = end
     close_px = r["bid_c"][x2] if d == 1 else r["ask_c"][x2]
     if how == "stop":
-        R1 = R2 = -1.0
+        R1 = R2 = ENG.stop_R(d, sl, fill, risk, r, x2)
     else:
         R1 = (tp1 - fill) * d / risk if x1 is not None else (close_px - fill) * d / risk  # FIX 2026-11-27: no TP1 credit when TP1 was never reached (time exit)
-        R2 = {"target": (tp2 - fill) * d / risk, "breakeven": 0.0}.get(how, (close_px - fill) * d / risk)
+        R2 = {"target": (tp2 - fill) * d / risk, "breakeven": ENG.stop_R(d, fill, fill, risk, r, x2)}.get(how, (close_px - fill) * d / risk)
     return dict(e=e, fill=fill, sl=sl, tp1=tp1, tp2=tp2, risk=risk, rr=abs(tp2 - fill) / risk, rr1=abs(tp1 - fill) / risk, x1=x1, x2=x2, how=how, R=0.5 * R1 + 0.5 * R2,
                 spread=float(r["ask_o"][e] - r["bid_o"][e]))
 
@@ -178,14 +179,14 @@ def benchmark(raw):
         rg = np.random.default_rng(seed)
         n = len(raw["t"])
         K = 40
-        steps = rg.normal(0, sig / math.sqrt(K), (n, K))
+        steps = rg.normal(ENG.null_log_mean(sig, K), sig / math.sqrt(K), (n, K))
         path = p0 * np.exp(np.cumsum(steps.reshape(-1)).reshape(n, K))
         cl = path[:, -1]
         op = np.concatenate([[p0], cl[:-1]])
         spr = (raw["ask_c"] - raw["bid_c"])[0]
         syn = {"t": raw["t"], "vol": raw["vol"]}
         for side in ("bid", "ask"):
-            syn[f"{side}_o"], syn[f"{side}_c"], syn[f"{side}_h"], syn[f"{side}_l"] = op, cl, path.max(axis=1), path.min(axis=1)
+            syn[f"{side}_o"], syn[f"{side}_c"], syn[f"{side}_h"], syn[f"{side}_l"] = op, cl, *ENG.with_open_extrema(op, path.max(axis=1), path.min(axis=1))
         Sy = find(syn)
         st = {"SYN": Sy}
         res = simulate_all(st, 0.0, 0)

@@ -22,6 +22,7 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(__file__))
 import research_ema9_50_2026_11_22 as E  # noqa: E402
+import engine_exits as ENG  # noqa: E402
 
 V, O = E.V, E.O
 ALPHA = 0.05 / 6
@@ -110,14 +111,14 @@ def simulate(P, name, variant, delay=0, peek=False):
                     exit_px, m_exit = min(hard, d["bid_o"][m]), m
                     break
                 if xl[m] and not peek:
-                    exit_px, m_exit = d["bid_c"][m], m
+                    m_exit, exit_px = ENG.rsi_exit_index_and_px(1, m, end, d)   # engine v2: filled at the NEXT open, not the signal candle's close
                     break
             else:
                 if d["ask_h"][m] >= hard:
                     exit_px, m_exit = max(hard, d["ask_o"][m]), m
                     break
                 if xs[m] and not peek:
-                    exit_px, m_exit = d["ask_c"][m], m
+                    m_exit, exit_px = ENG.rsi_exit_index_and_px(-1, m, end, d)
                     break
         if exit_px is None:
             exit_px = d["bid_c"][end] if dirn == 1 else d["ask_c"][end]
@@ -136,13 +137,13 @@ def selftest(dirpath):
     rng = np.random.default_rng(12)
     n = len(t)
     K = 60
-    steps = rng.normal(0, sig / math.sqrt(K), (n, K))
+    steps = rng.normal(ENG.null_log_mean(sig, K), sig / math.sqrt(K), (n, K))
     path = 1.1 * np.exp(np.cumsum(steps.reshape(-1)).reshape(n, K))
     cl = path[:, -1]
     op = np.concatenate([[1.1], cl[:-1]])
     syn = {"t": t, "vol": d["vol"]}
     for side in ("bid", "ask"):
-        syn[f"{side}_o"], syn[f"{side}_c"], syn[f"{side}_h"], syn[f"{side}_l"] = op, cl, path.max(axis=1), path.min(axis=1)
+        syn[f"{side}_o"], syn[f"{side}_c"], syn[f"{side}_h"], syn[f"{side}_l"] = op, cl, *ENG.with_open_extrema(op, path.max(axis=1), path.min(axis=1))
     P = E.prep(syn, "fx", 900)
     for variant in ("B", "F"):
         rows = simulate(P, "EUR_USD", variant)

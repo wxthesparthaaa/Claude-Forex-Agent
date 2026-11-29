@@ -13,6 +13,7 @@ import sys
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(__file__))
+import engine_exits as ENG  # noqa: E402
 import research_rsi_channel_setups_2026_11_27 as R  # noqa: E402
 
 E, PC, V = R.E, R.PC, R.V
@@ -34,13 +35,13 @@ def benchmark(raw, tol, win, ln):
         rg = np.random.default_rng(seed)
         n = len(raw["t"])
         K = 40
-        steps = rg.normal(0, sig / math.sqrt(K), (n, K))
+        steps = rg.normal(ENG.null_log_mean(sig, K), sig / math.sqrt(K), (n, K))
         path = 1.1 * np.exp(np.cumsum(steps.reshape(-1)).reshape(n, K))
         cl = path[:, -1]
         op = np.concatenate([[1.1], cl[:-1]])
         syn = {"t": raw["t"], "vol": raw["vol"]}
         for side in ("bid", "ask"):
-            syn[f"{side}_o"], syn[f"{side}_c"], syn[f"{side}_h"], syn[f"{side}_l"] = op, cl, path.max(axis=1), path.min(axis=1)
+            syn[f"{side}_o"], syn[f"{side}_c"], syn[f"{side}_h"], syn[f"{side}_l"] = op, cl, *ENG.with_open_extrema(op, path.max(axis=1), path.min(axis=1))
         S = R.make_ctx(syn)
         rows += R.simulate(S, R.signals(S, 1, *ln), 1, ln[0], ln[1], "A", S["raw"])
         del path, steps

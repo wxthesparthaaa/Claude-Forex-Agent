@@ -33,6 +33,7 @@ from datetime import datetime, timezone
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(__file__))
+import engine_exits as ENG  # noqa: E402
 import research_orb10et_2026_11_21 as O
 
 STEP, PLACEBO_OFF, BREAK_PIPS = 50, 25, 3
@@ -158,7 +159,7 @@ def selftest(dirpath):
     rng = np.random.default_rng(3)
     n = len(t)
     K = 20
-    steps = rng.normal(0, sig / math.sqrt(K), (n, K))
+    steps = rng.normal(ENG.null_log_mean(sig, K), sig / math.sqrt(K), (n, K))
     path = 1.1 * np.exp(np.cumsum(steps.reshape(-1)).reshape(n, K))
     cl = path[:, -1]
     op = np.concatenate([[1.1], cl[:-1]])

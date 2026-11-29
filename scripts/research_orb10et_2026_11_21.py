@@ -31,6 +31,8 @@ from datetime import date as Date, datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 import numpy as np
+sys.path.insert(0, os.path.dirname(__file__))
+import engine_exits as ENG  # noqa: E402
 
 ET = ZoneInfo("America/New_York")
 PAIRS = ["EUR_USD", "GBP_USD", "USD_JPY", "AUD_USD", "USD_CAD", "NZD_USD", "USD_CHF", "EUR_JPY", "GBP_JPY"]
@@ -195,7 +197,7 @@ def selftest(dirpath):
     rng = np.random.default_rng(7)
     n = len(t)
     K = 60                    # each bar summarises 60 random sub-steps: genuine intrabar highs/lows (zero-wick bars leak the close)
-    steps = rng.normal(0, sig / math.sqrt(K), (n, K))
+    steps = rng.normal(ENG.null_log_mean(sig, K), sig / math.sqrt(K), (n, K))
     path = 1.1 * np.exp(np.cumsum(steps.reshape(-1)).reshape(n, K))
     c = path[:, -1]
     o = np.concatenate([[1.1], c[:-1]])

@@ -27,6 +27,8 @@ from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 import numpy as np
+sys.path.insert(0, os.path.dirname(__file__))
+import engine_exits as ENG  # noqa: E402
 
 LON = ZoneInfo("Europe/London")
 WIN_ALL = ("2000-01-01", "2027-01-01")
@@ -180,7 +182,7 @@ def selftest(d):
     rng = np.random.default_rng(11)
     n = len(t)
     K = 60                    # each bar is the summary of 60 random sub-steps, so its high/low are genuine intrabar excursions (zero-wick bars leak the close)
-    steps = rng.normal(0, sig / math.sqrt(K), (n, K))
+    steps = rng.normal(ENG.null_log_mean(sig, K), sig / math.sqrt(K), (n, K))
     path = mid[0] + np.cumsum(steps.reshape(-1)).reshape(n, K)
     c = path[:, -1]
     o = np.concatenate([[mid[0]], c[:-1]])

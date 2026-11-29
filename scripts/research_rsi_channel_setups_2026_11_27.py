@@ -18,6 +18,7 @@ import sys
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(__file__))
+import engine_exits as ENG  # noqa: E402
 import research_channel_breakout_v2_2026_11_27 as V2  # noqa: E402
 
 PC, E, RF = V2.PC, V2.E, V2.RF
@@ -126,7 +127,8 @@ def simulate(S, sigs, setup, hi_line, lo_line, exit_mode, rawm, delay=0):
                     x2, how, px = q, "target", tp
                     break
                 if r[q] < hi_line:
-                    x2, how, px = q, "rsi", d_["bid_c"][q]
+                    x2, px = ENG.rsi_exit_index_and_px(1, q, end, d_)   # engine v2: next open
+                    how = "rsi"
                     break
             else:
                 if d_["ask_h"][q] >= stop:
@@ -136,7 +138,8 @@ def simulate(S, sigs, setup, hi_line, lo_line, exit_mode, rawm, delay=0):
                     x2, how, px = q, "target", tp
                     break
                 if r[q] > lo_line:
-                    x2, how, px = q, "rsi", d_["ask_c"][q]
+                    x2, px = ENG.rsi_exit_index_and_px(-1, q, end, d_)
+                    how = "rsi"
                     break
         if px is None:
             px = d_["bid_c"][end] if d == 1 else d_["ask_c"][end]
@@ -170,13 +173,13 @@ def benchmark(raw):
         rg = np.random.default_rng(seed)
         n = len(raw["t"])
         K = 40
-        steps = rg.normal(0, sig / math.sqrt(K), (n, K))
+        steps = rg.normal(ENG.null_log_mean(sig, K), sig / math.sqrt(K), (n, K))
         path = 1.1 * np.exp(np.cumsum(steps.reshape(-1)).reshape(n, K))
         cl = path[:, -1]
         op = np.concatenate([[1.1], cl[:-1]])
         syn = {"t": raw["t"], "vol": raw["vol"]}
         for side in ("bid", "ask"):
-            syn[f"{side}_o"], syn[f"{side}_c"], syn[f"{side}_h"], syn[f"{side}_l"] = op, cl, path.max(axis=1), path.min(axis=1)
+            syn[f"{side}_o"], syn[f"{side}_c"], syn[f"{side}_h"], syn[f"{side}_l"] = op, cl, *ENG.with_open_extrema(op, path.max(axis=1), path.min(axis=1))
         S = make_ctx(syn)
         for (su, ln, ex) in cells:
             rows[(su, ln, ex)] += simulate(S, signals(S, su, *ln), su, ln[0], ln[1], ex, S["raw"])
@@ -195,7 +198,7 @@ def main(dirpath):
                 label = f"SET-UP {su} / RSI {ln[0]}/{ln[1]} / exit {ex}"
                 print(f"\n=== {label} ===", flush=True)
                 cell = {mode: cell_rows(ctxs, su, ln, ex, f, dl) for mode, f, dl in PC.MODES}
-                v = PC.report(label, cell, alpha=ALPHA)
+                v = PC.report(label, cell, alpha=ALPHA, bench=bench[(su, ln, ex)][:2])   # benchmark gate enforced centrally (engine v2)
                 if len(cell["gross"]) > 3:
                     gm, gse, _ = E.stats(cell["gross"])
                     bm, bse, bn = bench[(su, ln, ex)]
@@ -204,8 +207,6 @@ def main(dirpath):
                     how = {k: np.mean([r["how"] == k for r in net]) for k in ("stop", "target", "rsi", "time")}
                     med = sorted(pips(r["pair"], r["risk"]) for r in net)[len(net) // 2]
                     print(f"     random-walk benchmark {bm:+.3f} (se {bse:.3f}, n {bn}); gross excess z {z:+.2f} | cost per trade {gm - E.stats(net)[0]:+.3f} R | net R/week {sum(r['R'] for r in net) / PC.weeks_of(net):+.2f} | median stop {med:.0f} pips | ends: " + ", ".join(f"{k} {v_:.0%}" for k, v_ in how.items()))
-                    if v and v[0] and not (z >= 2.0):
-                        v = (False, False)
                 summary[label] = v
     print("\nSUMMARY (gross edge incl. the benchmark / profitable), K = 12:")
     for k, v in summary.items():

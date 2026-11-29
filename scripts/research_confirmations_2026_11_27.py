@@ -21,6 +21,7 @@ import sys
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(__file__))
+import engine_exits as ENG  # noqa: E402
 import research_rsi_channel_setups_2026_11_27 as R  # noqa: E402
 
 E, PC, V = R.E, R.PC, R.V
@@ -258,13 +259,13 @@ def synth(raw, seed):
     rg = np.random.default_rng(seed)
     n = len(raw["t"])
     K = 40
-    steps = rg.normal(0, sig / math.sqrt(K), (n, K))
+    steps = rg.normal(ENG.null_log_mean(sig, K), sig / math.sqrt(K), (n, K))
     path = 1.1 * np.exp(np.cumsum(steps.reshape(-1)).reshape(n, K))
     cl = path[:, -1]
     op = np.concatenate([[1.1], cl[:-1]])
     syn = {"t": raw["t"], "vol": raw["vol"]}
     for side in ("bid", "ask"):
-        syn[f"{side}_o"], syn[f"{side}_c"], syn[f"{side}_h"], syn[f"{side}_l"] = op, cl, path.max(axis=1), path.min(axis=1)
+        syn[f"{side}_o"], syn[f"{side}_c"], syn[f"{side}_h"], syn[f"{side}_l"] = op, cl, *ENG.with_open_extrema(op, path.max(axis=1), path.min(axis=1))
     return syn
 
 
@@ -293,7 +294,7 @@ def main(dirpath):
             label = f"SET-UP {su} / {cf}" + ("  [reference, not in K]" if cf == "NONE" else "")
             print(f"\n=== {label} ===", flush=True)
             cell = {mode: cell_rows(ctxs, su, cf, f, dl) for mode, f, dl in PC.MODES}
-            v = PC.report(label, cell, alpha=ALPHA)
+            v = PC.report(label, cell, alpha=ALPHA, bench=bench[(su, cf)][:2])   # benchmark gate enforced centrally (engine v2)
             if len(cell["gross"]) > 3:
                 gm, gse, _ = E.stats(cell["gross"])
                 bm, bse, bn = bench[(su, cf)]
@@ -301,8 +302,6 @@ def main(dirpath):
                 net = cell["net"]
                 med = sorted(R.pips(r["pair"], r["risk"]) for r in net)[len(net) // 2]
                 print(f"     random-walk benchmark {bm:+.3f} (se {bse:.3f}, n {bn}); gross excess z {z:+.2f} | cost per trade {gm - E.stats(net)[0]:+.3f} R | net R/week {sum(r['R'] for r in net) / PC.weeks_of(net):+.2f} | median stop {med:.0f} pips | gross about {gm * med:+.1f} pips per trade | target {np.mean([r['how'] == 'target' for r in net]):.0%} stop {np.mean([r['how'] == 'stop' for r in net]):.0%} time {np.mean([r['how'] == 'time' for r in net]):.0%}")
-                if v and v[0] and not (z >= 2.0):
-                    v = (False, False)
             if cf != "NONE":
                 summary[label] = v
     print("\nSUMMARY (gross edge incl. the benchmark / profitable), K = 18:")

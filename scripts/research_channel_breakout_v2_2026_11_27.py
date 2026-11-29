@@ -18,6 +18,7 @@ import sys
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(__file__))
+import engine_exits as ENG  # noqa: E402
 import research_parallel_channel_2026_11_27 as PC  # noqa: E402
 
 E, RB, RF = PC.E, PC.RB, PC.RF
@@ -216,6 +217,9 @@ def plan_and_sim(S, raw_mode, ev, delay=0, i1=1, i2=1, mode="two", min_risk_atr=
                 continue
             if x1 is None and r["bid_h"][q] >= tp1:
                 x1, stop_now = q, fill
+                if ENG.same_candle_pess() and r["bid_l"][q] <= fill:
+                    x2, how2 = q, "breakeven"
+                    break
             if x1 is not None and r["bid_h"][q] >= tp2:
                 x2, how2 = q, "target"
                 break
@@ -230,6 +234,9 @@ def plan_and_sim(S, raw_mode, ev, delay=0, i1=1, i2=1, mode="two", min_risk_atr=
                 continue
             if x1 is None and r["ask_l"][q] <= tp1:
                 x1, stop_now = q, fill
+                if ENG.same_candle_pess() and r["ask_h"][q] >= fill:
+                    x2, how2 = q, "breakeven"
+                    break
             if x1 is not None and r["ask_l"][q] <= tp2:
                 x2, how2 = q, "target"
                 break
@@ -237,10 +244,10 @@ def plan_and_sim(S, raw_mode, ev, delay=0, i1=1, i2=1, mode="two", min_risk_atr=
         x2 = end
     close_px = r["bid_c"][x2] if d == 1 else r["ask_c"][x2]
     if single:
-        R1 = R2 = {"stop": -1.0, "target": (tp2 - fill) * d / risk}.get(how2, (close_px - fill) * d / risk)
+        R1 = R2 = {"stop": ENG.stop_R(d, sl, fill, risk, r, x2), "target": (tp2 - fill) * d / risk}.get(how2, (close_px - fill) * d / risk)
     elif how2 == "stop":
-        R1 = R2 = -1.0
+        R1 = R2 = ENG.stop_R(d, sl, fill, risk, r, x2)
     else:
         R1 = (tp1 - fill) * d / risk if x1 is not None else (close_px - fill) * d / risk  # FIX 2026-11-27: no TP1 credit when TP1 was never reached (time exit)
-        R2 = {"target": (tp2 - fill) * d / risk, "breakeven": 0.0}.get(how2, (close_px - fill) * d / risk)
+        R2 = {"target": (tp2 - fill) * d / risk, "breakeven": ENG.stop_R(d, fill, fill, risk, r, x2)}.get(how2, (close_px - fill) * d / risk)
     return dict(e=e, fill=fill, sl=sl, tp1=tp1, tp2=tp2, risk=risk, rr=abs(tp2 - fill) / risk, x1=x1, x2=x2, how=how2, R=0.5 * R1 + 0.5 * R2, R1=R1, R2=R2, struct_risk=struct_risk, max_risk=max_risk)

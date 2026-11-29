@@ -22,6 +22,7 @@ import numpy as np
 from numpy.lib.stride_tricks import sliding_window_view as sw
 
 sys.path.insert(0, os.path.dirname(__file__))
+import engine_exits as ENG  # noqa: E402
 import research_channel_breakout_v2_2026_11_27 as V2  # noqa: E402
 
 PC, E, RF = V2.PC, V2.E, V2.RF
@@ -210,13 +211,13 @@ def benchmark(raw):
         rg = np.random.default_rng(seed)
         n = len(raw["t"])
         K = 40
-        steps = rg.normal(0, sig / math.sqrt(K), (n, K))
+        steps = rg.normal(ENG.null_log_mean(sig, K), sig / math.sqrt(K), (n, K))
         path = 1.1 * np.exp(np.cumsum(steps.reshape(-1)).reshape(n, K))
         cl = path[:, -1]
         op = np.concatenate([[1.1], cl[:-1]])
         syn = {"t": raw["t"], "vol": raw["vol"]}
         for side in ("bid", "ask"):
-            syn[f"{side}_o"], syn[f"{side}_c"], syn[f"{side}_h"], syn[f"{side}_l"] = op, cl, path.max(axis=1), path.min(axis=1)
+            syn[f"{side}_o"], syn[f"{side}_c"], syn[f"{side}_h"], syn[f"{side}_l"] = op, cl, *ENG.with_open_extrema(op, path.max(axis=1), path.min(axis=1))
         ctx = make_ctx(syn)
         for (dm, k, sl) in rows:
             rows[(dm, k, sl)] += simulate(ctx, signals(ctx, dm, k), sl, syn)

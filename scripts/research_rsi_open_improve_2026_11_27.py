@@ -23,6 +23,7 @@ from datetime import datetime, timezone
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(__file__))
+import engine_exits as ENG  # noqa: E402
 import research_rsi_opening_sessions_2026_11_27 as S  # noqa: E402
 
 BH, RB, E, V = S.BH, S.RB, S.E, S.V
@@ -130,11 +131,8 @@ def simulate(inst, hi, lo, stop_mult=1.5, exit_mode="rsi50", time_exit=False, fi
                 if bl[m] <= hard:
                     exit_px, m_exit = min(hard, bo[m]), m
                     break
-                if exit_mode == "rsi50" and rsi[m] < 50:
-                    exit_px, m_exit = bc[m], m
-                    break
-                if exit_mode == "rsi4060" and rsi[m] < 40:
-                    exit_px, m_exit = bc[m], m
+                if (exit_mode == "rsi50" and rsi[m] < 50) or (exit_mode == "rsi4060" and rsi[m] < 40):
+                    m_exit, exit_px = ENG.rsi_exit_index_and_px(1, m, end, raw_d)   # engine v2: next open
                     break
                 if exit_mode == "trail":
                     best = max(best, bh[m])
@@ -143,11 +141,8 @@ def simulate(inst, hi, lo, stop_mult=1.5, exit_mode="rsi50", time_exit=False, fi
                 if ah[m] >= hard:
                     exit_px, m_exit = max(hard, ao[m]), m
                     break
-                if exit_mode == "rsi50" and rsi[m] > 50:
-                    exit_px, m_exit = ac[m], m
-                    break
-                if exit_mode == "rsi4060" and rsi[m] > 60:
-                    exit_px, m_exit = ac[m], m
+                if (exit_mode == "rsi50" and rsi[m] > 50) or (exit_mode == "rsi4060" and rsi[m] > 60):
+                    m_exit, exit_px = ENG.rsi_exit_index_and_px(-1, m, end, raw_d)
                     break
                 if exit_mode == "trail":
                     best = min(best, al[m])

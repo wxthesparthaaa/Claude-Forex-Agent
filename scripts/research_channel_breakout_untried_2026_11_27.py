@@ -18,6 +18,7 @@ import sys
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(__file__))
+import engine_exits as ENG  # noqa: E402
 import research_channel_breakout_backtest_2026_11_27 as BT  # noqa: E402
 
 V2, PC, E, V = BT.V2, BT.PC, BT.E, BT.V
@@ -111,12 +112,12 @@ def plan(S, rawm, ev, kind, delay=0):
         x2 = end
     close_px = r["bid_c"][x2] if d == 1 else r["ask_c"][x2]
     if single:
-        R = {"stop": -1.0, "target": ratio}.get(how, (close_px - fill) * d / risk)
+        R = {"stop": ENG.stop_R(d, sl, fill, risk, r, x2), "target": ratio}.get(how, (close_px - fill) * d / risk)
     elif how == "stop":
-        R = -1.0
+        R = ENG.stop_R(d, sl, fill, risk, r, x2)
     else:
         R1 = (tp1 - fill) * d / risk if x1 is not None else (close_px - fill) * d / risk
-        R2 = {"target": (tp2 - fill) * d / risk, "breakeven": 0.0}.get(how, (close_px - fill) * d / risk)
+        R2 = {"target": (tp2 - fill) * d / risk, "breakeven": ENG.stop_R(d, fill, fill, risk, r, x2)}.get(how, (close_px - fill) * d / risk)
         R = 0.5 * R1 + 0.5 * R2
     return dict(e=e, x1=x1, x2=x2, how=how, R=float(R), rr=abs(tp2 - fill) / risk, risk=float(risk))
 
@@ -170,13 +171,13 @@ def benchmark(raw, cfg):
         rg = np.random.default_rng(seed)
         n = len(raw["t"])
         K = cfg["K"]
-        steps = rg.normal(0, sig / math.sqrt(K), (n, K))
+        steps = rg.normal(ENG.null_log_mean(sig, K), sig / math.sqrt(K), (n, K))
         path = 1.1 * np.exp(np.cumsum(steps.reshape(-1)).reshape(n, K))
         cl = path[:, -1]
         op = np.concatenate([[1.1], cl[:-1]])
         syn = {"t": raw["t"], "vol": raw["vol"]}
         for side in ("bid", "ask"):
-            syn[f"{side}_o"], syn[f"{side}_c"], syn[f"{side}_h"], syn[f"{side}_l"] = op, cl, path.max(axis=1), path.min(axis=1)
+            syn[f"{side}_o"], syn[f"{side}_c"], syn[f"{side}_h"], syn[f"{side}_l"] = op, cl, *ENG.with_open_extrema(op, path.max(axis=1), path.min(axis=1))
         Sy = find(syn, cfg)
         st = {"SYN": Sy}
         for kind in cfg["kinds"]:
