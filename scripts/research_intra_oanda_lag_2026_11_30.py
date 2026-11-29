@@ -25,6 +25,8 @@ VERDICT per cell (fixed now): STRICT PASS = holdout >= 300 trades, holdout net >
 EXPECTED FREQUENCY: roughly 0.3-0.6% of aligned bars -> about 15-40 trades a week over the five pairs.
 SELF-TESTS: (1) the laggard replaced by an independent driftless random walk with its own per-bar volatility and real spreads: gross must be within 3 se of 0.
   (2) peeking rule: direction = sign of the laggard's own mid move over the holding bars (look-ahead on purpose) must be strongly positive.
+SELF-TEST FIX (2026-11-30, after the first run, does not touch any result): the first version replaced the laggard by a random walk BEFORE computing the signal, so the
+  correlation filter removed every trade (n 0). The random walk now supplies only the outcome prices; the signals come from the real data.
 DISCLOSURE: no intra-OANDA 5-minute cross-market lag of these pairs has been looked at in this programme (the 2026-10-24 bond-lead test used 4-hour rate differentials into FX).
 Run: python3 scripts/research_intra_oanda_lag_2026_11_30.py <dir with *_M5.npz>
 """
@@ -84,7 +86,7 @@ def rw_raw(raw, seed):
     return new
 
 
-def trades(L, F, H, cost_f=1.0, delay=0, mid=False, peek=False):
+def trades(L, F, H, cost_f=1.0, delay=0, mid=False, peek=False, Fo=None):
     tl, tf = L["t"].astype(np.int64), F["t"].astype(np.int64)
     common, il, jf = np.intersect1d(tl, tf, return_indices=True)
     mcl = (L["bid_c"][il] + L["ask_c"][il]) / 2
@@ -94,7 +96,9 @@ def trades(L, F, H, cost_f=1.0, delay=0, mid=False, peek=False):
     rl = np.where(cont, np.log(mcl / np.roll(mcl, 1)), 0.0)
     rf = np.where(cont, np.log(mcf / np.roll(mcf, 1)), 0.0)
     sdl, sdf, rho = rolling_stats(rl, rf, N)
-    # laggard ATR14 on its own bars
+    # laggard ATR14 on its own bars (Fo = outcome prices: the real laggard, or the random walk in the self-test; signals always from the real data)
+    F = Fo if Fo is not None else F
+    mcf_all = (F["bid_c"] + F["ask_c"]) / 2
     mo = (F["bid_o"] + F["ask_o"]) / 2
     mh = (F["bid_h"] + F["ask_h"]) / 2
     ml = (F["bid_l"] + F["ask_l"]) / 2
@@ -157,10 +161,10 @@ def weeks(rows):
     return max(1.0, (ds[-1] - ds[0]).days / 7) if ds else 1.0
 
 
-def collect(data, H, **kw):
+def collect(data, H, outcome=None, **kw):
     rows = []
     for a, b in PAIRS:
-        for r in trades(data[a], data[b], H, **kw):
+        for r in trades(data[a], data[b], H, Fo=(outcome or {}).get(b), **kw):
             r["pair"] = f"{a}->{b}"
             rows.append(r)
     return rows
@@ -174,7 +178,7 @@ def main(d):
     for i, (_, b) in enumerate(PAIRS):
         rwd[b] = rw_raw(data[b], 77 + i)
     for H in (1, 3):
-        m, se, n, _ = stats(collect(rwd, H, mid=True))
+        m, se, n, _ = stats(collect(data, H, outcome=rwd, mid=True))
         print(f"  random-walk laggard H={H}: gross {m:+.4f} (se {se:.4f}, n {n}) {'OK' if abs(m) < 3 * se else 'FAIL'}")
         print(f"  peeking rule H={H}: net {stats(collect(data, H, peek=True))[0]:+.3f} (must be strongly positive)")
     for H in (1, 3):

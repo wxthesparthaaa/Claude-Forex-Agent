@@ -12322,3 +12322,50 @@ Research result: 2026-11-27, 2 ideas tested, 0 credible
 2026-11-27 research: eight alternative entry confirmations (ADX, minor swing break, correlated pair, pivot, round number, MACD x2, Ultimate Oscillator x2) on the user's two parallel-line set-ups: no gross edge in any cell (gross -0.02..+0.04 R), none better than the unconfirmed entry. Details in RESEARCH_INDEX.md.
 
 2026-11-27 research: bounce reading of the user's RSI + parallel-line set-up 1 (enter before RSI crosses, exit when RSI returns): gross about zero in all 12 cells (-0.02..+0.015 R), net -0.06..-0.13 R; holdout net about 0 only in the 50-line zone. Details in RESEARCH_INDEX.md.
+
+## 2026-11-30 -- daily research (scheduled routine): overnight gap at the cash open (fade / follow) and 5-minute cross-market lag between OANDA feeds, both RULED OUT
+
+**Health check** (state-sync read 2026-11-29 22:34 UTC): heartbeat 22:34:59 UTC (app alive). Test suite 595 passed. OANDA (read-only): no open trades, no open positions;
+nothing unexpected. Dashboard: VWAP Scalp OFF (no VWAP trades since the last run), Crypto Flow OFF (no log entries expected; live record unchanged: 5 closed, 3 wins,
+net +1.27 SGD, about +0.05 per trade vs the past-data +0.05), RSI Breakout ON, RSI Open ON (gap filter off). Strategy balance 357.32 SGD (2,000 - 1,642.68).
+RSI Breakout: no new trades since the last run; live record 7 closed (3 wins), net +1.97 SGD. RSI Open: first live trade 27 Nov, NAS100 short (RSI 23.4 on the 14:55 UTC
+bar, entered 15:04 UTC), stopped out 15:13 UTC for -1.51 SGD (about -1.0 of risk); 1 trade, far too few to judge.
+FINDING (not a code bug, no change made): replaying 27 Nov with the module's own detect_signal on real bars shows ONE RSI Breakout signal that was not acted on:
+NAS100 SHORT on the 14:30 UTC bar (RSI 16.9; valid until about 14:43 UTC). The rsi_breakout_log has no entry for it (no skip, no retry), and 12 commits were pushed to
+main between 14:25 and 14:50 UTC that day (RSI Open was added at 14:44), each redeploying the bot; the scheduler's first tick comes 5 minutes after a boot, so a restart
+in 14:33-14:43 misses that bar. Lesson for interactive sessions: avoid pushing to main during the US cash session (14:30-21:00 UTC) while the RSI tests are on. Also
+noted: ticks are not aligned to bar closes (entries come 0-5 minutes after the signal bar closes; e.g. RSI Open 15:04:38 for a 15:00 close); the research's one-bar-delay
+check (+0.113 vs +0.131 holdout) bounds the cost. Changing the scheduler phase was NOT done unattended (app.py's start_scheduler comment explains a past duplicate-tick incident).
+
+**Tested** (both pre-registered and committed before any outcome: c822dc421, 3c8bb38ff).
+1. `scripts/research_cash_open_gap_2026_11_30.py` (K = 4, alpha 0.0125). Overnight gap at the cash open, |gap| >= 0.25 x 20-session cash range, decide at the first
+   cash bar's close, enter at the second bar's open; FADE (target previous close, stop = gap distance) or FOLLOW (stop at previous close); exit at the cash close.
+   Self-tests: RW -0.008..+0.016 (se 0.009-0.014), peek +0.76 / +0.74.
+| cell | holdout net (n) | disc / fresh net | halves | +20% / delayed | gross disc / hold / fresh | trades/wk | verdict |
+|---|---|---|---|---|---|---|---|
+| US-F fade | -0.004 (1893) p 0.56 | -0.060 / -0.031 | +0.004 / -0.013 | -0.006 / +0.009 | -0.027 / +0.008 / -0.024 | 8.1 | RULED OUT |
+| US-G follow | -0.039 (1895) p 0.84 | -0.051 / -0.019 | -0.035 / -0.043 | -0.042 / -0.014 | -0.020 / -0.027 / -0.011 | 8.1 | RULED OUT |
+| EU-F fade | -0.020 (2048) p 0.78 | -0.061 / -0.034 | -0.025 / -0.016 | -0.027 / -0.042 | -0.016 / +0.014 / -0.006 | 7.9 | RULED OUT |
+| EU-G follow | -0.059 (2052) p 0.94 | -0.025 / -0.034 | -0.041 / -0.076 | -0.065 / -0.036 | +0.023 / -0.025 / -0.000 | 7.9 | RULED OUT |
+   Lesson: costs are small (0.02-0.05 R, the risk is the gap itself) but there is no gross edge either way: the gap neither fills nor continues on average.
+2. `scripts/research_intra_oanda_lag_2026_11_30.py` (K = 2, alpha 0.025). Leader 5-minute |z| >= 2.5, laggard |z| < 1, trailing correlation >= 0.3 -> trade the laggard
+   for 5 / 15 minutes; USB10Y->DE10YB/UK10YB, SPX500->DE30/UK100, XAU->XAG. Self-test fix after the first run (random walk now replaces only the outcome prices; results
+   unchanged, verified by diff): RW -0.005 / -0.001, peek +0.27 / +0.66.
+| cell | holdout net (n) | gross disc / hold / fresh | halves (net) | +20% / delayed | trades/wk | verdict |
+|---|---|---|---|---|---|---|
+| H=1 (5 min) | -0.255 (4889) | +0.023 / +0.012 (p 0.18) / -0.027 | -0.199 / -0.296 | -0.308 / -0.294 | 19.3 | RULED OUT |
+| H=3 (15 min) | -0.297 (4527) | -0.023 / -0.028 / -0.023 | -0.210 / -0.363 | -0.351 / -0.307 | 17.9 | RULED OUT |
+   Lesson: related OANDA feeds reprice together within a 5-minute bar; the small 2016-2022 gross catch-up is gone since 2024, and the spread is a third of a 5-minute ATR.
+Variants this run: 6 (all pre-registered, none post-hoc). Running total: about 288 routine variants in 139 families (plus ~9,500 scan cells); 0 pass the strict bar.
+
+Best practice-trial candidate so far: RSI Breakout on the US indices (INDEX-M5, scripts/research_rsi_breakout_2026_11_24.py): holdout net +0.131 R (2021-2025.09, p 0.0005),
+fresh +0.097, +20% spread +0.124, one-bar delay +0.113, about 22 trades/week; caveats: 2016-2020 net -0.045, dozens of surrounding tests. ALREADY BUILT and ON
+(src/rsi_breakout_addon.py; live 7 trades, net +1.97 SGD), alongside RSI Open (src/rsi_open_addon.py, user request 2026-11-27; live 1 trade, -1.51 SGD). Deadline rule:
+practice trials exist, so nothing else is built. Runners-up: M1 month-end rebalancing (+0.028 / +0.088, 10.4/wk), Q1 ETF closing premium (+0.013 / +0.062, 8.5/wk).
+
+**Queue** (ranked): (1) report the RSI Breakout and RSI Open forward tests each run (fills vs signal close, missed signals vs a replay, mean R vs expectation, the 100-trade
+checks); (2) OANDA commodity CFD vs futures curve at roll dates (needs a contract-month price source); (3) JP225Y RSI breakout re-check on data after 2027-06;
+(4) Q1 re-check on fresh data after 2027-02; (5) Nikkei CFD vs CME gap on NEW data after 2026-12; (6) kimchi premium re-check after 2027-03; (7) intraday VIX divergence
+re-check after 2027-06. Dropped: cash-open gap fade/follow (US, Europe); intra-OANDA 5-minute cross-market lag (bonds, indices, metals).
+
+Research result: 2026-11-30, 2 ideas tested, 0 credible
