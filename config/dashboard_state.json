@@ -32,7 +32,7 @@
   "week_start_equity": null,
   "strategy_starting_capital": 2000.0,
   "strategy_realized_pnl": -1642.6827,
-  "last_review_timestamp": "2026-11-27T22:03:09.695100+00:00",
+  "last_review_timestamp": "2026-11-30T17:03:56.099446+00:00",
   "week_start_timestamp": "2026-11-27T22:03:09.695100+00:00",
   "capital_reset_at": "2026-09-09T23:43:01.897063+00:00",
   "scan_digest_interval_minutes": 180,
