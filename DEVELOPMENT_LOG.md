@@ -12369,3 +12369,39 @@ checks); (2) OANDA commodity CFD vs futures curve at roll dates (needs a contrac
 re-check after 2027-06. Dropped: cash-open gap fade/follow (US, Europe); intra-OANDA 5-minute cross-market lag (bonds, indices, metals).
 
 Research result: 2026-11-30, 2 ideas tested, 0 credible
+
+## 2026-12-01 -- daily research (scheduled routine): rolling same-hour intraday periodicity (daily and weekly), RULED OUT
+
+**Health check** (state-sync read 2026-11-30 22:35 UTC): heartbeat 22:33:56 UTC (app alive). Test suite 595 passed. OANDA (read-only): 0 open trades, 0 open positions;
+nothing unexpected. Dashboard: VWAP Scalp OFF (no VWAP trades since the last run), Crypto Flow OFF (no log entries expected; live record unchanged: 5 closed, 3 wins,
+net +1.27 SGD, about +0.05 per trade vs the past-data +0.05), RSI Breakout ON, RSI Open ON (gap filter off). Strategy balance 357.32 SGD (2,000 - 1,642.68).
+No trade of any test since the last run (Mon 30 Nov). Replay of 30 Nov with both modules' own detect_signal on real M5 bars (live 320-bar fetch window, now = bar close
++ 1 min): NO RSI Breakout or RSI Open signal on SPX500/NAS100/US30 that day, so nothing was missed. The same replay on 25 Nov reproduces every live entry (sanity check).
+Live records unchanged: RSI Breakout 7 closed (3 wins), net +1.97 SGD; RSI Open 1 closed (0 wins), -1.51 SGD. Far too few to judge.
+
+**Tested** (pre-registered and committed before the first run: d1e54bb63).
+1. `scripts/research_intraday_periodicity_2026_12_01.py` (K = 2, alpha 0.025). Heston-Korajczyk-Sadka intraday periodicity as a ROLLING signal (the 2026-10-25 hour-of-day
+   scan used fixed calendar hours): trade the next H1 bar in the direction of that clock hour's mean return over the previous 20 dates (D) or previous 8 same-weekday dates (W)
+   when |t| >= 2; enter at the bar's open, exit at its close; no 20:00-23:59 UTC bars. 14 instruments (7 USD majors, XAU, SPX500, NAS100, US30, DE30, UK100, JP225),
+   OANDA H1 bid/ask 2016-01 .. 2026-11-30.
+| cell | holdout net (n) | gross hold / disc / fresh | halves (net) | fresh net | +20% / delayed | trades/wk | verdict |
+|---|---|---|---|---|---|---|---|
+| D (20 days) | -0.096 (20067) | +0.001 (p 0.45) / +0.001 / -0.016 | -0.092 / -0.100 | -0.120 | -0.116 / -0.126 | 81 | RULED OUT |
+| W (8 weeks) | -0.090 (27785) | +0.008 (p 0.16) / -0.002 / +0.004 | -0.080 / -0.099 | -0.098 | -0.109 / -0.108 | 112 | RULED OUT |
+   Every instrument is net negative in both cells (least bad US30 -0.015 / -0.016). Self-tests: random walk gross -0.002 (se 0.005) / -0.004 (se 0.004); peek +0.56 / +0.57;
+   decision-bar exclusion checked directly (peeking the hour-h bar into the window changes ~1,000 of 3,732 EUR_USD signals and lifts their gross from +0.03 to +0.36).
+   Lesson: whatever recurring same-hour flow exists does not leave a rolling return pattern in OANDA's H1 prices; costs (0.09-0.13 R per one-hour trade) would need a far
+   bigger effect anyway.
+Variants this run: 2 (both pre-registered, none post-hoc). Running total: about 290 routine variants in 140 families (plus ~9,500 scan cells); 0 pass the strict bar.
+
+Best practice-trial candidate so far: RSI Breakout on the US indices (INDEX-M5, scripts/research_rsi_breakout_2026_11_24.py): holdout net +0.131 R (2021-2025.09, p 0.0005),
+fresh +0.097, +20% spread +0.124, one-bar delay +0.113, about 22 trades/week; caveats: 2016-2020 net -0.045, dozens of surrounding tests. ALREADY BUILT and ON
+(src/rsi_breakout_addon.py; live 7 trades, net +1.97 SGD), alongside RSI Open (src/rsi_open_addon.py, user request 2026-11-27; live 1 trade, -1.51 SGD). Deadline rule:
+practice trials exist, so nothing else is built. Runners-up: M1 month-end rebalancing (+0.028 / +0.088, 10.4/wk), Q1 ETF closing premium (+0.013 / +0.062, 8.5/wk).
+
+**Queue** (ranked): (1) report the RSI Breakout and RSI Open forward tests each run (fills vs signal close, missed signals vs a replay, mean R vs expectation, the 100-trade
+checks); (2) OANDA commodity CFD vs futures curve at roll dates (needs a contract-month price source); (3) JP225Y RSI breakout re-check on data after 2027-06;
+(4) Q1 re-check on fresh data after 2027-02; (5) Nikkei CFD vs CME gap on NEW data after 2026-12; (6) kimchi premium re-check after 2027-03; (7) intraday VIX divergence
+re-check after 2027-06. Dropped: rolling same-hour intraday periodicity (daily and weekly, FX/gold/indices, H1).
+
+Research result: 2026-12-01, 1 ideas tested, 0 credible
