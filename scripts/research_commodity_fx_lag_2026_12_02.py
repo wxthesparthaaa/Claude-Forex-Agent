@@ -75,11 +75,7 @@ def simulate(F, i, d, delay=0, spread_mult=1.0, rw=None, peek=False):
     hs_h, hs_l = (F["ah"][seg] - F["bh"][seg]) / 2 * spread_mult, (F["al"][seg] - F["bl"][seg]) / 2 * spread_mult
     if rw is not None:
         sig, rng = rw
-        steps = rng.normal(-0.5 * sig * sig, sig, len(seg))
-        path = F["mo"][ie] * np.exp(np.concatenate([[0.0], np.cumsum(steps[:-1])]))
-        ext = np.abs(rng.normal(0, sig, len(seg))) * path
-        nxt = np.append(path[1:], path[-1])
-        mo, mh, ml = path, np.maximum(path + ext, nxt), np.minimum(path - ext, nxt)
+        mo, mh, ml = th.rw_bars(F["mo"][ie], sig, len(seg), rng)
     if peek:
         d = 1 if mo[-1] >= mo[0] else -1
     em, fill = mo[0], mo[0] + d * hs_o[0]

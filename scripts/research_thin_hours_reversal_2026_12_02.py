@@ -66,6 +66,18 @@ def arrays(cs):
     return a
 
 
+def rw_bars(start, sig, n, rng, K=200):
+    """Driftless (in price) random walk with K sub-steps per bar (K=200: a coarse K=12 overshoots stops between sub-steps, +0.08 R bias seen): returns bar opens, highs, lows built from the SAME path (self-test fix 2026-12-02,
+    the first version drew highs / lows independently of the path, which biased stop fills; disclosed in the log)."""
+    s = sig / np.sqrt(K)
+    steps = rng.normal(-0.5 * s * s, s, n * K)
+    path = start * np.exp(np.concatenate([[0.0], np.cumsum(steps)]))
+    mo = path[0:n * K:K]
+    mh = np.array([path[k * K:(k + 1) * K + 1].max() for k in range(n)])
+    ml = np.array([path[k * K:(k + 1) * K + 1].min() for k in range(n)])
+    return mo, mh, ml
+
+
 def atr(a, i):
     h, l, c = a["mh"][i - 13:i + 1], a["ml"][i - 13:i + 1], a["mc"][i - 14:i]
     return float(np.mean(np.maximum(h, c) - np.minimum(l, c)))
@@ -107,12 +119,7 @@ def simulate(a, d, i23, direc, s, exit_h, entry_h=1, spread_mult=1.0, rw=None, p
     hs_h, hs_l = (a["ah"][seg] - a["bh"][seg]) / 2 * spread_mult, (a["al"][seg] - a["bl"][seg]) / 2 * spread_mult
     if rw is not None:                           # random walk replaces all outcome prices after the decision
         sig, rng = rw
-        steps = rng.normal(-0.5 * sig * sig, sig, len(seg))
-        path = a["mo"][ie] * np.exp(np.concatenate([[0.0], np.cumsum(steps[:-1])]))
-        rng_hl = np.abs(rng.normal(0, sig, len(seg))) * path
-        mo, mh, ml = path, path + rng_hl, path - rng_hl
-        nxt = np.append(path[1:], path[-1])
-        mh, ml = np.maximum(mh, nxt), np.minimum(ml, nxt)
+        mo, mh, ml = rw_bars(a["mo"][ie], sig, len(seg), rng)
     if peek:
         direc = 1 if mo[-1] >= mo[0] else -1
     entry_mid = mo[0]

@@ -12405,3 +12405,43 @@ checks); (2) OANDA commodity CFD vs futures curve at roll dates (needs a contrac
 re-check after 2027-06. Dropped: rolling same-hour intraday periodicity (daily and weekly, FX/gold/indices, H1).
 
 Research result: 2026-12-01, 1 ideas tested, 0 credible
+
+## 2026-12-02 -- daily research (scheduled routine): thin-hours (21:00-00:00 UTC) FX move reversal and commodity -> commodity-currency one-hour lag, both RULED OUT
+
+**Health check** (state-sync read 2026-12-01 22:36 UTC): heartbeat 22:35:04 UTC (app alive). Test suite 595 passed. OANDA (read-only): 0 open trades, 0 open positions;
+nothing unexpected. Dashboard: VWAP Scalp OFF (no VWAP trades since the last run), Crypto Flow OFF (no log entries expected; live record unchanged: 5 closed, 3 wins,
+net +1.27 SGD, about +0.05 per trade vs the past-data +0.05), RSI Breakout ON, RSI Open ON (gap filter off). Strategy balance 357.32 SGD (2,000 - 1,642.68).
+No trade of any test since the last run (Tue 1 Dec). Replay of 1 Dec with both modules' own detect_signal on real M5 bars (live fetch window, now = bar close + 1 min):
+NO signal on SPX500/NAS100/US30 in the cash session (the day's RSI 70/30 crosses were all outside it: SPX500 02:55 / 11:00 UTC, NAS100 02:50 / 06:20 / 10:45, US30 07:45),
+so nothing was missed. Live records unchanged: RSI Breakout 7 closed (3 wins), net +1.97 SGD; RSI Open 1 closed (0 wins), -1.51 SGD. Far too few to judge.
+
+**Tested** (both pre-registered and committed before any run: bbd2ed637, e33bb27e6).
+1. `scripts/research_thin_hours_reversal_2026_12_02.py` (K = 2, alpha 0.025). Mechanism: moves made while FX liquidity is at its daily low (21:00-00:00 UTC, NY close to
+   Tokyo morning) carry more temporary price impact and should revert. Window move z vs the previous 60 windows, |z| >= 1 -> FADE, enter 01:00 UTC (skip the rollover hour),
+   stop max(window move, H1 ATR14), exit 07:00 (T7) or 12:00 UTC (T12); Tue-Fri entries only (weekend gap excluded); 11 FX pairs + XAU (XAU produced NO trades: its daily
+   break leaves no 21:00/22:00 bars; disclosed, not changed). SELF-TEST FIX (self-test code only, before any result was read): the first random-walk null drew bar highs/lows
+   independently of the path (rw gross -0.31), then a 12-sub-step path overshot stops (+0.08); final null = 200 sub-steps per bar from one path (rw +0.007 / -0.007).
+| cell | holdout net (n) | gross hold / disc / fresh | halves (net) | fresh net | +20% / delayed | trades/wk | verdict |
+|---|---|---|---|---|---|---|---|
+| T7 | -0.066 (2762) | +0.045 (p 0.07) / -0.011 / +0.114 | -0.082 / -0.046 | -0.020 | -0.089 / -0.050 | 11.2 | RULED OUT |
+| T12 | -0.063 (2768) | +0.047 (p 0.12) / +0.039 / +0.126 | -0.103 / -0.012 | -0.008 | -0.085 / -0.052 | 11.2 | RULED OUT |
+   Self-tests: peek +0.72 / +0.88; decision window excluded from its own baseline (493 vs 491 EUR_USD signals). Lesson: a small reversal exists before costs and has grown
+   (holdout 2nd half +0.07..+0.10, fresh +0.11..+0.13) but the 01:00 UTC entry spread plus exit costs ~0.11 R per trade; net negative in every period and on 9-10 of 11 pairs.
+   Re-check possible after 2027-06 on new data (no new variants; same rule).
+2. `scripts/research_commodity_fx_lag_2026_12_02.py` (K = 1, alpha 0.05). Oil -> USD_CAD / USD_NOK, copper -> AUD_USD: leader one-hour |z| >= 2 with a quiet laggard
+   (|z| < 1) -> trade the laggard for 2 hours, 1.5 ATR stop. Holdout net -0.078 (n 2174, gross +0.024 p 0.10), discovery -0.143, halves -0.075 / -0.080, fresh -0.144
+   (gross -0.003), +20% -0.101, delayed -0.118, 8.8 trades/wk; every pair net negative (gross +0.015..+0.030). Self-tests: rw -0.016 (se 0.011), peek +0.51. RULED OUT:
+   like the 5-minute intra-OANDA test, OANDA's commodity currencies already reflect the commodity move within the hour.
+Variants this run: 3 (all pre-registered, none post-hoc). Running total: about 293 routine variants in 142 families (plus ~9,500 scan cells); 0 pass the strict bar.
+
+Best practice-trial candidate so far: RSI Breakout on the US indices (INDEX-M5, scripts/research_rsi_breakout_2026_11_24.py): holdout net +0.131 R (2021-2025.09, p 0.0005),
+fresh +0.097, +20% spread +0.124, one-bar delay +0.113, about 22 trades/week; caveats: 2016-2020 net -0.045, dozens of surrounding tests. ALREADY BUILT and ON
+(src/rsi_breakout_addon.py; live 7 trades, net +1.97 SGD), alongside RSI Open (src/rsi_open_addon.py, user request 2026-11-27; live 1 trade, -1.51 SGD). Deadline rule:
+practice trials exist, so nothing else is built. Runners-up: M1 month-end rebalancing (+0.028 / +0.088, 10.4/wk), Q1 ETF closing premium (+0.013 / +0.062, 8.5/wk).
+
+**Queue** (ranked): (1) report the RSI Breakout and RSI Open forward tests each run (missed signals vs a replay, mean R vs expectation, the 100-trade checks);
+(2) OANDA commodity CFD vs futures curve at roll dates (needs a contract-month price source); (3) JP225Y RSI breakout re-check on data after 2027-06; (4) Q1 re-check on
+fresh data after 2027-02; (5) Nikkei CFD vs CME gap on NEW data after 2026-12; (6) kimchi premium re-check after 2027-03; (7) intraday VIX divergence and thin-hours
+reversal re-checks after 2027-06. Dropped: thin-hours FX reversal (fade 21:00-00:00 UTC moves), commodity -> commodity-currency one-hour lag.
+
+Research result: 2026-12-02, 2 ideas tested, 0 credible
