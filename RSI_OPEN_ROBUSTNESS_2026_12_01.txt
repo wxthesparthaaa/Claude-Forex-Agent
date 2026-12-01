@@ -1,0 +1,107 @@
+RSI OPEN ROBUSTNESS, 2026-12-01 (scripts/research_rsi_open_robustness_2026_12_01.py, engine v2). Raw output.
+
+engine v2; same-candle pessimistic
+self-test: the baseline reproduces research_rsi_breakout_2026_11_24.simulate exactly ([1211, 1520, 1390] trades per index, 70/30, first 30 minutes)
+
+######## BASE-70: RSI 70/30, first 30 minutes, SPX500 + NAS100 + US30
+  trades 4121; net mean +0.122; gross mean +0.230
+
+  PART A - by index and period (net / gross mean R per trade, date-clustered se)
+   DISCOVERY 2016-2020        | ALL n 1892 net +0.022 (p 0.376) gross +0.195 | SPX500 n  553 net -0.188 (p 0.983) gross +0.129 | NAS100 n  727 net +0.214 (p 0.016) gross +0.315 | US30_U n  612 net -0.015 (p 0.570) gross +0.111
+   HOLDOUT 2021-01..2025-09   | ALL n 1799 net +0.181 (p 0.004) gross +0.230 | SPX500 n  530 net +0.115 (p 0.115) gross +0.208 | NAS100 n  652 net +0.349 (p 0.000) gross +0.383 | US30_U n  617 net +0.060 (p 0.241) gross +0.089
+   FRESH 2025-10..            | ALL n  430 net +0.320 (p 0.027) gross +0.383 | SPX500 n  128 net +0.360 (p 0.085) gross +0.455 | NAS100 n  141 net +0.554 (p 0.025) gross +0.640 | US30_U n  161 net +0.083 (p 0.331) gross +0.102
+   ALL                        | ALL n 4121 net +0.122 (p 0.005) gross +0.230 | SPX500 n 1211 net +0.002 (p 0.486) gross +0.198 | NAS100 n 1520 net +0.303 (p 0.000) gross +0.375 | US30_U n 1390 net +0.029 (p 0.305) gross +0.100
+
+  PART B - the three indices as ONE market family (family return per session day = sum of R / 3; no-trade days = 0)
+   DISCOVERY 2016-2020        session days  1289 (with a trade  924) | mean per session day +0.0108 R (se 0.0343, t +0.32) | per trading day +0.0151 | per trade +0.022 | trades/day 1.47
+      1-week block bootstrap: 95% interval of the mean per session day [-0.0524, +0.0775], one-sided P(mean <= 0) = 0.3705
+      4-week block bootstrap: 95% interval of the mean per session day [-0.0525, +0.0746], one-sided P(mean <= 0) = 0.3686
+   HOLDOUT 2021-01..2025-09   session days  1224 (with a trade  909) | mean per session day +0.0884 R (se 0.0331, t +2.67) | per trading day +0.1191 | per trade +0.181 | trades/day 1.47
+      1-week block bootstrap: 95% interval of the mean per session day [+0.0268, +0.1562], one-sided P(mean <= 0) = 0.0027
+      4-week block bootstrap: 95% interval of the mean per session day [+0.0325, +0.1499], one-sided P(mean <= 0) = 0.0007
+   FRESH 2025-10..            session days   295 (with a trade  232) | mean per session day +0.1554 R (se 0.0812, t +1.91) | per trading day +0.1976 | per trade +0.320 | trades/day 1.46
+      1-week block bootstrap: 95% interval of the mean per session day [+0.0030, +0.3253], one-sided P(mean <= 0) = 0.0225
+      4-week block bootstrap: 95% interval of the mean per session day [+0.0114, +0.3103], one-sided P(mean <= 0) = 0.0155
+   ALL                        session days  2808 (with a trade 2065) | mean per session day +0.0599 R (se 0.0230, t +2.60) | per trading day +0.0814 | per trade +0.122 | trades/day 1.47
+      1-week block bootstrap: 95% interval of the mean per session day [+0.0167, +0.1058], one-sided P(mean <= 0) = 0.0036
+      4-week block bootstrap: 95% interval of the mean per session day [+0.0167, +0.1018], one-sided P(mean <= 0) = 0.0028
+   FLAG F1 (holdout family net mean per session day > 0 and weekly bootstrap p < 0.025): YES  (mean +0.0884, p 0.0027)
+
+  PART C - concentration
+   total family net R +168.1 over 2808 session days | best 1% of days (28) earn 122% of it, best 5% (140) earn 359% | mean per session day after removing the best 10 days +0.0284, after removing the best 1% -0.0136
+   worst day -5.0 R (sum over indices), best day +31.9 R; days with a loss over 4 R: 23
+   by entry spread / stop distance (wide spreads = costly entries):
+     spread/stop low : n  1374 net +0.156 (se 0.066)
+     spread/stop mid : n  1373 net +0.201 (se 0.073)
+     spread/stop high: n  1374 net +0.010 (se 0.077)
+   by ATR / price at the signal (volatility regime):
+     atr/price   low : n  1374 net +0.073 (se 0.081)
+     atr/price   mid : n  1373 net +0.187 (se 0.075)
+     atr/price   high: n  1374 net +0.107 (se 0.069)
+     entry in the first 5 minutes after the open: n 0 net +nan (se nan)
+     entry 5-30 minutes after the open: n 4121 net +0.122 (se 0.047)
+   by year (net mean R per trade, n):
+     2016 +0.20 (376) | 2017 -0.17 (410) | 2018 +0.19 (360) | 2019 +0.19 (382) | 2020 -0.28 (364) | 2021 +0.33 (442) | 2022 +0.16 (367) | 2023 +0.03 (356) | 2024 +0.06 (346) | 2025 +0.18 (401) | 2026 +0.49 (317)
+   by weekday: M +0.269 (900) | T +0.235 (879) | W -0.099 (807) | T +0.068 (840) | F +0.113 (695)
+   leave out SPX500_USD: n 2910 net +0.172 (se 0.049, p 0.0002)
+   leave out NAS100_USD: n 2601 net +0.017 (se 0.049, p 0.3674)
+   leave out US30_USD: n 2731 net +0.170 (se 0.058, p 0.0016)
+
+  PART D - matched random entries (200 draws): same count of entries per index and session, random bar inside the first 30 minutes, random direction; same stop and exits
+   self-test: forced real entries reproduce the real trades exactly
+   null NET   mean +0.077 (sd 0.026, 5-95% +0.035..+0.119) | real NET   +0.122 | empirical one-sided p 0.035
+   null GROSS mean +0.176 (sd 0.026, 5-95% +0.132..+0.220) | real GROSS +0.230 | empirical one-sided p 0.005
+   FLAG F2 (real gross >= 95th percentile of the matched-random-entry null): YES
+
+engine v2; same-candle pessimistic
+self-test: the baseline reproduces research_rsi_breakout_2026_11_24.simulate exactly ([1211, 1520, 1390] trades per index, 70/30, first 30 minutes)
+
+######## BASE-75: RSI 75/25, first 30 minutes, SPX500 + NAS100 + US30
+  trades 2391; net mean +0.211; gross mean +0.317
+
+  PART A - by index and period (net / gross mean R per trade, date-clustered se)
+   DISCOVERY 2016-2020        | ALL n 1069 net +0.031 (p 0.367) gross +0.191 | SPX500 n  287 net -0.133 (p 0.827) gross +0.184 | NAS100 n  432 net +0.250 (p 0.029) gross +0.344 | US30_U n  350 net -0.103 (p 0.845) gross +0.007
+   HOLDOUT 2021-01..2025-09   | ALL n 1062 net +0.280 (p 0.004) gross +0.350 | SPX500 n  291 net +0.366 (p 0.018) gross +0.501 | NAS100 n  391 net +0.428 (p 0.001) gross +0.476 | US30_U n  380 net +0.062 (p 0.288) gross +0.103
+   FRESH 2025-10..            | ALL n  260 net +0.666 (p 0.008) gross +0.699 | SPX500 n   70 net +1.105 (p 0.011) gross +1.123 | NAS100 n   82 net +1.277 (p 0.001) gross +1.347 | US30_U n  108 net -0.082 (p 0.653) gross -0.068
+   ALL                        | ALL n 2391 net +0.211 (p 0.001) gross +0.317 | SPX500 n  648 net +0.225 (p 0.024) gross +0.429 | NAS100 n  905 net +0.420 (p 0.000) gross +0.492 | US30_U n  838 net -0.025 (p 0.639) gross +0.041
+
+  PART B - the three indices as ONE market family (family return per session day = sum of R / 3; no-trade days = 0)
+   DISCOVERY 2016-2020        session days  1289 (with a trade  631) | mean per session day +0.0087 R (se 0.0255, t +0.34) | per trading day +0.0177 | per trade +0.031 | trades/day 0.83
+      1-week block bootstrap: 95% interval of the mean per session day [-0.0376, +0.0598], one-sided P(mean <= 0) = 0.3682
+      4-week block bootstrap: 95% interval of the mean per session day [-0.0375, +0.0598], one-sided P(mean <= 0) = 0.3644
+   HOLDOUT 2021-01..2025-09   session days  1224 (with a trade  628) | mean per session day +0.0810 R (se 0.0310, t +2.61) | per trading day +0.1579 | per trade +0.280 | trades/day 0.87
+      1-week block bootstrap: 95% interval of the mean per session day [+0.0218, +0.1491], one-sided P(mean <= 0) = 0.0029
+      4-week block bootstrap: 95% interval of the mean per session day [+0.0268, +0.1402], one-sided P(mean <= 0) = 0.0007
+   FRESH 2025-10..            session days   295 (with a trade  163) | mean per session day +0.1957 R (se 0.0839, t +2.33) | per trading day +0.3542 | per trade +0.666 | trades/day 0.88
+      1-week block bootstrap: 95% interval of the mean per session day [+0.0416, +0.3718], one-sided P(mean <= 0) = 0.0053
+      4-week block bootstrap: 95% interval of the mean per session day [+0.0576, +0.3526], one-sided P(mean <= 0) = 0.0008
+   ALL                        session days  2808 (with a trade 1422) | mean per session day +0.0598 R (se 0.0199, t +3.00) | per trading day +0.1182 | per trade +0.211 | trades/day 0.85
+      1-week block bootstrap: 95% interval of the mean per session day [+0.0213, +0.1019], one-sided P(mean <= 0) = 0.0007
+      4-week block bootstrap: 95% interval of the mean per session day [+0.0220, +0.0989], one-sided P(mean <= 0) = 0.0006
+   FLAG F1 (holdout family net mean per session day > 0 and weekly bootstrap p < 0.025): YES  (mean +0.0810, p 0.0029)
+
+  PART C - concentration
+   total family net R +168.1 over 2808 session days | best 1% of days (28) earn 125% of it, best 5% (140) earn 295% | mean per session day after removing the best 10 days +0.0194, after removing the best 1% -0.0149
+   worst day -5.0 R (sum over indices), best day +52.2 R; days with a loss over 4 R: 7
+   by entry spread / stop distance (wide spreads = costly entries):
+     spread/stop low : n   797 net +0.318 (se 0.096)
+     spread/stop mid : n   797 net +0.260 (se 0.103)
+     spread/stop high: n   797 net +0.054 (se 0.109)
+   by ATR / price at the signal (volatility regime):
+     atr/price   low : n   797 net +0.126 (se 0.119)
+     atr/price   mid : n   797 net +0.246 (se 0.103)
+     atr/price   high: n   797 net +0.260 (se 0.103)
+     entry in the first 5 minutes after the open: n 0 net +nan (se nan)
+     entry 5-30 minutes after the open: n 2391 net +0.211 (se 0.070)
+   by year (net mean R per trade, n):
+     2016 +0.16 (228) | 2017 -0.12 (242) | 2018 +0.15 (192) | 2019 +0.18 (233) | 2020 -0.27 (174) | 2021 +0.41 (253) | 2022 +0.51 (209) | 2023 -0.07 (199) | 2024 +0.12 (209) | 2025 +0.32 (261) | 2026 +0.86 (191)
+   by weekday: M +0.347 (525) | T +0.151 (545) | W -0.013 (461) | T +0.280 (485) | F +0.294 (375)
+   leave out SPX500_USD: n 1743 net +0.206 (se 0.065, p 0.0008)
+   leave out NAS100_USD: n 1486 net +0.084 (se 0.075, p 0.1322)
+   leave out US30_USD: n 1553 net +0.338 (se 0.089, p 0.0001)
+
+  PART D - matched random entries (200 draws): same count of entries per index and session, random bar inside the first 30 minutes, random direction; same stop and exits
+   self-test: forced real entries reproduce the real trades exactly
+   null NET   mean +0.156 (sd 0.039, 5-95% +0.095..+0.212) | real NET   +0.211 | empirical one-sided p 0.055
+   null GROSS mean +0.257 (sd 0.040, 5-95% +0.191..+0.316) | real GROSS +0.317 | empirical one-sided p 0.045
+   FLAG F2 (real gross >= 95th percentile of the matched-random-entry null): YES

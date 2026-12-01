@@ -174,7 +174,7 @@ def benchmark(raw, w):
     dl = np.diff(np.log(mid))
     sig = float(1.4826 * np.median(np.abs(dl - np.median(dl))))
     rows = []
-    for seed in (301, 302, 303):
+    for seed in ENG.bench_seeds((301, 302, 303)):
         rg = np.random.default_rng(seed)
         n = len(raw["t"])
         K = 60

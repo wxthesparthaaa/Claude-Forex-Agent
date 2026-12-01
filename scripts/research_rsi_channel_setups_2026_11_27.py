@@ -169,7 +169,7 @@ def benchmark(raw):
     sig = float(1.4826 * np.median(np.abs(dl - np.median(dl))))
     cells = [(su, ln, ex) for su in SETUPS for ln in LINES for ex in EXITS]
     rows = {k: [] for k in cells}
-    for seed in (1401, 1402, 1403):
+    for seed in ENG.bench_seeds((1401, 1402, 1403)):
         rg = np.random.default_rng(seed)
         n = len(raw["t"])
         K = 40

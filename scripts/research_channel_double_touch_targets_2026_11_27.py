@@ -128,7 +128,7 @@ def benchmark(raw):
     dl = np.diff(np.log(mid))
     sig = float(1.4826 * np.median(np.abs(dl - np.median(dl))))
     rows = {rc: [] for rc in RECIPES}
-    for seed in (601, 602, 603):
+    for seed in ENG.bench_seeds((601, 602, 603)):
         rg = np.random.default_rng(seed)
         n = len(raw["t"])
         K = 60

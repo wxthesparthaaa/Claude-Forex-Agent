@@ -90,7 +90,7 @@ def selftest(raws_specs):
     dl = np.diff(np.log(mid))
     sig = float(1.4826 * np.median(np.abs(dl - np.median(dl))))
     rows = []
-    for seed in (901, 902):
+    for seed in ENG.bench_seeds((901, 902), 8):
         rg = np.random.default_rng(seed)
         n = len(t)
         K = 20

@@ -61,7 +61,7 @@ def benchmark(raw):
     sig = float(1.4826 * np.median(np.abs(dl - np.median(dl))))
     rows = {(t_[0], s[0]): [] for t_ in IX.TARGETS for s in IX.STOPS}
     p0 = float(mid[0])
-    for seed in (601, 602, 603):
+    for seed in ENG.bench_seeds((601, 602, 603)):
         rg = np.random.default_rng(seed)
         n = len(raw["t"])
         K = 40

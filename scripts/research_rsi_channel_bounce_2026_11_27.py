@@ -112,7 +112,7 @@ def cell_rows(ctxs, lines, zone, exit_mode, fm=1.0, delay=0):
 def benchmark(raw):
     cells = [(ln, z, ex) for ln in LINES for z in ZONES for ex in EXITS]
     rows = {k: [] for k in cells}
-    for seed in (1701, 1702, 1703):
+    for seed in ENG.bench_seeds((1701, 1702, 1703)):
         S = R.make_ctx(__import__("research_confirmations_2026_11_27").synth(raw, seed))
         for (ln, z, ex) in cells:
             rows[(ln, z, ex)] += simulate(S, signals(S, ln[0], ln[1], z), ln[0], ln[1], ex, S["raw"])

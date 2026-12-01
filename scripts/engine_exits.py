@@ -65,5 +65,17 @@ def with_open_extrema(op, hi, lo):
     return np.maximum(hi, op), np.minimum(lo, op)
 
 
+BENCH_SEEDS = int(os.environ.get("ENGINE_BENCH_SEEDS", "20"))
+
+
+def bench_seeds(base, n=None):
+    """Seeds of the random-walk benchmark. LEGACY: the original 2-3 seeds. v2: the same first seeds extended to n (default ENGINE_BENCH_SEEDS = 20), because the standard error of a
+    3-seed benchmark (about 0.04 R) was the largest single loss of power in the verdict pipeline (power_calibration_2026_11_29.py); 20 seeds bring it to about 0.015."""
+    if LEGACY:
+        return tuple(base)
+    n = BENCH_SEEDS if n is None else n
+    return tuple(base[0] + i for i in range(max(n, len(base))))
+
+
 def ctl(label=""):
     return f"engine {'LEGACY' if LEGACY else 'v2'}; same-candle {'pessimistic' if PESS_DEFAULT else 'optimistic'}{(' ' + label) if label else ''}"

@@ -131,7 +131,7 @@ def selftest(dirpath, raws):
     dl = np.diff(np.log(mid))
     sig = float(1.4826 * np.median(np.abs(dl - np.median(dl))))
     allrows = []
-    for seed in (101, 102, 103):
+    for seed in ENG.bench_seeds((101, 102, 103)):
         rg = np.random.default_rng(seed)
         n = len(tt0)
         K = 60

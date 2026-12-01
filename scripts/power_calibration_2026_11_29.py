@@ -7,7 +7,7 @@ a draw from Normal(0, 0.04) (the observed se of the benchmark) and the gate need
 GATES (pooled gross verdict, as report() v2): pooled p < alpha (one-sided, z-test on the pooled mean), discovery mean > 0, holdout mean > 0, long mean > 0 and short mean > 0, mean > 0 on a majority (>= 5) of the 9 instruments, benchmark excess z >= 2; INSUFFICIENT if holdout n < 150.
 GRID: mu in {0, 0.02, 0.05, 0.08, 0.15, 0.25}; n_total in {1400 (the size of a typical forex cell), 5000}; sd in {1.0, 1.3}; alpha in {0.0042 (K = 12), 0.0028 (K = 18), 0.05 (a single pre-registered test)}. 20,000 simulations per cell, seeded.
 ALSO printed: the number of independent trades needed for 80 % power on the pooled-p gate alone (normal approximation), and the joint pass rate of the PROFITABLE verdict when the same mu is the NET expectancy (holdout net p < alpha, +20 % cost and delay stress approximated by mu - 0.02, fresh net > 0).
-Run: python scripts/power_calibration_2026_11_29.py
+Run: python scripts/power_calibration_2026_11_29.py [benchmark se, default 0.04]
 """
 import math
 import sys
@@ -15,7 +15,7 @@ import sys
 import numpy as np
 
 SIMS = 20000
-BENCH_SE = 0.04
+BENCH_SE = float(sys.argv[1]) if len(sys.argv) > 1 else 0.04   # 0.04 = 3 seeds (original); 0.015 = 20 seeds (engine v2); 0 = no benchmark noise
 
 
 def sim(mu, n, sd, alpha, rng, net=False):

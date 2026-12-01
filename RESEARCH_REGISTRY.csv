@@ -156,6 +156,7 @@ research_rsi_open_costs_2026_11_27.py,2026-11-27,pre-registered,,,M5 indices,"EX
 research_rsi_open_improve_2026_11_27.py,2026-11-27,pre-registered,,0.05,M5 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",v2 from 2026-11-29
 research_rsi_open_replication_2026_11_27.py,2026-11-27,pre-registered,4,0.05,M5 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",v2 from 2026-11-29
 research_rsi_open_risk_2026_11_27.py,2026-11-27,pre-registered,,,M5,"EXPOSED (discovery, holdout and fresh windows all inspected)",v2 from 2026-11-29
+research_rsi_open_robustness_2026_12_01.py,2026-12-01,pre-registered,2,0.05,M5 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",v2 from 2026-11-29
 research_rsi_opening_asia_long_2026_11_27.py,2026-11-27,pre-registered,1,0.05,M15 M5 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",v2 from 2026-11-29
 research_rsi_opening_family_2026_11_27.py,2026-11-27,pre-registered,18,0.05,M15 M5 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",v2 from 2026-11-29
 research_rsi_opening_sessions_2026_11_27.py,2026-11-27,pre-registered,4,0.05,M15 M5 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",v2 from 2026-11-29

@@ -87,7 +87,7 @@ def benchmark(raw):
     keys = [(w[0], t_[0], s[0]) for w in WINDOWS + (REST,) for t_ in TARGETS for s in STOPS]
     rows = {k: [] for k in keys}
     p0 = float(mid[0])
-    for seed in (1201, 1202, 1203):
+    for seed in ENG.bench_seeds((1201, 1202, 1203)):
         rg = np.random.default_rng(seed)
         n = len(raw["t"])
         K = 40

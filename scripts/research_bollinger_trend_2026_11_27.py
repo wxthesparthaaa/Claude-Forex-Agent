@@ -207,7 +207,7 @@ def benchmark(raw):
     dl = np.diff(np.log(mid))
     sig = float(1.4826 * np.median(np.abs(dl - np.median(dl))))
     rows = {(dm, k, sl): [] for dm in DIRS for k in BANDS for sl in SLS}
-    for seed in (1301, 1302, 1303):
+    for seed in ENG.bench_seeds((1301, 1302, 1303)):
         rg = np.random.default_rng(seed)
         n = len(raw["t"])
         K = 40

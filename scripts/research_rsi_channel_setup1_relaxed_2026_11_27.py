@@ -31,7 +31,7 @@ def benchmark(raw, tol, win, ln):
     sig = float(1.4826 * np.median(np.abs(dl - np.median(dl))))
     rows = []
     set_touch(tol, win)
-    for seed in (1501, 1502, 1503):
+    for seed in ENG.bench_seeds((1501, 1502, 1503)):
         rg = np.random.default_rng(seed)
         n = len(raw["t"])
         K = 40

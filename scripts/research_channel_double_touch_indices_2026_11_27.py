@@ -175,7 +175,7 @@ def benchmark(raw):
     keys = [(c, t_[0], s[0]) for c in ("cash", "all") for t_ in TARGETS for s in STOPS]
     rows = {k: [] for k in keys}
     p0 = float(mid[0])
-    for seed in (1101, 1102, 1103):
+    for seed in ENG.bench_seeds((1101, 1102, 1103)):
         rg = np.random.default_rng(seed)
         n = len(raw["t"])
         K = 40

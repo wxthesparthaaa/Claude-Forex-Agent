@@ -188,7 +188,7 @@ def selftest(raws):
     dl = np.diff(np.log(mid))
     sig = float(1.4826 * np.median(np.abs(dl - np.median(dl))))
     rows = []
-    for seed in (401, 402, 403):
+    for seed in ENG.bench_seeds((401, 402, 403)):
         rg = np.random.default_rng(seed)
         n = len(raw["t"])
         K = 60

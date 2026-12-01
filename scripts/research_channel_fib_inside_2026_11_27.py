@@ -245,7 +245,7 @@ def selftest(raws):
     mid = (d["bid_c"] + d["ask_c"]) / 2
     sig = float(1.4826 * np.median(np.abs(np.diff(np.log(mid)) - np.median(np.diff(np.log(mid))))))
     rows = []
-    for seed in (301, 302, 303):
+    for seed in ENG.bench_seeds((301, 302, 303)):
         rg = np.random.default_rng(seed)
         n = len(d["t"])
         K = 60

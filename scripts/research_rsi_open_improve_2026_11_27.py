@@ -86,7 +86,7 @@ class Inst:
         return gap_ok, trend_ok, volx, volreg
 
 
-def simulate(inst, hi, lo, stop_mult=1.5, exit_mode="rsi50", time_exit=False, filt=None, gross=False):
+def simulate(inst, hi, lo, stop_mult=1.5, exit_mode="rsi50", time_exit=False, filt=None, gross=False, forced=None):
     """returns a list of trades (dicts) for the opening window; exit_mode in rsi50, rsi4060, none, trail."""
     raw_d = inst.d
     t, rsi, atr, last, mod = inst.t, inst.rsi, inst.atr, inst.last, inst.mod
@@ -102,11 +102,13 @@ def simulate(inst, hi, lo, stop_mult=1.5, exit_mode="rsi50", time_exit=False, fi
     el = ok & (prev <= hi) & (rsi > hi)
     es = ok & (prev >= lo) & (rsi < lo)
     cand = np.flatnonzero((el | es) & (last >= 0))
+    if forced is not None:   # matched random entries (research_rsi_open_robustness): {signal bar index: direction}; everything else (window, stop, exits, one position) unchanged
+        cand = np.array(sorted(i for i in forced if last[i] >= 0), dtype=np.int64)
     for i in cand:
         i = int(i)
         if i < free or not np.isfinite(atr[i]) or (mod[i] - inst.open) >= OPEN_WIN:
             continue
-        d = 1 if el[i] else -1
+        d = forced[i] if forced is not None else (1 if el[i] else -1)
         if filt is not None:
             gap, trend, volx, volreg = inst.features(i)
             if filt == "F1" and (gap is None or gap * d < 0):
@@ -153,7 +155,7 @@ def simulate(inst, hi, lo, stop_mult=1.5, exit_mode="rsi50", time_exit=False, fi
         if exit_px is None:
             exit_px = bc[end] if d == 1 else ac[end]
         pnl = (exit_px - fill) * d
-        out.append({"date": datetime.fromtimestamp(int(t[e]), timezone.utc).date().isoformat(), "pair": inst.name, "R": pnl / (1.5 * atr[i]) if False else pnl / dist, "dir": d,
+        out.append({"date": datetime.fromtimestamp(int(t[e]), timezone.utc).date().isoformat(), "pair": inst.name, "R": pnl / (1.5 * atr[i]) if False else pnl / dist, "dir": d, "sig": i, "ent": e, "spr": float(ao[e] - bo[e]), "dist": float(dist), "volr": float(atr[i] / inst.mc[i]),
                     "w": 1.0 + min(max((abs(rsi[i] - 50.0) - 20.0) / 20.0, 0.0), 1.0)})
         free = m_exit
     return out

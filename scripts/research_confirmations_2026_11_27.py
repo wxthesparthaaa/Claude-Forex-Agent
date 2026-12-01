@@ -272,7 +272,7 @@ def synth(raw, seed):
 def benchmark(raw):
     cells = [(su, cf) for su in R.SETUPS for cf in CONFS + ("NONE",)]
     rows = {k: [] for k in cells}
-    for seed in (1601, 1602, 1603):
+    for seed in ENG.bench_seeds((1601, 1602, 1603)):
         S = R.make_ctx(synth(raw, seed))
         P = R.make_ctx(synth(raw, seed + 50))
         add_indicators(S, "EUR_USD", P, 1)
