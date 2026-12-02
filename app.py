@@ -25,6 +25,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "src"))
 from flask import Flask, render_template, redirect, url_for, request, flash, send_file
 from dotenv import load_dotenv
 from apscheduler.schedulers.background import BackgroundScheduler
+from apscheduler.triggers.date import DateTrigger
 from apscheduler.triggers.interval import IntervalTrigger
 
 # override=True: this project's own .env MUST win over any ambient
@@ -53,8 +54,8 @@ from trade_monitor import check_open_trades, live_trades_view, cancel_all_open_t
 from autopilot import PhaseState
 from journal_export import build_journal_workbook
 from crypto_flow_addon import check_crypto_flow, CRYPTO_FLOW_TAG
-from rsi_breakout_addon import check_rsi_breakout, RSI_BREAKOUT_TAG
-from rsi_open_addon import check_rsi_open
+from rsi_breakout_addon import check_rsi_breakout, RSI_BREAKOUT_TAG, STATUS as RSI_BREAKOUT_STATUS
+from rsi_open_addon import check_rsi_open, STATUS as RSI_OPEN_STATUS
 from headline_archive import archive_headlines
 from vwap_scalp_addon import (check_vwap_scalp_opportunities, vwap_scalp_pacing_snapshot, VWAP_SCALP_TAG,
                               VWAP_SCALP_PAIRS, WATCH_START_HOUR, WATCH_END_HOUR)
@@ -674,6 +675,7 @@ def dashboard():
         crypto_flow_enabled=state.crypto_flow_enabled,
         rsi_breakout_enabled=state.rsi_breakout_enabled,
         rsi_open_enabled=state.rsi_open_enabled,
+        rsi_status_lines=RSI_BREAKOUT_STATUS.lines() + RSI_OPEN_STATUS.lines(),
         rsi_open_gap_filter_enabled=state.rsi_open_gap_filter_enabled,
         vwap_scalp_daily_cap_enabled=state.vwap_scalp_daily_cap_enabled,
         vwap_scalp_target_multiple_enabled=state.vwap_scalp_target_multiple_enabled,
@@ -1031,6 +1033,22 @@ def settings():
     return redirect(url_for("dashboard"))
 
 
+def catch_up_rsi_checks():
+    """One extra RSI Breakout + RSI Open check shortly after every boot (added 2026-12-02). Every jobs' first regular tick is a full 5 minutes after boot (see
+    start_scheduler), and an RSI signal is only valid for 8 minutes after its bar closes, so a restart during the US open (27 Nov: the 09:30 NAS100 short) could
+    silently drop a signal. State is re-pulled first so this process cannot act on a bar another instance (e.g. the one being replaced during a deploy) already
+    handled; the add-ons' own once-per-bar log, the open-position check and the 8-minute freshness rule are unchanged, and both return at once when their toggle is off."""
+    try:
+        pull_state_from_github()
+    except Exception as e:
+        print(f"WARNING: catch-up: pull_state_from_github failed, continuing with local state: {e}", flush=True)
+    for name, fn in (("RSI Breakout", check_rsi_breakout), ("RSI Open", check_rsi_open)):
+        try:
+            fn()
+        except Exception as e:
+            print(f"WARNING: catch-up check of {name} failed: {e}", flush=True)
+
+
 def start_scheduler():
     scheduler = BackgroundScheduler()
     # Real incident: Render's free tier sleeps the whole process after
@@ -1075,6 +1093,8 @@ def start_scheduler():
     scheduler.add_job(check_rsi_breakout, IntervalTrigger(minutes=5, start_date=now + timedelta(minutes=5)))
     # RSI Open (off by default): the same cadence; does nothing (no API calls) outside 09:30-10:10 New York unless one of its positions is open, and returns at once when the toggle is off.
     scheduler.add_job(check_rsi_open, IntervalTrigger(minutes=5, start_date=now + timedelta(minutes=5)))
+    # One-off catch-up check 60 seconds after boot for the two RSI add-ons (see catch_up_rsi_checks); misfire_grace_time keeps it from being dropped if the scheduler is briefly busy.
+    scheduler.add_job(catch_up_rsi_checks, DateTrigger(run_date=now + timedelta(seconds=60)), misfire_grace_time=180)
     # Headline archive (read-only research data, no trading effect): hourly, collects market headlines from Finnhub and public RSS feeds into config/headline_archive.json
     # plus one write-once file per completed UTC day -- see src/headline_archive.py. It never raises, and max_instances=1 stops a slow run from overlapping the next.
     scheduler.add_job(archive_headlines, IntervalTrigger(minutes=60, start_date=now + timedelta(minutes=3)), max_instances=1, coalesce=True)

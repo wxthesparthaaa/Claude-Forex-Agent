@@ -229,6 +229,79 @@ def detect_signal(bars: list, now: datetime):
     return {"direction": direction, "bar": start.strftime("%Y-%m-%dT%H:%M"), "rsi": rsi[last], "atr": atr, "close": closes[last]}
 
 
+# ------------------------------------------------------------------ what the last check saw (display only: it never changes a decision)
+
+def reading(bars: list, now: datetime, cross=None, window_ok=None, label: str = "70/30") -> dict:
+    """What the last complete bar says and WHY it is or is not a signal, in the same order of checks as detect_signal (this is for the dashboard
+    so that 'quiet' and 'broken' can be told apart). cross / window_ok default to this module's rule; the RSI Open add-on passes its own."""
+    cross = cross or cross_direction
+    window_ok = window_ok or signal_window_ok
+    if not bars:
+        return {"reason": "no complete bars returned"}
+    last = len(bars) - 1
+    start = bars[last][0]
+    rsi = rsi_series([b[3] for b in bars])
+    cur = rsi[last]
+    age = (now - (start + timedelta(minutes=BAR_MINUTES))).total_seconds() / 60.0
+    out = {"bar": start.strftime("%H:%M"), "rsi": None if cur is None else round(cur, 1), "age_min": round(age, 1), "n_bars": len(bars)}
+    if len(bars) < HISTORY_BARS // 2:
+        out["reason"] = f"only {len(bars)} bars fetched (needs {HISTORY_BARS // 2})"
+    elif last >= 1 and (bars[last][0] - bars[last - 1][0]) > timedelta(minutes=3 * BAR_MINUTES):
+        out["reason"] = "a gap before the last bar"
+    elif not window_ok(start):
+        out["reason"] = "last bar is outside the signal window (pre-market, after the window, a weekend or a holiday)"
+    elif age > SIGNAL_MAX_AGE_MINUTES:
+        out["reason"] = f"last bar closed {age:.0f} min ago (market shut or feed late)"
+    elif last >= 1 and cross(rsi[last - 1], rsi[last]):
+        out["reason"] = "SIGNAL"
+    else:
+        out["reason"] = f"no {label} cross on the last bar"
+    return out
+
+
+class Status:
+    """In-memory record of the latest check of one add-on: when it ran, a note, and the last reading per instrument. Not persisted (a restart resets
+    it, which is itself informative: the page then says no check has run since boot)."""
+
+    STALE_MINUTES = 12            # a healthy add-on checks every 5 minutes
+
+    def __init__(self, name: str):
+        self.name = name
+        self.booted_at = datetime.now(timezone.utc)
+        self.tick_at = None
+        self.note = "no check has run since this process started"
+        self.instruments = {}
+        self._lock = threading.Lock()
+
+    def tick(self, note: str = None) -> None:
+        with self._lock:
+            self.tick_at = datetime.now(timezone.utc)
+            if note is not None:
+                self.note = note
+
+    def set(self, instrument: str, info: dict) -> None:
+        with self._lock:
+            self.instruments[instrument] = info
+
+    def lines(self, now: datetime = None) -> list:
+        now = now or datetime.now(timezone.utc)
+        with self._lock:
+            if self.tick_at is None:
+                return [f"{self.name}: no check has run since this process started at {self.booted_at.strftime('%H:%M')} UTC"]
+            age = (now - self.tick_at).total_seconds() / 60.0
+            head = f"{self.name}: last check {self.tick_at.strftime('%H:%M:%S')} UTC ({age:.0f} min ago)" + (" -- LATE, the 5-minute check may not be running" if age > self.STALE_MINUTES else "") + f" -- {self.note}"
+            rows = []
+            for ins in INSTRUMENTS:
+                i = self.instruments.get(ins)
+                if i:
+                    rsi = "" if i.get("rsi") is None else f"RSI {i['rsi']} (bar {i.get('bar', '?')}): "
+                    rows.append(f"{ins[:6]} {rsi}{i.get('reason', '')}")
+            return [head] + rows
+
+
+STATUS = Status("RSI Breakout")
+
+
 # ------------------------------------------------------------------ log of acted-on signals
 
 def load_log() -> list:
@@ -377,9 +450,12 @@ def _check_unsafe(client, enabled, now) -> list:
 
     state = load_state()
     if not (enabled if enabled is not None else state.rsi_breakout_enabled):
+        STATUS.tick("the toggle is OFF: nothing runs")
         return []
     if not is_auto_execute_mode(PhaseState(**state.phase_state)):
+        STATUS.tick("autopilot is not active: nothing runs")
         return []
+    STATUS.tick("checking")
     client = client or OandaClient()
     now = now or datetime.now(timezone.utc)
     opened = []
@@ -410,14 +486,19 @@ def _check_unsafe(client, enabled, now) -> list:
         risk_config = risk_config_from_state(state)
     except Exception as e:
         print(f"WARNING: RSI Breakout tick failed before opening: {e}", flush=True)
+        STATUS.tick(f"FAILED before looking for entries: {type(e).__name__}: {e}"[:200])
         return opened
     for instrument in INSTRUMENTS:
         if instrument in held_instruments:
+            STATUS.set(instrument, {"reason": "a position is open: no new entry until it closes"})
             continue
         try:
-            signal = detect_signal(_fetch_bars(client, instrument, now), now)
+            bars = _fetch_bars(client, instrument, now)
+            signal = detect_signal(bars, now)
+            STATUS.set(instrument, reading(bars, now))
         except Exception as e:
             print(f"WARNING: RSI Breakout could not read {instrument}: {e}", flush=True)
+            STATUS.set(instrument, {"reason": f"COULD NOT READ PRICES: {type(e).__name__}"})
             continue
         if signal is None or bar_already_handled(log, instrument, signal["bar"]):
             continue
@@ -439,6 +520,7 @@ def _check_unsafe(client, enabled, now) -> list:
                 account = account_state_from_tracked_capital(state, load_journal())
             except Exception:
                 pass
+    STATUS.tick(f"check finished, {len(opened)} opened")
     print(f"INFO: RSI Breakout tick finished -- {len(opened)} opened", flush=True)
     return opened
 

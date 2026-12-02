@@ -21,6 +21,16 @@ services:
         - README.md
         - PROJECT_LOG.md
         - "*.docx"
+        # Research-only files (2026-12-02): a push that touches ONLY these must not rebuild and restart the live bot. A restart delays the first
+        # RSI check by 5 minutes and a signal is only valid for 8 minutes, so a research commit during the US open could cost a trade (27 Nov: the
+        # 09:30 NAS100 short was missed in the same minute as a research push). requirements.txt is deliberately NOT ignored.
+        - scripts/**
+        - tests/**
+        - "*.md"
+        - "**/*.md"
+        - "*.csv"
+        - ENGINE_V2_RERUN_*.txt
+        - RSI_OPEN_ROBUSTNESS_*.txt
     envVars:
       - key: GITHUB_TOKEN
         sync: false

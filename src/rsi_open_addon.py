@@ -279,6 +279,9 @@ def _close(client, entry: dict, why: str) -> None:
 
 # ------------------------------------------------------------------ the scheduled tick
 
+STATUS = rb.Status("RSI Open")
+
+
 def check_rsi_open(client: OandaClient = None, enabled: bool = None, now: datetime = None) -> list:
     if not _lock.acquire(blocking=False):
         return []
@@ -293,13 +296,17 @@ def _check_unsafe(client, enabled, now) -> list:
 
     state = load_state()
     if not (enabled if enabled is not None else state.rsi_open_enabled):
+        STATUS.tick("the toggle is OFF: nothing runs")
         return []
     if not is_auto_execute_mode(PhaseState(**state.phase_state)):
+        STATUS.tick("autopilot is not active: nothing runs")
         return []
     now = now or datetime.now(timezone.utc)
     open_now = [e for e in open_entries(load_journal()) if e.get("experiment_tag") == RSI_OPEN_TAG]
     if not open_now and not in_fetch_window(now):
+        STATUS.tick("outside the opening window (09:30-10:10 New York): nothing to check, no price requests")
         return []                                           # nothing to manage and outside the opening range: no API calls
+    STATUS.tick("checking")
     client = client or OandaClient()
     opened = []
 
@@ -322,6 +329,7 @@ def _check_unsafe(client, enabled, now) -> list:
 
     # 2) entries (only inside the opening-range fetch window)
     if not in_fetch_window(now):
+        STATUS.tick(f"managed open positions only (outside the opening window), {len(opened)} opened")
         return opened
     log = load_log()
     journal = load_journal()
@@ -331,14 +339,19 @@ def _check_unsafe(client, enabled, now) -> list:
         risk_config = risk_config_from_state(state)
     except Exception as e:
         print(f"WARNING: RSI Open tick failed before opening: {e}", flush=True)
+        STATUS.tick(f"FAILED before looking for entries: {type(e).__name__}: {e}"[:200])
         return opened
     for instrument in INSTRUMENTS:
         if instrument in held_instruments:
+            STATUS.set(instrument, {"reason": "a position is open: no new entry until it closes"})
             continue
         try:
-            signal = detect_signal(rb._fetch_bars(client, instrument, now), now)
+            bars = rb._fetch_bars(client, instrument, now)
+            signal = detect_signal(bars, now)
+            STATUS.set(instrument, rb.reading(bars, now, cross=cross_direction, window_ok=opening_window_ok, label="75/25"))
         except Exception as e:
             print(f"WARNING: RSI Open could not read {instrument}: {e}", flush=True)
+            STATUS.set(instrument, {"reason": f"COULD NOT READ PRICES: {type(e).__name__}"})
             continue
         if signal is None or bar_already_handled(log, instrument, signal["bar"]):
             continue
@@ -375,6 +388,7 @@ def _check_unsafe(client, enabled, now) -> list:
                 account = account_state_from_tracked_capital(state, load_journal())
             except Exception:
                 pass
+    STATUS.tick(f"check finished, {len(opened)} opened")
     print(f"INFO: RSI Open tick finished -- {len(opened)} opened", flush=True)
     return opened
 
