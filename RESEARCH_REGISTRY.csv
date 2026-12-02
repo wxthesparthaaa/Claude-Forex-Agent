@@ -9,6 +9,7 @@ research_boj_rinban_cover_2026_11_13.py,2026-11-13,pre-registered,2,0.025,H1 ind
 research_bollinger_trend_2026_11_27.py,2026-11-27,pre-registered,8,0.05,M15 H4 9 FX pairs,"EXPOSED (discovery, holdout and fresh windows all inspected)",v2 from 2026-11-29
 research_bond_cfds_2026_10_25.py,2026-10-25,pre-registered,4,0.05,H4,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
 research_bond_lead_2026_10_24.py,2026-10-24,pre-registered,6,0.05,H1 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
+research_cash_open_gap_2026_11_30.py,2026-11-30,pre-registered,4,0.05,M5 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",v2 from 2026-11-29
 research_cb_premeeting_drift_2026_11_19.py,2026-11-19,pre-registered,3,0.05,H1 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
 research_channel_breakout_backtest_2026_11_27.py,2026-11-27,pre-registered,4,0.05,M15 H4 9 FX pairs,"EXPOSED (discovery, holdout and fresh windows all inspected)",v2 from 2026-11-29
 research_channel_breakout_diagnostics_2026_11_27.py,2026-11-27,pre-registered,,,M15 H4 9 FX pairs,"EXPOSED (discovery, holdout and fresh windows all inspected)",v2 from 2026-11-29
@@ -38,6 +39,7 @@ research_channel_fib_inside_srstop_2026_11_27.py,2026-11-27,pre-registered,6,0.0
 research_china_margin_flow_2026_11_23.py,2026-11-23,pre-registered,1,0.05,H1 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
 research_close_reversal_2026_10_30.py,2026-10-30,pre-registered,3,0.0167,M15 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
 research_commodity_fx_lag_2026_10_26.py,2026-10-26,pre-registered,4,0.05,D1,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
+research_commodity_fx_lag_2026_12_02.py,2026-12-02,pre-registered,1,,H1 gold,"EXPOSED (discovery, holdout and fresh windows all inspected)",v2 from 2026-11-29
 research_commodity_momentum_2026_10_24.py,2026-10-24,pre-registered,,0.05,,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
 research_confirmations_2026_11_27.py,2026-11-27,pre-registered,18,0.05,M15 H4 9 FX pairs,"EXPOSED (discovery, holdout and fresh windows all inspected)",v2 from 2026-11-29
 research_continuations_2026_10_24.py,2026-10-24,pre-registered,,0.05,,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
@@ -104,6 +106,8 @@ research_index_trend_replication_2026_11_22.py,2026-11-22,pre-registered,2,0.05,
 research_index_trend_tf_2026_11_22.py,2026-11-22,pre-registered,3,0.05,M15 M5 H1 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
 research_intl_index_fetch_2026_11_22.py,2026-11-22,exploratory (no pre-registration text),,,M15 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
 research_intl_index_sessions_2026_10_30.py,2026-10-30,pre-registered,2,0.025,M15 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
+research_intra_oanda_lag_2026_11_30.py,2026-11-30,pre-registered,2,0.025,M5 gold crypto,"EXPOSED (discovery, holdout and fresh windows all inspected)",v2 from 2026-11-29
+research_intraday_periodicity_2026_12_01.py,2026-12-01,pre-registered,2,0.025,H1,"EXPOSED (discovery, holdout and fresh windows all inspected)",v2 from 2026-11-29
 research_jp225y_rsi_breakout_2026_11_27.py,2026-11-27,pre-registered,2,0.05,M5 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",v2 from 2026-11-29
 research_kimchi_fetch_2026_11_17.py,2026-11-17,exploratory (no pre-registration text),,,,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
 research_kimchi_premium_2026_11_17.py,2026-11-17,pre-registered,2,0.05,H1 crypto,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
@@ -181,6 +185,7 @@ research_stablecoin_diagnostics_2026_10_25.py,2026-10-25,exploratory (no pre-reg
 research_stablecoin_events_2026_10_25.py,2026-10-25,exploratory (no pre-registration text),,,,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
 research_stop_magnet_dose_2026_10_25.py,2026-10-25,pre-registered,1,0.05,H1,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
 research_stress_rebound_2026_10_25.py,2026-10-25,pre-registered,4,0.05,indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
+research_thin_hours_reversal_2026_12_02.py,2026-12-02,pre-registered,2,0.025,H1 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",v2 from 2026-11-29
 research_tiktok_round_2026_10_29.py,2026-10-29,pre-registered,6,0.05,M15 H1,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
 research_triangular_gold_2026_10_25.py,2026-10-25,pre-registered,2,0.05,H1 gold,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
 research_turn_of_month_2026_10_24.py,2026-10-24,pre-registered,,0.05,indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
