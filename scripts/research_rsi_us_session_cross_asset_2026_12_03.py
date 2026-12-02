@@ -27,6 +27,11 @@ DECISION RULE (fixed now):
   Otherwise RULED OUT. Gross (zero spread) results are reported to separate 'no effect' from 'effect eaten by costs'.
 SELF-TESTS (must pass before results are read): on a random walk built on the real USB10Y timestamps (60 sub-steps per bar, path-consistent highs/lows) the
 zero-spread mean R is ~0 (|m| < 3.5 se + 0.02); a peeking rule (direction from the close 8 bars ahead) is strongly positive (> +0.15).
+ADDENDUM (pre-registered 2026-12-03 BEFORE any result of this script was read and before the DE10YB / UK10YB data were downloaded; only the BONDS /
+CMDTY data files existed): a third cell, the European government-bond CFDs in THEIR OWN session.
+  EU-BONDS : DE10YB_EUR (Bund), UK10YB_GBP (Gilt); same rule, signal window = the first 6.5 hours of the European session, 03:00-09:30 New York (08:00-14:30
+             London; implemented by shifting timestamps +6.5 h so the unchanged 09:30-16:00 NY session code applies; DST-mismatch weeks accepted as is).
+  K becomes 3, alpha = 0.05 / 3 = 0.0167 for every cell. Expected ~14 trades/week.
 Run: python3 scripts/research_rsi_us_session_cross_asset_2026_12_03.py /tmp/research/m5
 """
 import math
@@ -43,8 +48,9 @@ import research_ema9_50_2026_11_22 as E  # noqa: E402
 import research_rsi_breakout_2026_11_24 as RB  # noqa: E402
 
 V = E.V
-ALPHA = 0.05 / 2
-CELLS = {"BONDS": ["USB05Y_USD", "USB10Y_USD", "USB30Y_USD"], "CMDTY": ["XAU_USD", "XAG_USD", "WTICO_USD", "XCU_USD"]}
+ALPHA = 0.05 / 3
+CELLS = {"BONDS": ["USB05Y_USD", "USB10Y_USD", "USB30Y_USD"], "CMDTY": ["XAU_USD", "XAG_USD", "WTICO_USD", "XCU_USD"], "EU-BONDS": ["DE10YB_EUR", "UK10YB_GBP"]}
+SHIFT = {"EU-BONDS": 23400}   # seconds added to timestamps so 03:00 NY maps onto the 09:30 NY session code
 DISC, HOLD, HALF, FRESH, END = "2016-01-01", "2021-01-01", "2023-06-01", "2025-10-01", "2027-01-01"
 
 
@@ -71,7 +77,7 @@ def selftest(dirpath):
     print(f"self-test passed: random walk at zero spread {m:+.4f} R (se {se:.4f}, n {nn}), peeking rule {pk:+.2f} R", flush=True)
 
 
-def run_cell(dirpath, insts):
+def run_cell(dirpath, insts, shift=0):
     res = {k: [] for k in ("net", "gross", "stress", "delay")}
     for name in insts:
         p = os.path.join(dirpath, f"{name}_M5.npz")
@@ -79,6 +85,8 @@ def run_cell(dirpath, insts):
             print(f"  MISSING DATA: {name}", flush=True)
             continue
         raw = V.load(dirpath, name, "M5")
+        if shift:
+            raw = dict(raw, t=raw["t"] + shift)
         for tag, f, delay in (("net", 1.0, 0), ("gross", 0.0, 0), ("stress", 1.2, 0), ("delay", 1.0, 1)):
             P = E.prep(E.widen_raw(raw, f) if f != 1.0 else raw, "idx", 300)
             res[tag] += RB.simulate(P, name, "B", delay=delay)
@@ -88,7 +96,7 @@ def run_cell(dirpath, insts):
 def main(dirpath):
     selftest(dirpath)
     for cname, insts in CELLS.items():
-        res = run_cell(dirpath, insts)
+        res = run_cell(dirpath, insts, SHIFT.get(cname, 0))
         net = res["net"]
         if not net:
             print(cname, "no trades")
