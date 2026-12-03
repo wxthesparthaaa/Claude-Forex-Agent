@@ -61,5 +61,14 @@
     "direction": "LONG",
     "rsi": 71.06,
     "atr": 111.0929
+  },
+  {
+    "instrument": "NAS100_USD",
+    "bar": "2026-12-03T14:30",
+    "result": "opened",
+    "at": "2026-12-03T14:37:08.623022+00:00",
+    "direction": "LONG",
+    "rsi": 72.37,
+    "atr": 39.1071
   }
 ]
