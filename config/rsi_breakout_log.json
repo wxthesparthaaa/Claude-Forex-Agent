@@ -70,5 +70,14 @@
     "direction": "LONG",
     "rsi": 72.37,
     "atr": 39.1071
+  },
+  {
+    "instrument": "SPX500_USD",
+    "bar": "2026-12-03T14:55",
+    "result": "opened",
+    "at": "2026-12-03T15:02:08.440855+00:00",
+    "direction": "LONG",
+    "rsi": 70.96,
+    "atr": 8.7071
   }
 ]
