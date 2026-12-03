@@ -12449,3 +12449,39 @@ fresh data after 2027-02; (5) Nikkei CFD vs CME gap on NEW data after 2026-12; (
 reversal re-checks after 2027-06. Dropped: thin-hours FX reversal (fade 21:00-00:00 UTC moves), commodity -> commodity-currency one-hour lag.
 
 Research result: 2026-12-02, 2 ideas tested, 0 credible
+
+## 2026-12-03 -- daily research (scheduled routine): US-session RSI breakout on Treasury CFDs / US commodities, and Bund / Gilt in their own session, RULED OUT
+
+**Health check** (state-sync read 2026-12-02 22:32 UTC): heartbeat 22:32:08 UTC (app alive). Test suite 595 passed. OANDA (read-only): 0 open trades, 0 open positions;
+nothing unexpected. Dashboard: VWAP Scalp OFF (no VWAP trades since the last run), Crypto Flow OFF (no log entries expected; live record unchanged: 5 closed, 3 wins,
+net +1.27 SGD, about +0.05 per trade vs the past-data +0.05), RSI Breakout ON, RSI Open ON (gap filter off). Strategy balance 357.32 SGD (2,000 - 1,642.68).
+No trade of any test since the last run (Wed 2 Dec). Replay of 2 Dec with both modules' own detect_signal on real M5 bars (320-bar window, now = bar close + 1 min):
+NO RSI Breakout or RSI Open signal on SPX500/NAS100/US30, so nothing was missed. Live records unchanged: RSI Breakout 7 closed (3 wins), net +1.97 SGD; RSI Open
+1 closed (0 wins), -1.51 SGD. Far too few to judge.
+
+**Tested** (pre-registered and committed before any data/result: 96ab55cf6; third cell added as a pre-registered addendum before its data were fetched: 77486328d).
+1. `scripts/research_rsi_us_session_cross_asset_2026_12_03.py` (K = 3, alpha 0.0167). The INDEX-M5 RSI(14) 70/30 breakout rule, unchanged, on 5-minute bid/ask
+   2016-01..2026-11-24 of markets whose liquidity sits in one session: US Treasury CFDs and US commodities in the US cash session (09:30-16:00 NY), Bund/Gilt CFDs in
+   the European session (08:00-14:30 London). Mechanism tested: session order-flow momentum, as on the US indices. Self-tests: random walk +0.042 (se 0.030), peek +0.87.
+| cell | holdout net (n) | gross disc / hold / fresh | halves (net) | fresh net | +20% / delayed | spread (R) | trades/wk | verdict |
+|---|---|---|---|---|---|---|---|---|
+| BONDS (USB05Y/10Y/30Y) | -0.468 (4172) | -0.015 / +0.017 / +0.033 | -0.437 / -0.499 | -0.507 | -0.582 / -0.467 | 0.51 | 17.6 | RULED OUT |
+| CMDTY (XAU/XAG/WTICO/XCU) | -0.189 (5132) | +0.036 / -0.000 / -0.051 | -0.176 / -0.203 | -0.180 | -0.230 / -0.180 | 0.18 | 21.5 | RULED OUT |
+| EU-BONDS (DE10YB/UK10YB) | -0.308 (3794) | -0.060 / -0.014 / -0.110 | -0.301 / -0.316 | -0.420 | -0.371 / -0.316 | 0.29 | 15.1 | RULED OUT |
+   Every instrument is net negative in holdout and fresh (least bad XAU -0.077 / -0.202). Lesson: no gross edge at all outside the big US equity indices, and the
+   5-minute spread is 0.2-0.5 of the stop on these markets. Disclosure: this largely confirms test #5 of 2026-11-24 (same rule, M15, all hours, metals / energy /
+   US bonds: gross about 0, net -0.3..-0.6); my pre-run grep searched the log, not the RESEARCH_INDEX line that lists it. New here: M5, session-only, Bund/Gilt, copper.
+Variants this run: 3 (all pre-registered, none post-hoc). Running total: about 296 routine variants in 143 families (plus ~9,500 scan cells); 0 pass the strict bar.
+
+Best practice-trial candidate so far: RSI Breakout on the US indices (INDEX-M5, scripts/research_rsi_breakout_2026_11_24.py): holdout net +0.131 R (2021-2025.09, p 0.0005),
+fresh +0.097, +20% spread +0.124, one-bar delay +0.113, about 22 trades/week; caveats: 2016-2020 net -0.045, dozens of surrounding tests. ALREADY BUILT and ON
+(src/rsi_breakout_addon.py; live 7 trades, net +1.97 SGD), alongside RSI Open (src/rsi_open_addon.py, user request 2026-11-27; live 1 trade, -1.51 SGD). Deadline rule:
+practice trials exist, so nothing else is built. Runners-up: M1 month-end rebalancing (+0.028 / +0.088, 10.4/wk), Q1 ETF closing premium (+0.013 / +0.062, 8.5/wk).
+
+**Queue** (ranked): (1) report the RSI Breakout and RSI Open forward tests each run (missed signals vs a replay, mean R vs expectation, the 100-trade checks);
+(2) OANDA commodity CFD vs futures curve at roll dates (needs a contract-month price source); (3) JP225Y RSI breakout re-check on data after 2027-06; (4) Q1 re-check on
+fresh data after 2027-02; (5) Nikkei CFD vs CME gap on NEW data after 2026-12; (6) kimchi premium re-check after 2027-03; (7) intraday VIX divergence and thin-hours
+reversal re-checks after 2027-06. Dropped: RSI session breakout on Treasury, Bund/Gilt and commodity CFDs (M5). Process note: grep RESEARCH_INDEX.md by instrument
+name as well as by rule name before pre-registering.
+
+Research result: 2026-12-03, 1 ideas tested, 0 credible

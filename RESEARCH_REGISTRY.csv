@@ -168,6 +168,7 @@ research_rsi_other_markets_2026_11_24.py,2026-11-24,pre-registered,6,0.05,M15 in
 research_rsi_spread_filter_2026_11_24.py,2026-11-24,pre-registered,3,0.05,M15 M5 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
 research_rsi_target_winrate_2026_11_27.py,2026-11-27,exploratory (no pre-registration text),,,M5,"EXPOSED (discovery, holdout and fresh windows all inspected)",v2 from 2026-11-29
 research_rsi_time_of_day_2026_11_24.py,2026-11-24,pre-registered,4,0.05,M15 M5 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
+research_rsi_us_session_cross_asset_2026_12_03.py,2026-12-03,pre-registered,2,0.05,M15 M5 H1 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",v2 from 2026-11-29
 research_rsi_vwap_context_2026_11_24.py,2026-11-24,pre-registered,2,0.05,M15 M5 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
 research_seasonal_claims_2026_10_26.py,2026-10-26,pre-registered,3,0.05,D1 indices gold,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
 research_section_g_2026_11_22.py,2026-11-22,pre-registered,4,0.05,H4 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
