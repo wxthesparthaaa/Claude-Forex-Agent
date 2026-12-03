@@ -12481,3 +12481,43 @@ reversal re-checks after 2027-06. Dropped: RSI session breakout on Treasury, Bun
 name as well as by rule name before pre-registering.
 
 Research result: 2026-12-03, 1 ideas tested, 0 credible
+
+## 2026-12-04 -- daily research (scheduled routine): weekend gap on stock-index CFDs (fade or follow into Monday), RULED OUT
+
+**Health check** (state-sync read 2026-12-03 22:35 UTC): heartbeat 22:32:00 UTC (app alive). Test suite 595 passed. OANDA (read-only): 0 open trades, 0 open positions;
+nothing unexpected. Dashboard: VWAP Scalp OFF (no VWAP trades since the last run), Crypto Flow OFF (no log entries expected; live record unchanged: 5 closed, 3 wins,
+net +1.27 SGD, about +0.05 per trade vs the past-data +0.05), RSI Breakout ON, RSI Open ON (gap filter off). Strategy balance 356.49 SGD (2,000 - 1,643.51; the two
+RSI Breakout winners closed at 18:22 UTC, after the 17:00 UTC nightly review, so they are folded in tonight -- not a bug).
+Trades on Thu 3 Dec: RSI Breakout NAS100 LONG (bar 14:30 UTC) +2.89 SGD and SPX500 LONG (bar 14:55) +1.14 SGD, both exited at 18:20 UTC when RSI crossed back below 50
+(replay: NAS100 RSI 43.6, SPX500 45.0 on the 18:15 bar -- correct); RSI Open NAS100 LONG (bar 14:35, RSI 76.8) stopped out -0.82 SGD. Replay of 3 Dec with both modules'
+own detect_signal on real M5 bars: every other signal (NAS100 14:50 / 15:15 / 16:00, SPX500 16:00 / 17:05) came while the same test already held that instrument, so
+nothing was missed; US30 had no signal. Live records: RSI Breakout 9 closed (5 wins), net +6.00 SGD, average +0.61 per trade vs the past-data +0.13 (far too few to judge);
+RSI Open 2 closed (0 wins), -2.33 SGD, average -1.0 (two stop-outs; far too few to judge; the 40-trade early-stop check is not reached).
+
+**Tested** (pre-registered and committed before any data was fetched: 7cffe5718).
+1. `scripts/research_index_weekend_gap_2026_12_04.py` (K = 4, alpha 0.0125). Never tested here on indices (weekend gaps were tested on FX and crypto only). Mechanism:
+   index CFDs reopen on Sunday evening in thin liquidity, so the gap carrying weekend news may overshoot (fade) or under-react (follow) before Europe/US open on Monday.
+   17 index CFDs (SPX500 NAS100 US30 US2000 DE30 UK100 FR40 EU50 NL25 CH20 ESPIX JP225 HK33 CHINAH CN50 SG30 AU200), H1 bid/ask 2016-01..2026-12-03. Gap = Monday
+   01:00 UTC open vs Friday close in daily ATRs, |gap| >= 0.25; fill at that bar's open, 1 ATR stop, exit Monday 07:00 (E1) or 13:00 UTC (E2); no rollover crossed.
+| cell | holdout net (n, weekends, p) | gross disc / hold / fresh | halves (net) | fresh net (n) | +20% / delayed | trades/wk | verdict |
+|---|---|---|---|---|---|---|---|
+| FADE-E1 | -0.032 (929, 207, 0.67) | -0.023 / -0.006 / -0.005 | -0.011 / -0.052 | -0.025 (362) | -0.037 / -0.037 | 4.2 | RULED OUT |
+| FADE-E2 | -0.012 (929, 207, 0.32) | -0.040 / +0.013 / +0.036 | +0.037 / -0.059 | +0.017 (362) | -0.016 / -0.017 | 4.2 | RULED OUT |
+| FOLLOW-E1 | -0.011 (929, 207, 0.99) | +0.033 / +0.014 / +0.005 | -0.036 / +0.012 | -0.015 (362) | -0.017 / +0.004 | 4.2 | RULED OUT |
+| FOLLOW-E2 | -0.039 (929, 207, 1.00) | +0.067 / -0.014 / -0.038 | -0.076 / -0.003 | -0.058 (362) | -0.044 / -0.032 | 4.2 | RULED OUT |
+   Self-tests: random walk gross -0.006 (se 0.011) / -0.004 (se 0.015); peek +0.24 / +0.38. Stops rarely hit (2-7%), so R here is about one daily range.
+   Disclosure: UK100_GBP was fetched although my instrument-list filter had hidden it (the "UK10" bond filter matched it); it was in the pre-registered list.
+   Lesson: no gross edge in either direction; the reopen price already carries the weekend news, and the signal fires only about 4 times a week (below the 5/wk target).
+Variants this run: 4 (all pre-registered, none post-hoc). Running total: about 300 routine variants in 144 families (plus ~9,500 scan cells); 0 pass the strict bar.
+
+Best practice-trial candidate so far: RSI Breakout on the US indices (INDEX-M5, scripts/research_rsi_breakout_2026_11_24.py): holdout net +0.131 R (2021-2025.09, p 0.0005),
+fresh +0.097, +20% spread +0.124, one-bar delay +0.113, about 22 trades/week; caveats: 2016-2020 net -0.045, dozens of surrounding tests. ALREADY BUILT and ON
+(src/rsi_breakout_addon.py; live 9 trades, net +6.00 SGD), alongside RSI Open (src/rsi_open_addon.py, user request 2026-11-27; live 2 trades, -2.33 SGD). Deadline rule:
+practice trials exist, so nothing else is built. Runners-up: M1 month-end rebalancing (+0.028 / +0.088, 10.4/wk), Q1 ETF closing premium (+0.013 / +0.062, 8.5/wk).
+
+**Queue** (ranked): (1) report the RSI Breakout and RSI Open forward tests each run (missed signals vs a replay, mean R vs expectation, the 100-trade checks);
+(2) OANDA commodity CFD vs futures curve at roll dates (needs a contract-month price source); (3) JP225Y RSI breakout re-check on data after 2027-06; (4) Q1 re-check on
+fresh data after 2027-02; (5) Nikkei CFD vs CME gap on NEW data after 2026-12; (6) kimchi premium re-check after 2027-03; (7) intraday VIX divergence and thin-hours
+reversal re-checks after 2027-06. Dropped: weekend gap fade/follow on index CFDs.
+
+Research result: 2026-12-04, 1 ideas tested, 0 credible
