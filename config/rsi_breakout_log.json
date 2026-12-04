@@ -79,5 +79,14 @@
     "direction": "LONG",
     "rsi": 70.96,
     "atr": 8.7071
+  },
+  {
+    "instrument": "US30_USD",
+    "bar": "2026-12-04T20:00",
+    "result": "opened",
+    "at": "2026-12-04T20:09:06.128666+00:00",
+    "direction": "SHORT",
+    "rsi": 29.0,
+    "atr": 43.9714
   }
 ]
