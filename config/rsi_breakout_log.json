@@ -88,5 +88,14 @@
     "direction": "SHORT",
     "rsi": 29.0,
     "atr": 43.9714
+  },
+  {
+    "instrument": "SPX500_USD",
+    "bar": "2026-12-04T20:20",
+    "result": "opened",
+    "at": "2026-12-04T20:29:07.055405+00:00",
+    "direction": "SHORT",
+    "rsi": 29.5,
+    "atr": 9.9929
   }
 ]
