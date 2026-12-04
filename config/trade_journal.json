@@ -857,17 +857,18 @@
     "take_profit": 50314.1,
     "confidence_pct": 0.0,
     "rationale": [
-      "RSI Breakout (forward test): RSI(14) crossed below 30 on the 2026-12-04T20:00 UTC 5-minute bar (RSI 29.0); stop 1.5 x ATR14 (43.97); exits when RSI crosses back through 50 or at 15:55 New York"
+      "RSI Breakout (forward test): RSI(14) crossed below 30 on the 2026-12-04T20:00 UTC 5-minute bar (RSI 29.0); stop 1.5 x ATR14 (43.97); exits when RSI crosses back through 50 or at 15:55 New York",
+      "Closed on OANDA -- its own stop-loss or take-profit fired (not closed by any feature module). P&L -0.86."
     ],
     "opened_at": "2026-12-04T20:09:02.904683+00:00",
     "account_currency": "SGD",
     "risk_amount": 0.8547924,
     "confidence_components": {},
     "confidence_components_available": {},
-    "status": "OPEN",
-    "closed_at": null,
-    "exit_price": null,
-    "realized_pnl": null,
+    "status": "FAILED",
+    "closed_at": "2026-12-04T20:49:35.091508+00:00",
+    "exit_price": 50820.3,
+    "realized_pnl": -0.8568,
     "pyramided": false,
     "experiment_tag": "RSI_BREAKOUT",
     "parent_trade_id": null,
