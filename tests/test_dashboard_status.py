@@ -131,13 +131,10 @@ def test_resume_route_clears_the_kill_switch(tmp_path, monkeypatch):
 
 
 def test_saving_settings_while_paused_keeps_it_paused(tmp_path, monkeypatch):
-    # The Settings form has no kill-switch checkbox anymore -- a hidden field
-    # carries the paused state so Save can't silently un-pause.
+    # Only /pause changes the pause switch; saving the settings must not silently un-pause.
     client = _client_with_state(tmp_path, monkeypatch, _state(kill=True))
-    page = client.get("/").get_data(as_text=True)
-    assert 'type="hidden" name="kill_switch" value="on"' in page
 
-    client.post("/settings", data={"kill_switch": "on", "autopilot": "on", "vwap_scalp_enabled": "on"})
+    client.post("/settings", data={"risk_per_trade_pct": "1.5"})
 
     assert ds.load_state().phase_state["kill_switch_engaged"] is True
 
@@ -148,23 +145,20 @@ def test_settings_page_shows_and_saves_the_target_multiple_toggle(tmp_path, monk
 
     client.post("/settings", data={"autopilot": "on", "vwap_scalp_enabled": "on"})
     assert ds.load_state().vwap_scalp_target_multiple_enabled is False
-    assert 'VWAP 3x target experiment -- OFF' in client.get("/").get_data(as_text=True)
+    assert 'name="vwap_scalp_target_multiple_enabled" >' in client.get("/").get_data(as_text=True)
 
     client.post("/settings", data={"autopilot": "on", "vwap_scalp_enabled": "on", "vwap_scalp_target_multiple_enabled": "on"})
     assert ds.load_state().vwap_scalp_target_multiple_enabled is True
 
 
-def test_dashboard_has_section_nav_back_to_top_and_a_collapsed_gain_chart(tmp_path, monkeypatch):
+def test_dashboard_leads_with_the_figures_and_keeps_settings_collapsed(tmp_path, monkeypatch):
     client = _client_with_state(tmp_path, monkeypatch, _state())
     page = client.get("/").get_data(as_text=True)
 
-    for anchor in ("#overview", "#status", "#live-trades", "#safety", "#advanced", "#capital", "#notes"):
-        assert f'href="{anchor}"' in page and f'id="{anchor[1:]}"' in page
-    assert 'id="toTop"' in page
-    # Stats first, settings after; the gain chart is a dropdown closed by default.
-    assert page.index('id="overview"') < page.index('id="status"') < page.index('id="safety"')
-    assert '<details id="gainDetails">' in page or 'id="gainDetails"' not in page  # present only when there is chart data
-    assert 'id="gainDetails" open' not in page
+    # Figures first, then the weekly gain, the strategy switches, capital, and the collapsed settings and notes.
+    order = [page.index(t) for t in (">Capital</div>", ">Gain each week</h2>", ">Strategies</h2>", ">Capital</h2>", 'id="advanced"', 'id="notes"')]
+    assert order == sorted(order)
+    assert '<details class="panel" id="advanced">' in page and '<details class="panel" id="notes"' in page   # both closed by default
 
 
 def test_safety_panel_shows_the_current_drawdown_next_to_the_breaker(tmp_path, monkeypatch):
@@ -175,4 +169,4 @@ def test_safety_panel_shows_the_current_drawdown_next_to_the_breaker(tmp_path, m
     page = client.get("/").get_data(as_text=True)
 
     assert "below the" in page and "peak" in page
-    assert "Daily trade cap" in page
+    assert "daily trade cap" in page

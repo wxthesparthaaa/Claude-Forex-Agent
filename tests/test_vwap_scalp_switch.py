@@ -44,12 +44,12 @@ def test_switch_off_and_idempotent(tmp_path, monkeypatch):
     assert ds.load_state().vwap_scalp_enabled is False
 
 
-def test_status_strip_shows_the_matching_button(tmp_path, monkeypatch):
+def test_the_page_shows_the_vwap_switch_in_its_current_position(tmp_path, monkeypatch):
+    # since the 2026-12-05 redesign VWAP Scalp is a switch under "Other strategies" instead of a button on a status strip
     c = _client(tmp_path, monkeypatch)
     state = ds.default_state()
     state.vwap_scalp_enabled = False
     ds.save_state(state)
-    assert "Resume VWAP Scalp" in c.get("/").get_data(as_text=True)
+    assert 'name="vwap_scalp_enabled"  aria-label' in c.get("/").get_data(as_text=True)      # present and not checked
     c.post("/vwap_scalp", data={"action": "on"})
-    page = c.get("/").get_data(as_text=True)
-    assert "Switch VWAP Scalp off" in page and "Resume VWAP Scalp" not in page
+    assert 'name="vwap_scalp_enabled" checked' in c.get("/").get_data(as_text=True)

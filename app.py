@@ -18,6 +18,7 @@ import os
 import sys
 from dataclasses import asdict
 from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "src"))
@@ -55,8 +56,11 @@ from trade_monitor import check_open_trades, live_trades_view, cancel_all_open_t
 from autopilot import PhaseState
 from journal_export import build_journal_workbook
 from crypto_flow_addon import check_crypto_flow, CRYPTO_FLOW_TAG
-from rsi_breakout_addon import check_rsi_breakout, RSI_BREAKOUT_TAG, STATUS as RSI_BREAKOUT_STATUS
-from rsi_open_addon import check_rsi_open, STATUS as RSI_OPEN_STATUS
+from rsi_breakout_addon import (check_rsi_breakout, RSI_BREAKOUT_TAG, STATUS as RSI_BREAKOUT_STATUS, RISK_FRACTION as RSI_RISK_FRACTION,
+                                NEW_YORK, signal_window_ok)
+from rsi_open_addon import check_rsi_open, RSI_OPEN_TAG, STATUS as RSI_OPEN_STATUS
+from risk_engine import risk_amount_for_trade
+from dashboard_state import tracked_equity
 from headline_archive import archive_headlines
 from vwap_scalp_addon import (check_vwap_scalp_opportunities, vwap_scalp_pacing_snapshot, VWAP_SCALP_TAG,
                               VWAP_SCALP_PAIRS, WATCH_START_HOUR, WATCH_END_HOUR)
@@ -74,6 +78,8 @@ app.secret_key = os.environ.get("FLASK_SECRET_KEY", "claude-forex-agent-local-de
 # dashboard) -- add one line here per notable change when it ships, and
 # a fuller problem/solution/date entry there.
 DEVELOPER_NOTES = [
+    ("2026-12-05", "New dashboard: capital, this week's gain and win rate at the top, a weekly gain chart, one switch per strategy with its own record, "
+                    "and capital reset on its own. Fixed: the old Reset capital button also switched off autopilot, the strategies and half size mode."),
     ("2026-09-19", "Dashboard redesign: a status strip at the top (RUNNING / WAITING / PAUSED with the reason, "
                     "trades today, P&L today, open trades, time until the next allowed entry), a one-click "
                     "Pause/Resume trading button, and your safety limits (half size, risk, VWAP trade limit, "
@@ -469,6 +475,67 @@ DEVELOPER_NOTES = [
                     "summary skip-a-week bug and a DST bug in Autopilot's hours -- 18 of 29 total now fixed."),
 ][:5]
 
+# Strategies shown as switches on the dashboard: (DashboardState field, name, journal tag, one-line rule, main?)
+STRATEGY_SWITCHES = [
+    ("rsi_breakout_enabled", "RSI Breakout", RSI_BREAKOUT_TAG, "Follows 5-minute momentum: buys when RSI crosses above 70, sells below 30. SPX500, NAS100 and US30 during the US session.", True),
+    ("rsi_open_enabled", "RSI Open", RSI_OPEN_TAG, "The same idea in the first 30 minutes of the US session only, with stricter lines (75 / 25). Often adds to a trade RSI Breakout already holds.", True),
+    ("vwap_scalp_enabled", "VWAP Scalp", VWAP_SCALP_TAG, "Fades a stretched move from the session average. Did not pass the evidence bar.", False),
+    ("crypto_flow_enabled", "Crypto Flow", CRYPTO_FLOW_TAG, "Small one-day crypto experiment, about 1-2 trades a week. Unproven.", False),
+]
+SGT_ZONE = ZoneInfo("Asia/Singapore")
+
+
+def _record(journal: list, tags) -> dict:
+    """Closed trades, wins, losses, win rate and net P&L for the journal entries carrying any of these experiment tags (None = every entry)."""
+    mine = journal if tags is None else [e for e in journal if e.get("experiment_tag") in tags]
+    wins, losses = win_loss_counts(mine)
+    closed = closed_entries(mine)
+    return {"closed": len(closed), "wins": wins, "losses": losses,
+            "win_rate": 100.0 * wins / (wins + losses) if wins + losses else None,
+            "pnl": sum(e.get("realized_pnl") or 0.0 for e in closed), "open": len(mine) - len(closed)}
+
+
+def _strategy_cards(state, journal: list) -> list:
+    checks = {"rsi_breakout_enabled": RSI_BREAKOUT_STATUS, "rsi_open_enabled": RSI_OPEN_STATUS}
+    return [{"field": field, "name": name, "rule": rule, "main": main, "enabled": bool(getattr(state, field)),
+             "record": _record(journal, {tag}), "last_check": checks[field].lines() if field in checks else []}
+            for field, name, tag, rule, main in STRATEGY_SWITCHES]
+
+
+def _short_date(iso: str | None) -> str | None:
+    """'5 Dec 2026' in Singapore time, or None."""
+    if not iso:
+        return None
+    d = datetime.fromisoformat(iso).astimezone(SGT_ZONE)
+    return f"{d.day} {d:%b %Y}"
+
+
+def _us_session_text(now: datetime) -> str:
+    """The US cash session (09:30-16:00 New York) expressed in Singapore time, which moves with US daylight saving."""
+    day = now.astimezone(NEW_YORK).date()
+    start = datetime(day.year, day.month, day.day, 9, 30, tzinfo=NEW_YORK).astimezone(SGT_ZONE)
+    end = datetime(day.year, day.month, day.day, 16, 0, tzinfo=NEW_YORK).astimezone(SGT_ZONE)
+    return f"{start:%H:%M} to {end:%H:%M} Singapore time"
+
+
+def _header_status(state, phase_state, reopen_delta, now=None) -> dict:
+    """One line for the top of the dashboard: will anything trade right now, and if not, why. tone: running / waiting / paused."""
+    now = now or datetime.now(timezone.utc)
+    on = [name for field, name, _, _, _ in STRATEGY_SWITCHES if getattr(state, field)]
+    if phase_state.kill_switch_engaged:
+        return {"tone": "paused", "label": "Paused", "detail": "No new trades. Open trades keep their stop and target."}
+    if phase_state.phase != "autopilot":
+        return {"tone": "paused", "label": "Autopilot off", "detail": "Nothing will trade. Press Save strategies to turn autopilot on."}
+    if not on:
+        return {"tone": "paused", "label": "All strategies off", "detail": "Switch a strategy on and save to start trading."}
+    if reopen_delta is not None:
+        return {"tone": "waiting", "label": "Market closed", "detail": f"Reopens in {format_duration(reopen_delta)}."}
+    only_us = all(n in ("RSI Breakout", "RSI Open") for n in on)
+    if only_us and not signal_window_ok(now - timedelta(minutes=5)):
+        return {"tone": "waiting", "label": "Waiting", "detail": f"US session: {_us_session_text(now)}, weekdays."}
+    return {"tone": "running", "label": "Trading", "detail": f"{', '.join(on)} running."}
+
+
 DEVELOPMENT_LOG_URL = f"https://github.com/{os.environ.get('GITHUB_REPO', 'wxthesparthaaa/Claude-Forex-Agent')}/blob/main/DEVELOPMENT_LOG.md"
 
 
@@ -653,8 +720,16 @@ def dashboard():
     # working. Removed once the underlying mechanism was proven to fire
     # correctly on its own.
 
+    strategies = _strategy_cards(state, journal)
+    on_tags = {tag for field, _, tag, _, _ in STRATEGY_SWITCHES if getattr(state, field)}
+    headline_record = _record(journal, on_tags or None)
+    rsi_risk = risk_amount_for_trade(tracked_equity(state), risk_config) * RSI_RISK_FRACTION
+
     return render_template(
         "dashboard.html",
+        strategies=strategies, headline_record=headline_record, headline_scope="switched-on strategies" if on_tags else "all trades",
+        header=_header_status(state, phase_state, reopen_delta), rsi_risk=rsi_risk,
+        starting_capital=state.strategy_starting_capital, capital_reset_label=_short_date(state.capital_reset_at),
         journal_url=journal_url,
         live_trades=live_trades, status=trading_status,
         peak_equity=peak_equity, drawdown_now_pct=drawdown_now_pct,
@@ -836,12 +911,58 @@ def _format_cooldown_minutes(minutes: int) -> str:
     return f"{h}hr" if m == 0 else f"{h}hr {m}min"
 
 
+@app.route("/strategies", methods=["POST"])
+def save_strategies():
+    """The dashboard's strategy switches. Sets exactly the four on/off flags and turns autopilot on (every strategy here trades on autopilot).
+    It never touches capital, safety limits or the pause switch."""
+    state = load_state()
+    for field, _, _, _, _ in STRATEGY_SWITCHES:
+        setattr(state, field, request.form.get(field) == "on")
+    phase_state = phase_state_from_state(state)
+    if phase_state.phase != "autopilot":
+        state.phase_state = asdict(PhaseState(phase="autopilot", closed_trades_in_phase=0, kill_switch_engaged=phase_state.kill_switch_engaged))
+    save_state(state)
+    on = [name for field, name, _, _, _ in STRATEGY_SWITCHES if getattr(state, field)]
+    paused = " Trading is still paused: press Resume." if phase_state.kill_switch_engaged else ""
+    flash(("Saved. Switched on: " + ", ".join(on) + "." if on else "Saved. Every strategy is switched off.") + paused, "success")
+    return redirect(url_for("dashboard"))
+
+
+def _rebase_capital(state, amount: float) -> None:
+    """Start again from `amount`: P&L, the week and the drawdown high-water mark restart; nothing else changes."""
+    state.strategy_starting_capital = amount
+    state.strategy_realized_pnl = 0.0
+    state.last_review_timestamp = datetime.now(timezone.utc).isoformat()
+    state.week_start_timestamp = state.last_review_timestamp
+    state.capital_reset_at = state.last_review_timestamp
+    state.peak_tracked_equity = amount
+
+
 @app.route("/settings", methods=["POST"])
 def settings():
     try:
         state = load_state()
+        # CAPITAL IS ITS OWN ACTION. Real incident (2026-12-05): the Reset capital form posts only the amount, and this handler read every checkbox it did not
+        # receive as "off", so resetting the capital also switched off autopilot, both RSI strategies, half size mode and the weekend close. A capital request
+        # now changes capital and nothing else, and returns here.
+        if "reset_capital" in request.form or "strategy_capital" in request.form:
+            typed = request.form.get("strategy_capital")
+            resetting = bool(request.form.get("reset_capital"))
+            if typed not in (None, ""):
+                amount = float(typed)
+            elif resetting:
+                amount = DEFAULT_STRATEGY_CAPITAL
+            else:
+                amount = None
+            if amount is not None and amount <= 0:
+                raise ValueError("capital must be above zero")
+            if amount is not None and (resetting or abs(amount - tracked_equity_live(state)) > 0.01):
+                _rebase_capital(state, amount)
+                save_state(state)
+                flash(f"Strategy capital reset to {amount:.2f}. Your switches and safety limits are unchanged.", "success")
+            return redirect(url_for("dashboard"))
+
         risk_config = risk_config_from_state(state)
-        phase_state = phase_state_from_state(state)
 
         # is_out_of_recommended_range only drives the dashboard's cosmetic
         # red warning -- nothing previously stopped an out-of-range value
@@ -881,50 +1002,13 @@ def settings():
             float(request.form.get("max_drawdown_pct", risk_config.max_drawdown_pct)),
             risk_config.max_drawdown_pct_min, risk_config.max_drawdown_pct_max)
 
-        # Direct toggle, bypassing the original 30-closed-trades phase gate
-        # (explicit user request) -- checking the box turns autopilot on
-        # immediately, unchecking it reverts to manual approval. Every
-        # autopilot trade still passes the same risk validation and
-        # duplicate guard as a manual one; this only removes the "you must
-        # earn your way there" waiting period, not any of the actual safety
-        # checks.
-        autopilot_on = request.form.get("autopilot") == "on"
-        new_phase = "autopilot" if autopilot_on else "manual_paper"
-
-        # Kill switch: autopilot.is_auto_execute_mode() (and everything that
-        # calls it -- auto_execute_candidates, should_auto_execute) already
-        # correctly checks kill_switch_engaged and refuses to place any new
-        # trade while it's True. That logic existed from day one; what was
-        # actually missing was any way to SET it -- no route or dashboard
-        # control ever wrote True here, so the switch was permanently
-        # unreachable. Rebuilt fresh on every save (not just when phase
-        # changes) so this checkbox's state is always captured, independent
-        # of whether Autopilot itself was also toggled in the same submit.
-        kill_switch_on = request.form.get("kill_switch") == "on"
-        state.phase_state = asdict(PhaseState(
-            phase=new_phase,
-            closed_trades_in_phase=phase_state.closed_trades_in_phase if new_phase == phase_state.phase else 0,
-            kill_switch_engaged=kill_switch_on,
-        ))
-        if kill_switch_on and not phase_state.kill_switch_engaged:
-            flash("Kill switch engaged -- Autopilot will not place any new trades until it's switched off.", "error")
-
         # Explicit user request: cancel every open trade 10 min before
         # the weekend close so nothing carries gap risk into Monday. On
         # by default (risk-reducing, not an experiment) -- same plain
         # checkbox pattern as the toggles above.
         state.friday_preclose_cancel_enabled = request.form.get("friday_preclose_cancel_enabled") == "on"
 
-        # VWAP Scalp: off by default -- see src/vwap_scalp_addon.py and
-        # DEVELOPMENT_LOG.md 2026-08-30 for the six rounds of scrutiny
-        # this went through before shipping.
-        state.vwap_scalp_enabled = request.form.get("vwap_scalp_enabled") == "on"
-        # Crypto Flow: an off-by-default small-size EXPERIMENT -- see src/crypto_flow_addon.py.
-        state.crypto_flow_enabled = request.form.get("crypto_flow_enabled") == "on"
-        # RSI Breakout: an off-by-default small-size FORWARD TEST on the US indices -- see src/rsi_breakout_addon.py.
-        state.rsi_breakout_enabled = request.form.get("rsi_breakout_enabled") == "on"
-        # RSI Open: an off-by-default small-size LIVE PRACTICE forward test of the opening-range version -- see src/rsi_open_addon.py.
-        state.rsi_open_enabled = request.form.get("rsi_open_enabled") == "on"
+        # The strategy on/off switches live in /strategies, and autopilot / pause in /strategies and /pause: this form must not carry them.
         state.rsi_open_gap_filter_enabled = request.form.get("rsi_open_gap_filter_enabled") == "on"
         # 2026-09-17: toggle to disable the daily+bucket caps entirely,
         # rather than raising the number -- see DashboardState.vwap_
@@ -948,79 +1032,10 @@ def settings():
         if digest_interval is not None and int(digest_interval) in (0, 60, 120, 180, 240, 360):
             state.scan_digest_interval_minutes = int(digest_interval)
 
-        # Strategy capital: either an explicit override or a reset back to
-        # the original $2,000 target. Both re-baseline strategy_realized_pnl
-        # to 0 -- the new number IS the capital going forward, not "the old
-        # capital plus whatever P&L happened to be sitting on top of it".
-        #
-        # Real bug (found live 2026-08-31): strategy_realized_pnl alone
-        # wasn't enough. tracked_equity_live() ALSO adds
-        # realized_pnl_since(entries, state.last_review_timestamp) --
-        # trades closed since the last 1am review that haven't been
-        # folded into strategy_realized_pnl yet -- so any trade that
-        # closed before this reset but after the last review kept
-        # getting layered right back on top of the freshly-reset number
-        # (a real report: reset to 2000.00, dashboard still showed
-        # 1885.42 -- exactly 2000 plus a pre-reset -114.58). Worse, the
-        # "GAIN (THIS WEEK)" tile is realized_pnl_since(entries,
-        # state.week_start_timestamp) -- if THAT isn't bumped too, a
-        # capital reset leaves the tile showing a stale pre-reset week
-        # of P&L. (week_start_timestamp no longer feeds any risk-engine
-        # check -- the separate weekly loss limit it used to drive was
-        # retired 2026-09-05 as redundant with the daily limit -- but it
-        # still needs to move for this tile and the Friday reflection to
-        # stay accurate.)
-        # Bumping both timestamps to now makes both "since" queries
-        # start counting from a genuinely clean slate, matching what
-        # scheduled_jobs.py's own nightly review and Friday reflection
-        # already do when they roll each of these forward.
-        if request.form.get("reset_capital"):
-            # Real bug (found live 2026-09-02): this used to ALWAYS force
-            # DEFAULT_STRATEGY_CAPITAL regardless of what was typed in the
-            # adjacent field -- a user typing a custom target (e.g. 1433)
-            # and clicking "Reset capital" (the intuitively-named button
-            # for resetting TO a new number) got silently overridden back
-            # to 2000. Now uses the typed value if present, falling back
-            # to the $2,000 default only when the field is empty.
-            typed = request.form.get("strategy_capital")
-            target_capital = float(typed) if typed not in (None, "") else DEFAULT_STRATEGY_CAPITAL
-            state.strategy_starting_capital = target_capital
-            state.strategy_realized_pnl = 0.0
-            state.last_review_timestamp = datetime.now(timezone.utc).isoformat()
-            state.week_start_timestamp = state.last_review_timestamp
-            state.capital_reset_at = state.last_review_timestamp
-            # Real bug (found live 2026-09-10): peak_tracked_equity -- the
-            # high-water mark risk_engine's max-drawdown circuit breaker
-            # measures against -- was never touched by a capital reset.
-            # It only ever ratchets UP (see account_state_from_tracked_
-            # capital), so after a reset it kept sitting at the OLD,
-            # pre-reset peak while current equity dropped to the fresh
-            # baseline -- computing an even LARGER drawdown than before,
-            # not a cleared one. The scan digest tells the user the
-            # breaker is "halted until manually reset from the
-            # dashboard," but no control anywhere actually did that reset
-            # -- this is that control. A genuine "start fresh" action
-            # means the new baseline IS the new peak (0% drawdown), same
-            # as a real account would show right after a deposit.
-            state.peak_tracked_equity = target_capital
-            flash(f"Strategy capital reset to {target_capital:.2f}.", "success")
-        else:
-            new_capital = request.form.get("strategy_capital")
-            if new_capital not in (None, ""):
-                new_capital = float(new_capital)
-                if abs(new_capital - tracked_equity_live(state)) > 0.01:
-                    state.strategy_starting_capital = new_capital
-                    state.strategy_realized_pnl = 0.0
-                    state.last_review_timestamp = datetime.now(timezone.utc).isoformat()
-                    state.week_start_timestamp = state.last_review_timestamp
-                    state.capital_reset_at = state.last_review_timestamp
-                    state.peak_tracked_equity = new_capital  # same reasoning as the reset_capital branch above
-                    flash(f"Strategy capital set to {new_capital:.2f}.", "success")
-
         state.risk_config = asdict(risk_config)
         state.mode = request.form.get("mode", state.mode)
         save_state(state)
-        flash(f"Autopilot {'enabled' if autopilot_on else 'disabled'}. Settings saved.", "success")
+        flash("Settings saved.", "success")
     except (ValueError, TypeError) as e:
         # Every sibling POST route (/scan, /execute, /cancel_all_trades)
         # already wraps its body this way -- /settings didn't. Real gap:

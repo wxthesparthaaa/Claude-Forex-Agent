@@ -4,936 +4,410 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Claude Forex Agent</title>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <style>
     :root {
-      --bg: #191919; --fg: #e8e6e0; --muted: #999; --muted-2: #767676;
-      --border: #333; --border-soft: #2a2a2a; --card: #232323; --card-raised: #272727;
-      --green: #3fb950; --green-soft: rgba(63, 185, 80, 0.12);
-      --red: #f85149; --red-soft: rgba(248, 81, 73, 0.13);
-      --accent: #d97757; --accent-soft: rgba(217, 119, 87, 0.14);
-      --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 6px 16px -4px rgba(0, 0, 0, 0.35);
+      --bg: #0b0f16; --panel: #121826; --panel-2: #172033; --line: #222c40; --line-soft: #1b2435;
+      --ink: #e9edf5; --ink-2: #a7b1c4; --ink-3: #6f7a90;
+      --up: #34d399; --down: #f87171; --warn: #fbbf24; --brand: #5b8cff; --brand-soft: rgba(91, 140, 255, .14);
+      --radius: 14px;
     }
     * { box-sizing: border-box; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", ui-sans-serif, system-ui, sans-serif;
-      background: var(--bg); color: var(--fg);
-      max-width: 900px; margin: 0 auto; padding: 2.25rem 1.5rem 6rem; line-height: 1.5;
-      -webkit-font-smoothing: antialiased;
-    }
-    ::selection { background: var(--accent-soft); color: var(--fg); }
-    ::-webkit-scrollbar { width: 10px; height: 10px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; }
-    ::-webkit-scrollbar-thumb:hover { background: var(--muted-2); }
-
-    h1 { font-size: 1.55rem; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 0.2rem; }
-    h3 { font-size: 1rem; font-weight: 650; letter-spacing: -0.005em; }
-    .subtitle { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.75rem; }
-    .row { display: flex; gap: 1.25rem; flex-wrap: wrap; }
-    .card {
-      border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem;
-      background: var(--card); box-shadow: var(--shadow-card);
-      margin-bottom: 1.25rem; flex: 1; min-width: 260px;
-    }
-    .balance-value { font-size: 2rem; font-weight: 700; margin: 0.25rem 0; font-variant-numeric: tabular-nums; }
-    .balance-currency { font-size: 1rem; color: var(--muted); font-weight: 400; }
-    .balance-label { color: var(--muted); font-size: 0.85rem; }
-    /* Compact column of two rows, sized to its own content (align-self
-       overrides .row's default align-items:stretch) rather than stretched
-       to match the taller Win rate card -- keeps the tiles close together
-       instead of spreading them apart to fill unused vertical space. */
-    .stat-grid { display: flex; flex-direction: column; align-self: flex-start; gap: 0.75rem; flex: 2; min-width: 300px; }
-    .stat-row { display: flex; flex-wrap: wrap; gap: 0.75rem; }
-    .stat-tile {
-      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
-      padding: 0.9rem 1.05rem; flex: 1; min-width: 130px; box-shadow: var(--shadow-card);
-      transition: border-color 0.15s ease;
-    }
-    .stat-tile:hover { border-color: var(--muted-2); }
-    .stat-tile-label { color: var(--muted); font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
-    .stat-tile-value { font-size: 1.4rem; font-weight: 700; margin-top: 0.3rem; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
-    .stat-tile-sub { color: var(--muted); font-size: 0.72rem; margin-top: 0.2rem; }
-
-    button { font-family: inherit; }
-    .scan-btn {
-      background: var(--accent); color: #fff; border: none; border-radius: 8px;
-      padding: 0.75rem 1.5rem; font-size: 1rem; font-weight: 600; cursor: pointer;
-      transition: filter 0.15s ease, transform 0.1s ease; box-shadow: 0 2px 8px -2px var(--accent-soft);
-    }
-    .scan-btn:hover:not(:disabled) { filter: brightness(1.08); }
-    .scan-btn:active:not(:disabled) { transform: scale(0.98); }
-    .scan-btn:disabled { cursor: default; filter: grayscale(0.3) brightness(0.8); opacity: 0.75; }
-    .scan-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-    .cancel-btn {
-      background: transparent; color: var(--red); border: 1px solid var(--red); border-radius: 8px;
-      padding: 0.6rem 1.25rem; font-size: 0.9rem; font-weight: 600; cursor: pointer;
-      transition: background-color 0.15s ease, transform 0.1s ease;
-    }
-    .cancel-btn:hover:not(:disabled) { background: var(--red-soft); }
-    .cancel-btn:active:not(:disabled) { transform: scale(0.98); }
-    .cancel-btn:disabled { cursor: default; opacity: 0.6; }
-
-    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
-    th, td { text-align: left; padding: 0.55rem 0.6rem; border-bottom: 1px solid var(--border-soft); }
-    th { color: var(--muted); font-weight: 600; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; }
-    .num { text-align: right; }
-    tbody tr { transition: background-color 0.12s ease; }
-    tbody tr:hover { background: var(--card-raised); }
-    tbody tr:last-child td { border-bottom: none; }
-    .long { color: var(--green); font-weight: 600; }
-    .short { color: var(--red); font-weight: 600; }
-    .rejected { color: var(--muted); font-style: italic; font-size: 0.8rem; }
-    a.trade-link { color: var(--accent); text-decoration: none; font-weight: 600; transition: opacity 0.15s ease; }
-    a.trade-link:hover { opacity: 0.8; text-decoration: underline; }
-
-    label { display: block; margin: 0.6rem 0 0.2rem; font-size: 0.85rem; color: var(--muted); }
-    .settings input[type=range] { width: 100%; accent-color: var(--accent); }
-    select {
-      background: var(--bg); color: var(--fg); border: 1px solid var(--border);
-      border-radius: 6px; padding: 0.35rem 0.55rem; font-family: inherit; font-size: 0.9rem;
-    }
-    select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-    .out-of-range { color: var(--red); font-size: 0.78rem; margin-top: 0.15rem; }
-    .toggle-row { display: flex; justify-content: space-between; align-items: center; margin: 0.75rem 0; }
-    .switch { position: relative; display: inline-block; width: 44px; height: 24px; flex-shrink: 0; }
-    .switch input { opacity: 0; width: 0; height: 0; }
-    .switch-track {
-      position: absolute; inset: 0; cursor: pointer; background: var(--border);
-      border-radius: 999px; transition: background-color 0.15s ease;
-    }
-    .switch-track::before {
-      content: ""; position: absolute; height: 18px; width: 18px; left: 3px; bottom: 3px;
-      background: var(--fg); border-radius: 50%; transition: transform 0.15s ease;
-    }
-    .switch input:checked + .switch-track { background: var(--accent); }
-    .switch input:checked + .switch-track::before { transform: translateX(20px); }
-    .switch input:focus-visible + .switch-track { outline: 2px solid var(--accent); outline-offset: 2px; }
-
-    details > summary { cursor: pointer; font-weight: 600; list-style: none; }
-    details > summary::-webkit-details-marker { display: none; }
-    details > summary::before {
-      content: "›"; display: inline-block; margin-right: 0.4rem; color: var(--muted);
-      transition: transform 0.15s ease; transform: rotate(0deg);
-    }
-    details[open] > summary::before { transform: rotate(90deg); }
-
-    .banner {
-      display: flex; align-items: flex-start; gap: 0.6rem; font-weight: 500;
-      padding: 0.75rem 1rem; border-radius: 10px; margin: 0 0 1.25rem;
-      border: 1px solid; line-height: 1.45;
-    }
-    .banner-error { background: var(--red-soft); border-color: rgba(248, 81, 73, 0.35); color: #ffb3af; }
-    .banner-success { background: var(--green-soft); border-color: rgba(63, 185, 80, 0.35); color: #a8e6b3; }
-    .banner-icon { flex-shrink: 0; }
-
-    .chip {
-      background: var(--bg); border: 1px solid var(--border); border-radius: 7px;
-      padding: 0.32rem 0.65rem; font-size: 0.85rem; font-variant-numeric: tabular-nums;
-    }
-
-    footer {
-      position: fixed; bottom: 0; left: 0; right: 0; background: var(--card);
-      border-top: 1px solid var(--border); padding: 0.65rem 1.5rem; font-size: 0.8rem;
-      color: var(--muted); display: flex; justify-content: center; gap: 1.5rem;
-      backdrop-filter: blur(6px);
-    }
-    .session-open { color: var(--green); font-weight: 600; }
-    .session-closed { color: var(--muted); }
-
-    /* Status strip (Phase 3): one glance answers "is it trading, and if not, why". */
-    .pill {
-      display: inline-block; padding: 0.22rem 0.7rem; border-radius: 999px; border: 1px solid;
-      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.07em;
-    }
-    .pill-running { background: var(--green-soft); color: var(--green); border-color: rgba(63, 185, 80, 0.35); }
-    .pill-waiting { background: var(--card-raised); color: var(--muted); border-color: var(--border); }
-    .pill-paused { background: var(--red-soft); color: var(--red); border-color: rgba(248, 81, 73, 0.35); }
-    .status-head { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
-    .status-detail { color: var(--muted); font-size: 0.9rem; }
-    .status-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 0.75rem; margin: 1rem 0; }
-    .status-value { font-size: 1.35rem; font-weight: 700; margin-top: 0.15rem; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
-    .status-sub { font-size: 0.75rem; font-weight: 400; color: var(--muted); }
-    .status-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: center; }
-    .status-actions form { margin: 0; }
-    .ghost-btn {
-      background: transparent; color: var(--fg); border: 1px solid var(--border); border-radius: 8px;
-      padding: 0.6rem 1.25rem; font-size: 0.9rem; font-weight: 600; cursor: pointer;
-      transition: border-color 0.15s ease, transform 0.1s ease;
-    }
-    .ghost-btn:hover:not(:disabled) { border-color: var(--muted-2); }
-    .ghost-btn:active:not(:disabled) { transform: scale(0.98); }
-    .ghost-btn:disabled { cursor: default; opacity: 0.6; }
-    .hint { margin: 0 0 0.75rem; color: var(--muted); font-size: 0.8rem; }
-    .section-note { color: var(--muted); font-size: 0.8rem; margin: -0.2rem 0 0.5rem; }
-
-    /* Section navigation (sticky) + back-to-top */
     html { scroll-behavior: smooth; }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-    [id] { scroll-margin-top: 4rem; }
-    .topnav {
-      position: sticky; top: 0; z-index: 20; display: flex; gap: 0.35rem; overflow-x: auto;
-      margin: 0 -1.5rem 1.25rem; padding: 0.6rem 1.5rem; background: rgba(25, 25, 25, 0.92);
-      border-bottom: 1px solid var(--border-soft); backdrop-filter: blur(6px); scrollbar-width: none;
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink); line-height: 1.5; -webkit-font-smoothing: antialiased;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; font-size: 15px;
     }
-    .topnav::-webkit-scrollbar { display: none; }
-    .topnav a {
-      flex-shrink: 0; color: var(--muted); text-decoration: none; font-size: 0.85rem; font-weight: 600;
-      padding: 0.35rem 0.8rem; border-radius: 999px; border: 1px solid transparent;
-      transition: color 0.15s ease, background-color 0.15s ease;
-    }
-    .topnav a:hover { color: var(--fg); background: var(--card-raised); }
-    .topnav a.active { color: var(--fg); background: var(--accent-soft); border-color: rgba(217, 119, 87, 0.35); }
-    .topnav a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-    .to-top {
-      position: fixed; right: 1rem; bottom: 3.75rem; z-index: 30; width: 44px; height: 44px; border-radius: 50%;
-      border: 1px solid var(--border); background: var(--card-raised); color: var(--fg); font-size: 1.2rem;
-      line-height: 1; cursor: pointer; box-shadow: var(--shadow-card); opacity: 0; pointer-events: none;
-      transform: translateY(6px); transition: opacity 0.2s ease, transform 0.2s ease, border-color 0.15s ease;
-    }
-    .to-top.show { opacity: 1; pointer-events: auto; transform: none; }
-    .to-top:hover { border-color: var(--accent); }
-    .to-top:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 28px 20px 56px; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
+    h1 { font-size: 1.2rem; margin: 0; letter-spacing: -.01em; }
+    h2 { font-size: .74rem; font-weight: 600; text-transform: uppercase; letter-spacing: .09em; color: var(--ink-3); margin: 30px 0 12px; }
+    .sub { color: var(--ink-3); font-size: .82rem; }
+    .status { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .status-text { display: flex; flex-direction: column; align-items: flex-end; }
+    .badge { display: inline-flex; align-items: center; gap: 7px; font-weight: 600; font-size: .86rem; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--ink-3); }
+    .running .dot { background: var(--up); box-shadow: 0 0 0 4px rgba(52, 211, 153, .18); }
+    .waiting .dot { background: var(--warn); box-shadow: 0 0 0 4px rgba(251, 191, 36, .16); }
+    .paused .dot { background: var(--down); box-shadow: 0 0 0 4px rgba(248, 113, 113, .16); }
+
+    .panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+    .grid { display: grid; gap: 14px; }
+    .kpis { grid-template-columns: 1.35fr 1fr 1fr; }
+    .cards { grid-template-columns: 1fr 1fr; }
+    @media (max-width: 780px) { .kpis, .cards { grid-template-columns: 1fr; } .status-text { align-items: flex-start; } }
+
+    .label { color: var(--ink-3); font-size: .74rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; }
+    .value { font-size: 2.15rem; font-weight: 700; letter-spacing: -.02em; margin: 6px 0 2px; font-variant-numeric: tabular-nums; line-height: 1.15; }
+    .value small { font-size: .95rem; font-weight: 500; color: var(--ink-3); letter-spacing: 0; }
+    .up { color: var(--up); } .down { color: var(--down); }
+    .muted { color: var(--ink-2); font-size: .85rem; font-variant-numeric: tabular-nums; }
+    .winbar { height: 6px; border-radius: 999px; background: var(--line); overflow: hidden; margin: 10px 0 8px; }
+    .winbar span { display: block; height: 100%; background: var(--brand); border-radius: 999px; }
+
+    .chart-box { height: 230px; position: relative; }
+    .empty { color: var(--ink-3); font-size: .88rem; text-align: center; padding: 30px 10px; }
+
+    .strategy { display: flex; flex-direction: column; gap: 12px; }
+    .strategy-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; }
+    .strategy-name { font-weight: 600; font-size: 1.02rem; }
+    .rule { color: var(--ink-2); font-size: .83rem; margin-top: 3px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; border-top: 1px solid var(--line-soft); padding-top: 12px; }
+    .stats b { display: block; font-size: 1.1rem; font-variant-numeric: tabular-nums; }
+    .stats span { color: var(--ink-3); font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; }
+    .check { color: var(--ink-3); font-size: .76rem; white-space: pre-wrap; margin: 6px 0 0; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+
+    .switch { position: relative; display: inline-block; width: 46px; height: 26px; flex-shrink: 0; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .track { position: absolute; inset: 0; border-radius: 999px; background: #2b364c; cursor: pointer; transition: background-color .15s; }
+    .track::before { content: ""; position: absolute; width: 20px; height: 20px; left: 3px; top: 3px; border-radius: 50%; background: #fff; transition: transform .15s; }
+    .switch input:checked + .track { background: var(--brand); }
+    .switch input:checked + .track::before { transform: translateX(20px); }
+    .switch input:focus-visible + .track { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+    button, input, select { font: inherit; color: inherit; }
+    .btn { background: var(--brand); border: 1px solid var(--brand); color: #fff; font-weight: 600; font-size: .88rem; border-radius: 9px; padding: 9px 18px; cursor: pointer; }
+    .btn.ghost { background: transparent; border-color: var(--line); color: var(--ink); }
+    .btn.danger { background: transparent; border-color: rgba(248, 113, 113, .45); color: var(--down); }
+    .btn:hover:not(:disabled) { filter: brightness(1.12); }
+    .btn:disabled { opacity: .55; cursor: default; }
+    .btn:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+    .save-row { display: flex; align-items: center; gap: 14px; margin-top: 14px; flex-wrap: wrap; }
+    .unsaved { color: var(--warn); font-size: .84rem; font-weight: 600; display: none; }
+
+    input[type=number], select { background: var(--bg); border: 1px solid var(--line); border-radius: 9px; padding: 9px 12px; }
+    input[type=range] { width: 100%; accent-color: var(--brand); }
+    .capital-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 12px 0 8px; }
+    .capital-row input { width: 180px; font-variant-numeric: tabular-nums; }
+
+    details.panel { padding: 0; }
+    details > summary { cursor: pointer; list-style: none; padding: 16px 20px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; }
+    details > summary::-webkit-details-marker { display: none; }
+    details > summary::after { content: "+"; color: var(--ink-3); font-size: 1.15rem; line-height: 1; }
+    details[open] > summary::after { content: "\2212"; }
+    .body { padding: 0 20px 20px; }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 0; border-top: 1px solid var(--line-soft); }
+    .row .hint { color: var(--ink-3); font-size: .79rem; }
+    .field { padding: 12px 0; border-top: 1px solid var(--line-soft); }
+    .out-of-range { color: var(--down); font-size: .8rem; }
+
+    .banner { padding: 12px 16px; border-radius: 10px; margin: 0 0 14px; border: 1px solid; font-size: .88rem; }
+    .banner.error { background: rgba(248, 113, 113, .1); border-color: rgba(248, 113, 113, .35); color: #fecaca; }
+    .banner.success { background: rgba(52, 211, 153, .1); border-color: rgba(52, 211, 153, .35); color: #bbf7d0; }
+
+    .scroll { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: .88rem; font-variant-numeric: tabular-nums; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line-soft); white-space: nowrap; }
+    th { color: var(--ink-3); font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; font-weight: 600; }
+    td.num, th.num { text-align: right; }
+
+    ul.notes { margin: 0; padding-left: 18px; color: var(--ink-2); font-size: .86rem; }
+    ul.notes li { margin-bottom: 9px; }
+    a { color: var(--brand); text-decoration: none; font-weight: 600; }
+    footer { margin-top: 28px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; color: var(--ink-3); font-size: .8rem; }
   </style>
 </head>
 <body>
-  <h1>Claude Forex Agent</h1>
-  <p class="subtitle">{{ phase_label }} &middot; {{ mode|upper }} mode</p>
-  <nav class="topnav" id="topnav" aria-label="Sections">
-    <a href="#overview">Overview</a>
-    {% if weekly_gain_chart %}<a href="#gain" data-open>Gain chart</a>{% endif %}
-    <a href="#status">Status</a>
-    <a href="#live-trades">Trades</a>
-    <a href="#safety">Safety</a>
-    <a href="#advanced" data-open>Advanced</a>
-    <a href="#capital" data-open>Capital</a>
-    <a href="#notes" data-open>Notes</a>
-  </nav>
-  {% if kill_switch_engaged %}
-  <p class="banner banner-error">
-    <span class="banner-icon">&#9888;</span>
-    <span>Trading is paused -- no new trades will be placed until you press Resume trading below.</span>
-  </p>
-  {% endif %}
-  {% if sync_status and not sync_status.ok %}
-  <p class="banner banner-error">
-    <span class="banner-icon">&#9888;</span>
-    <span>
-      GitHub backup sync failed{{ ' (' + sync_status.last_error + ')' if sync_status.last_error }} --
-      the most recent save may not have been backed up. Since this server has no permanent storage, that change
-      could be lost on the next restart. Check GITHUB_TOKEN/GITHUB_REPO if this persists.
-    </span>
-  </p>
-  {% endif %}
+<div class="wrap">
 
+  <header>
+    <div>
+      <h1>Claude Forex Agent</h1>
+      <div class="sub">{{ 'Practice account' if mode == 'demo' else 'Mode: ' ~ mode }} &middot; autopilot</div>
+    </div>
+    <div class="status">
+      <div class="status-text {{ header.tone }}">
+        <span class="badge"><span class="dot"></span>{{ header.label }}</span>
+        <span class="sub">{{ header.detail }}</span>
+      </div>
+      <form method="post" action="/pause">
+        {% if kill_switch_engaged %}
+          <input type="hidden" name="action" value="resume">
+          <button class="btn" type="submit" data-busy="Resuming...">Resume</button>
+        {% else %}
+          <input type="hidden" name="action" value="pause">
+          <button class="btn ghost" type="submit" data-busy="Pausing...">Pause</button>
+        {% endif %}
+      </form>
+    </div>
+  </header>
+
+  {% if sync_status and not sync_status.ok %}
+    <p class="banner error">Backup sync to GitHub failed{{ ' (' ~ sync_status.last_error ~ ')' if sync_status.last_error }}. The latest save could be lost on the next restart.</p>
+  {% endif %}
   {% with messages = get_flashed_messages(with_categories=true) %}
     {% for category, message in messages %}
-      <p class="banner {{ 'banner-success' if category == 'success' else 'banner-error' }}">
-        <span class="banner-icon">{{ '&#10003;'|safe if category == 'success' else '&#9888;'|safe }}</span>
-        <span><strong>{{ 'Success:' if category == 'success' else 'Error:' }}</strong> {{ message }}</span>
-      </p>
+      <p class="banner {{ 'success' if category == 'success' else 'error' }}" role="status">{{ message }}</p>
     {% endfor %}
   {% endwith %}
 
-  <div id="overview">
-  <div class="row">
-    <div class="stat-grid">
-      <div class="stat-row">
-        <div class="stat-tile">
-          <div class="stat-tile-label">Strategy capital</div>
-          <div class="stat-tile-value">{{ "%.2f"|format(strategy_capital) }}</div>
-          <div class="stat-tile-sub">{{ account_currency }} &middot; {{ mode|upper }}</div>
-        </div>
-        <div class="stat-tile">
-          <div class="stat-tile-label">Cash reserve</div>
-          <div class="stat-tile-value">{{ "%.2f"|format(broker_balance) if broker_balance is not none else "n/a" }}</div>
-          <div class="stat-tile-sub">{{ account_currency }} demo NAV &middot; not used for sizing</div>
-        </div>
-        <div class="stat-tile">
-          <div class="stat-tile-label">Invested</div>
-          <div class="stat-tile-value">{{ "%.2f"|format(invested) }}</div>
-          <div class="stat-tile-sub">at risk in open trades</div>
-        </div>
-      </div>
-      <div class="stat-row">
-        <div class="stat-tile">
-          <div class="stat-tile-label">Gain (this week)</div>
-          <div class="stat-tile-value {{ 'long' if week_gain > 0 else ('short' if week_gain < 0 else '') }}">
-            {{ "%+.2f"|format(week_gain) }} <span style="font-size:0.85rem; font-weight:400;">({{ "%+.1f"|format(week_gain_pct) }}%)</span>
-          </div>
-          <div class="stat-tile-sub">{{ account_currency }} &middot; vs {{ "%.0f"|format(weekly_gain_target) }}/week target</div>
-        </div>
-        <div class="stat-tile">
-          <div class="stat-tile-label">Overall gain</div>
-          <div class="stat-tile-value {{ 'long' if overall_gain > 0 else ('short' if overall_gain < 0 else '') }}">
-            {{ "%+.2f"|format(overall_gain) }} <span style="font-size:0.85rem; font-weight:400;">({{ "%+.1f"|format(overall_gain_pct) }}%)</span>
-          </div>
-          <div class="stat-tile-sub">{{ account_currency }} &middot; since capital last reset</div>
-        </div>
+  <section class="grid kpis" aria-label="Summary">
+    <div class="panel">
+      <div class="label">Capital</div>
+      <div class="value">{{ "{:,.2f}".format(strategy_capital) }} <small>{{ account_currency }}</small></div>
+      <div class="muted">
+        <span class="{{ 'up' if overall_gain > 0 else ('down' if overall_gain < 0 else '') }}">{{ "{:+,.2f}".format(overall_gain) }} ({{ "%+.1f"|format(overall_gain_pct) }}%)</span>
+        since the reset{{ ' on ' ~ capital_reset_label if capital_reset_label }}
       </div>
     </div>
-
-    <div class="card" style="flex:1; min-width:260px;">
-      <h3 style="margin-top:0; display:flex; align-items:center; justify-content:center; gap:0.5rem;">
-        <button type="button" id="winRatePrevBtn" class="scan-btn" aria-label="Previous strategy"
-                style="padding:0.15rem 0.55rem; font-size:0.85rem; line-height:1;">&lsaquo;</button>
-        <span><span id="winRateGroupLabel">Overall</span> win rate
-          <span id="winRatePct" style="font-weight:700; font-size:1em;">{% if (wins + losses) > 0 %}&mdash; {{ "%.1f"|format(100 * wins / (wins + losses)) }}%{% endif %}</span>
-        </span>
-        <button type="button" id="winRateNextBtn" class="scan-btn" aria-label="Next strategy"
-                style="padding:0.15rem 0.55rem; font-size:0.85rem; line-height:1;">&rsaquo;</button>
-      </h3>
-      <div style="max-width:220px; margin:0 auto;">
-        <canvas id="winRateChart" width="220" height="220"></canvas>
-      </div>
-      <p style="text-align:center; color:var(--muted); font-size:0.85rem;">
-        <span id="winRateClosedCount">{{ closed_trades }}</span> closed trade<span id="winRateClosedPlural">{{ '' if closed_trades == 1 else 's' }}</span>
-        <br><span id="winRateExcludedNote" style="font-size:0.78rem; {{ '' if closed_trades > (wins + losses) else 'display:none;' }}">({{ closed_trades - wins - losses }} with unrecoverable P&amp;L, excluded from win rate)</span>
-      </p>
-      <p style="text-align:center; margin:0.35rem 0 0;" id="winRateDots"></p>
+    <div class="panel">
+      <div class="label">Gain this week</div>
+      <div class="value {{ 'up' if week_gain > 0 else ('down' if week_gain < 0 else '') }}">{{ "{:+,.2f}".format(week_gain) }} <small>{{ account_currency }}</small></div>
+      <div class="muted">{{ "%+.1f"|format(week_gain_pct) }}% of the week's starting capital</div>
     </div>
-  </div>
-  </div>
+    <div class="panel">
+      <div class="label">Win rate</div>
+      <div class="value">{% if headline_record.win_rate is not none %}{{ "%.0f"|format(headline_record.win_rate) }}<small>%</small>{% else %}&ndash;{% endif %}</div>
+      <div class="winbar" aria-hidden="true"><span style="width: {{ headline_record.win_rate or 0 }}%"></span></div>
+      <div class="muted">{{ headline_record.wins }} won, {{ headline_record.losses }} lost &middot; {{ headline_scope }}</div>
+    </div>
+  </section>
 
-  {% if weekly_gain_chart %}
-  <div class="card" id="gain">
-    <details id="gainDetails">
-      <summary>
-        <span id="gainChartTitle">Gain per week
-          <span style="font-weight:700;">&mdash; {{ "%+.2f"|format(week_gain) }} {{ account_currency }} this week</span>
-        </span>
-      </summary>
-      <div class="toggle-row" style="gap:0.4rem; justify-content:flex-start; margin-top:0.75rem;">
-        <button type="button" id="gainChartWeekBtn" class="scan-btn" style="padding:0.3rem 0.7rem; font-size:0.78rem;">Per week</button>
-        <button type="button" id="gainChartDayBtn" class="cancel-btn" style="padding:0.3rem 0.7rem; font-size:0.78rem;">Per day</button>
-      </div>
-      <div style="max-width:100%; height:180px; margin-top:0.75rem;">
-        <canvas id="weeklyGainChart"></canvas>
+  <h2>Gain each week</h2>
+  <section class="panel">
+    {% if weekly_gain_chart and weekly_gain_chart|map(attribute=1)|map('abs')|sum > 0 %}
+      <div class="chart-box"><canvas id="weekly" aria-label="Realised gain per week" role="img"></canvas></div>
+      <div class="sub">Closed trades only, in {{ account_currency }}, counted from the last capital reset. Weeks start on Monday, Singapore time.</div>
+    {% else %}
+      <div class="empty">No closed trades yet since the reset{{ ' on ' ~ capital_reset_label if capital_reset_label }}. The weekly bars appear as trades close.</div>
+    {% endif %}
+  </section>
+
+  <h2>Strategies</h2>
+  <form method="post" action="/strategies" id="strategyForm">
+    <div class="grid cards">
+      {% for s in strategies if s.main %}
+        <div class="panel strategy">
+          <div class="strategy-head">
+            <div>
+              <div class="strategy-name">{{ s.name }}</div>
+              <div class="rule">{{ s.rule }}</div>
+            </div>
+            <label class="switch"><input type="checkbox" name="{{ s.field }}" {{ 'checked' if s.enabled }} aria-label="{{ s.name }} on or off"><span class="track"></span></label>
+          </div>
+          <div class="stats">
+            <div><b>{% if s.record.win_rate is not none %}{{ "%.0f"|format(s.record.win_rate) }}%{% else %}&ndash;{% endif %}</b><span>Win rate</span></div>
+            <div><b>{{ s.record.closed }}</b><span>Closed trades</span></div>
+            <div><b class="{{ 'up' if s.record.pnl > 0 else ('down' if s.record.pnl < 0 else '') }}">{{ "{:+,.2f}".format(s.record.pnl) }}</b><span>All-time {{ account_currency }}</span></div>
+          </div>
+          {% if s.last_check %}
+            <div class="check">{{ s.last_check|join('\n') }}</div>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+
+    {% set others = strategies|rejectattr('main')|list %}
+    <details class="panel" style="margin-top:14px;" {{ 'open' if others|selectattr('enabled')|list }}>
+      <summary>Other strategies <span class="sub" style="margin-left:auto; margin-right:12px;">{{ others|selectattr('enabled')|list|length }} on</span></summary>
+      <div class="body">
+        {% for s in others %}
+          <div class="row">
+            <div>
+              <div class="strategy-name">{{ s.name }}</div>
+              <div class="hint">{{ s.rule }} Record: {{ s.record.closed }} closed, {{ "{:+,.2f}".format(s.record.pnl) }} {{ account_currency }}.</div>
+            </div>
+            <label class="switch"><input type="checkbox" name="{{ s.field }}" {{ 'checked' if s.enabled }} aria-label="{{ s.name }} on or off"><span class="track"></span></label>
+          </div>
+        {% endfor %}
       </div>
     </details>
-  </div>
-  {% endif %}
 
-  <div class="card status-card" id="status">
-    <div class="status-head">
-      <span class="pill pill-{{ status.tone }}">{{ status.label }}</span>
-      <span class="status-detail">{{ status.detail }}</span>
-    </div>
-    <div class="status-grid">
-      <div title="Counted per UTC day, the same way the daily limit is.">
-        <div class="stat-tile-label">Trades today</div>
-        <div class="status-value">{{ status.trades_today }} <span class="status-sub">{{ status.cap_label }}</span></div>
-      </div>
-      <div>
-        <div class="stat-tile-label">P&amp;L today</div>
-        <div class="status-value {{ 'long' if status.pnl_today > 0 else ('short' if status.pnl_today < 0 else '') }}">
-          {{ "%+.2f"|format(status.pnl_today) }} <span class="status-sub">{{ account_currency }}</span>
-        </div>
-      </div>
-      <div>
-        <div class="stat-tile-label">Open now</div>
-        <div class="status-value">{{ status.open_count }}</div>
-      </div>
-      <div>
-        <div class="stat-tile-label">Next entry</div>
-        <div class="status-value">
-          {% if status.cooldown_remaining_minutes %}in {{ status.cooldown_remaining_minutes }} <span class="status-sub">min</span>{% else %}ready{% endif %}
-        </div>
-      </div>
-    </div>
-    <div class="status-actions">
-      {% if kill_switch_engaged %}
-      <form method="post" action="/pause">
-        <input type="hidden" name="action" value="resume">
-        <button class="scan-btn" type="submit" data-loading-text="Resuming...">Resume trading</button>
-      </form>
-      {% else %}
-      <form method="post" action="/pause">
-        <input type="hidden" name="action" value="pause">
-        <button class="cancel-btn" type="submit" data-loading-text="Pausing...">Pause trading</button>
-      </form>
-      {% endif %}
-      {% if vwap_scalp_enabled %}
-      <form method="post" action="/vwap_scalp">
-        <input type="hidden" name="action" value="off">
-        <button class="ghost-btn" type="submit" data-loading-text="Switching off...">Switch VWAP Scalp off</button>
-      </form>
-      {% else %}
-      <form method="post" action="/vwap_scalp">
-        <input type="hidden" name="action" value="on">
-        <button class="scan-btn" type="submit" data-loading-text="Resuming...">Resume VWAP Scalp</button>
-      </form>
-      {% endif %}
-      <form method="post" action="/scan">
-        <button class="ghost-btn" type="submit" data-loading-text="Reading..."
-                data-loading-status="Reading VWAP Scalp status.">Scan now</button>
-      </form>
-    </div>
-  </div>
-
-  <div class="card" id="live-trades">
-    <div style="display:flex; justify-content:space-between; align-items:center;">
-      <h3 style="margin:0;">Live trades</h3>
-      {% if journal_url %}
-        <a class="trade-link" href="{{ journal_url }}" target="_blank" rel="noopener">Trade journal (GitHub) &#8599;</a>
-      {% else %}
-        <span style="color:var(--muted); font-size:0.8rem;">Journal sync not configured</span>
-      {% endif %}
-    </div>
-    {% if live_trades %}
-    <div style="overflow-x:auto;">
-    <table>
-      <tr>
-        <th>Pair</th><th>Direction</th><th class="num">Entry</th><th class="num">SL</th><th class="num">TP</th>
-        <th class="num">Current</th><th class="num">Unrealized P&amp;L</th><th class="num">Open for</th><th></th>
-      </tr>
-      {% for t in live_trades %}
-      <tr>
-        <td>{{ t.instrument }}</td>
-        <td class="{{ 'long' if t.direction == 'LONG' else 'short' }}">{{ t.direction }}</td>
-        <td class="num">{{ t.entry_price }}</td>
-        <td class="num short">{{ t.stop_loss }}</td>
-        <td class="num long">{{ t.take_profit }}</td>
-        <td class="num">{{ t.current_price if t.current_price is not none else '—' }}</td>
-        <td class="num {{ 'long' if t.unrealized_pnl and t.unrealized_pnl > 0 else ('short' if t.unrealized_pnl and t.unrealized_pnl < 0 else '') }}">
-          {{ "%.2f"|format(t.unrealized_pnl) if t.unrealized_pnl is not none else '—' }} {{ t.account_currency }}
-        </td>
-        <td class="num">{{ t.hours_open }}h</td>
-        <td>
-          <form method="post" action="/close_trade/{{ t.trade_id }}" class="close-trade-form"
-                data-instrument="{{ t.instrument }}">
-            <button class="cancel-btn" type="submit" data-loading-text="Closing..."
-                    data-loading-status="Closing {{ t.instrument }}.">Close</button>
-          </form>
-        </td>
-      </tr>
-      {% endfor %}
-    </table>
-    </div>
-    <form method="post" action="/cancel_all_trades" id="cancelAllForm" style="margin-top:0.75rem;">
-      <button class="cancel-btn" type="submit" data-loading-text="Cancelling..."
-              data-loading-status="Closing every open position.">Cancel all trades</button>
-    </form>
-    {% else %}
-    <p style="color:var(--muted); font-size:0.9rem;">No trades currently open.</p>
-    {% endif %}
-  </div>
-
-  <form method="post" action="/settings" id="settingsForm">
-    {% if kill_switch_engaged %}<input type="hidden" name="kill_switch" value="on">{% endif %}
-
-    <div class="card settings" id="safety">
-      <h3 style="margin-top:0;">Safety limits</h3>
-
-      <div class="toggle-row">
-        <span>Half size mode{{ ' -- ACTIVE' if risk_config.half_size_mode_enabled else '' }}</span>
-        <label class="switch">
-          <input type="checkbox" name="half_size_mode_enabled" {{ 'checked' if risk_config.half_size_mode_enabled else '' }}>
-          <span class="switch-track"></span>
-        </label>
-      </div>
-      <p class="hint">Halves the money risked on every trade.</p>
-
-      <label>Risk per trade: <span id="riskVal">{{ risk_config.risk_per_trade_pct }}</span>%</label>
-      <input type="range" name="risk_per_trade_pct" min="1" max="2" step="0.1"
-             value="{{ risk_config.risk_per_trade_pct }}" oninput="riskVal.textContent = this.value">
-
-      <div class="toggle-row">
-        <span>VWAP 3x target experiment{{ ' -- ON' if vwap_scalp_target_multiple_enabled else ' -- OFF (target is VWAP)' }}</span>
-        <label class="switch">
-          <input type="checkbox" name="vwap_scalp_target_multiple_enabled" {{ 'checked' if vwap_scalp_target_multiple_enabled else '' }}>
-          <span class="switch-track"></span>
-        </label>
-      </div>
-      <div class="toggle-row">
-        <span>Daily trade cap{{ ' -- ON, max ' ~ vwap_scalp_max_trades_per_day ~ ' per day' if vwap_scalp_daily_cap_enabled else ' -- OFF (unlimited)' }}</span>
-        <label class="switch">
-          <input type="checkbox" name="vwap_scalp_daily_cap_enabled" {{ 'checked' if vwap_scalp_daily_cap_enabled else '' }}>
-          <span class="switch-track"></span>
-        </label>
-      </div>
-      <div id="vwapCapSlider">
-        <label>Max VWAP trades per day: <span id="vwapTradesVal">{{ vwap_scalp_max_trades_per_day }}</span></label>
-        <input type="range" name="vwap_scalp_max_trades_per_day"
-               min="{{ vwap_scalp_max_trades_per_day_min }}" max="{{ vwap_scalp_max_trades_per_day_max }}" step="1"
-               value="{{ vwap_scalp_max_trades_per_day }}" oninput="vwapTradesVal.textContent = this.value">
-      </div>
-      <p class="hint">On: no more than this many VWAP trades a day. Off: no daily limit, only the cooldown below spaces trades.</p>
-
-      <label>Cooldown between trades: <span id="vwapCooldownVal">{{ vwap_scalp_global_cooldown_label }}</span></label>
-      <input type="range" name="vwap_scalp_global_cooldown_minutes"
-             min="{{ vwap_scalp_global_cooldown_minutes_min }}" max="{{ vwap_scalp_global_cooldown_minutes_max }}"
-             step="{{ vwap_scalp_global_cooldown_minutes_step }}" value="{{ vwap_scalp_global_cooldown_minutes }}"
-             oninput="vwapCooldownVal.textContent = formatCooldownMinutes(this.value)">
-      <p class="hint">Minimum gap between any two VWAP trades, on any pair.</p>
-
-      <div class="toggle-row">
-        <span>Daily loss limit{{ ' -- DISABLED' if not risk_config.daily_loss_limit_enabled else '' }}</span>
-        <label class="switch">
-          <input type="checkbox" name="daily_loss_limit_enabled" {{ 'checked' if risk_config.daily_loss_limit_enabled else '' }}>
-          <span class="switch-track"></span>
-        </label>
-      </div>
-      <label>Stop trading for the day at -<span id="dailyLossVal">{{ risk_config.max_daily_loss_pct }}</span>%</label>
-      <input type="range" name="max_daily_loss_pct"
-             min="{{ risk_config.max_daily_loss_pct_min }}" max="{{ risk_config.max_daily_loss_pct_max }}" step="1"
-             value="{{ risk_config.max_daily_loss_pct }}" oninput="dailyLossVal.textContent = this.value">
-      <p class="hint">Counts today's losses only, then resets every night.</p>
-
-      <div class="toggle-row">
-        <span>Max drawdown breaker{{ ' -- DISABLED' if not risk_config.max_drawdown_enabled else '' }}</span>
-        <label class="switch">
-          <input type="checkbox" name="max_drawdown_enabled" {{ 'checked' if risk_config.max_drawdown_enabled else '' }}>
-          <span class="switch-track"></span>
-        </label>
-      </div>
-      <label>Stop trading at -<span id="drawdownVal">{{ risk_config.max_drawdown_pct }}</span>% below the peak</label>
-      <input type="range" name="max_drawdown_pct"
-             min="{{ risk_config.max_drawdown_pct_min }}" max="{{ risk_config.max_drawdown_pct_max }}" step="1"
-             value="{{ risk_config.max_drawdown_pct }}" oninput="drawdownVal.textContent = this.value">
-      <p class="hint">
-        Counts the total fall from your highest balance, across any number of days -- it never resets on its own
-        (only Reset capital clears it). Right now: {{ "%.1f"|format(drawdown_now_pct) }}% below the
-        {{ "%.0f"|format(peak_equity) }} peak{{ ' -- at or past the limit' if risk_config.max_drawdown_enabled and drawdown_now_pct >= risk_config.max_drawdown_pct else '' }}.
-      </p>
-
-      {% for warning in out_of_range_warnings %}
-        <p class="out-of-range">&#9888; {{ warning }}</p>
-      {% endfor %}
-      <button class="scan-btn" type="submit" style="margin-top:0.5rem;" data-loading-text="Saving...">Save settings</button>
-    </div>
-
-    <div class="card settings" id="advanced">
-      <details>
-        <summary>Advanced</summary>
-
-        <div class="toggle-row">
-          <span>Autopilot</span>
-          <label class="switch">
-            <input type="checkbox" name="autopilot" {{ 'checked' if phase == 'autopilot' else '' }}>
-            <span class="switch-track"></span>
-          </label>
-        </div>
-        <p class="hint">Must be on for anything to trade.</p>
-
-        <div class="toggle-row">
-          <span>VWAP Scalp</span>
-          <label class="switch">
-            <input type="checkbox" name="vwap_scalp_enabled" {{ 'checked' if vwap_scalp_enabled else '' }}>
-            <span class="switch-track"></span>
-          </label>
-        </div>
-        <p class="hint">Demo only. Fades a 2-standard-deviation move from session VWAP; closes after 30 minutes.</p>
-
-        <div class="toggle-row">
-          <span>Crypto Flow (experiment)</span>
-          <label class="switch">
-            <input type="checkbox" name="crypto_flow_enabled" {{ 'checked' if crypto_flow_enabled else '' }}>
-            <span class="switch-track"></span>
-          </label>
-        </div>
-        <p class="hint">Demo only, small size (a quarter of normal risk). Trades BTC/ETH/LTC/BCH for one day when crypto buying pressure is unusually strong or weak, about 1-2 trades a week. An unproven experiment, not a strategy.</p>
-
-        <div class="toggle-row">
-          <span>RSI Breakout (forward test)</span>
-          <label class="switch">
-            <input type="checkbox" name="rsi_breakout_enabled" {{ 'checked' if rsi_breakout_enabled else '' }}>
-            <span class="switch-track"></span>
-          </label>
-        </div>
-        <p class="hint">Demo only, small size (a quarter of normal risk). Buys when RSI(14) on 5-minute bars crosses above 70 and sells when it crosses below 30 on SPX500, NAS100 and US30 during the US cash session; exits when RSI crosses back through 50 or at 15:55 New York. About 20 trades a week. A forward test of a backtested rule, not a proven strategy.</p>
-
-        <div class="toggle-row">
-          <span>RSI Open (forward test)</span>
-          <label class="switch">
-            <input type="checkbox" name="rsi_open_enabled" {{ 'checked' if rsi_open_enabled else '' }}>
-            <span class="switch-track"></span>
-          </label>
-        </div>
-        <p class="hint">Demo only, small size (a quarter of normal risk). The opening-range version of the RSI rule: only in the first 30 minutes of the US cash session, with stricter lines (buys when RSI crosses above 75, sells when it crosses below 25) on SPX500, NAS100 and US30; exits when RSI crosses back through 50 or at 15:55 New York. About 4 trades a week. Backtested net +0.2 R per trade, chosen after seeing the data, so a forward test, not a proven strategy.</p>
-
-        <p class="hint" style="margin-bottom:0.1em;"><strong>Last check of the two RSI add-ons</strong> (a quiet market and a stopped check look different here):</p>
-        {% if rsi_status_lines %}
-        <pre class="hint" style="white-space:pre-wrap;font-size:0.8em;margin:0.4em 0 0.6em;">{% for line in rsi_status_lines %}{{ line }}
-{% endfor %}</pre>
-        {% endif %}
-
-        <div class="toggle-row">
-          <span>RSI Open: skip trades against the overnight gap</span>
-          <label class="switch">
-            <input type="checkbox" name="rsi_open_gap_filter_enabled" {{ 'checked' if rsi_open_gap_filter_enabled else '' }}>
-            <span class="switch-track"></span>
-          </label>
-        </div>
-        <p class="hint">Leave OFF to collect evidence: every RSI Open signal is tagged with whether it agreed with the overnight gap and still traded, so aligned and non-aligned trades can be compared. Turning it ON skips the non-aligned ones. The research evidence for this filter is weak.</p>
-
-        <label>Account-wide trades per day: <span id="tradesVal">{{ risk_config.max_trades_per_day }}</span></label>
-        <input type="range" name="max_trades_per_day"
-               min="{{ risk_config.max_trades_per_day_min }}" max="{{ risk_config.max_trades_per_day_max }}" step="1"
-               value="{{ risk_config.max_trades_per_day }}" oninput="tradesVal.textContent = this.value">
-        <p class="hint">A ceiling above VWAP's own limit -- whichever is lower wins.</p>
-
-        <div class="toggle-row">
-          <span>Cancel all trades before weekend close</span>
-          <label class="switch">
-            <input type="checkbox" name="friday_preclose_cancel_enabled" {{ 'checked' if friday_preclose_cancel_enabled else '' }}>
-            <span class="switch-track"></span>
-          </label>
-        </div>
-        <p class="hint">Closes everything 10 minutes before Friday's close so no gap risk carries over.</p>
-
-        <label>"Still scanning" Telegram check-in every
-          <select name="scan_digest_interval_minutes">
-            <option value="0" {{ 'selected' if scan_digest_interval_minutes == 0 else '' }}>Off</option>
-            <option value="60" {{ 'selected' if scan_digest_interval_minutes == 60 else '' }}>1 hr</option>
-            <option value="120" {{ 'selected' if scan_digest_interval_minutes == 120 else '' }}>2 hr</option>
-            <option value="180" {{ 'selected' if scan_digest_interval_minutes == 180 else '' }}>3 hr</option>
-            <option value="240" {{ 'selected' if scan_digest_interval_minutes == 240 else '' }}>4 hr</option>
-            <option value="360" {{ 'selected' if scan_digest_interval_minutes == 360 else '' }}>6 hr</option>
-          </select>
-        </label>
-        <p class="hint">Trade alerts always send immediately, whatever this is set to.</p>
-
-        <div class="toggle-row">
-          <span>Mode</span>
-          <select name="mode">
-            <option value="demo" {{ 'selected' if mode == 'demo' else '' }}>Demo</option>
-            <option value="actual" {{ 'selected' if mode == 'actual' else '' }}>Actual</option>
-          </select>
-        </div>
-        <p class="hint">Real-money trading also needs OANDA_ENV=live set on the server; this label alone can't enable it.</p>
-
-        <button class="scan-btn" type="submit" style="margin-top:0.5rem;" data-loading-text="Saving...">Save settings</button>
-      </details>
+    <div class="save-row">
+      <button class="btn" type="submit" data-busy="Saving...">Save strategies</button>
+      <span class="unsaved" id="unsaved">Unsaved changes</span>
+      <span class="sub">Saving also keeps autopilot on. Each RSI trade currently risks about {{ "{:,.2f}".format(rsi_risk) }} {{ account_currency }}.</span>
     </div>
   </form>
 
-  <div class="card settings" id="capital">
-    <details>
-      <summary>Reset capital</summary>
-      <!-- Deliberately a separate form from Settings above (real bug,
-           2026-09-08): with one shared form, "Save settings" submitted
-           this same strategy_capital field too, and /settings re-baselines
-           capital whenever the submitted value differs from live equity by
-           more than 1 cent -- which any autopilot trade closing between
-           page-load and clicking Save was enough to trigger, silently
-           wiping P&L tracking on what looked like an unrelated settings
-           change. Splitting the form means Save settings no longer sends
-           strategy_capital at all, so it can never trigger a rebase; only
-           this form's own Reset capital button can. -->
-      <form method="post" action="/settings" style="margin-top:1rem;">
-        <label>Strategy capital
-          <input type="number" step="0.01" min="0" name="strategy_capital"
-                 value="{{ '%.2f'|format(strategy_capital) }}">
-        </label>
-        <p style="margin:0 0 0.75rem; color:var(--muted); font-size:0.8rem;">
-          Updates live as Autopilot's trades close. Type a different amount and click
-          Reset capital to re-baseline it -- that becomes the new starting capital,
-          P&amp;L tracking restarts from zero. Saving the settings above never touches
-          this number.
-        </p>
-        <button class="scan-btn" type="submit" name="reset_capital" value="1"
-                style="margin-top:0.75rem;" data-loading-text="Resetting...">
-          Reset capital
-        </button>
+  {% if live_trades %}
+    <h2>Open positions</h2>
+    <section class="panel">
+      <div class="scroll">
+        <table>
+          <tr><th>Instrument</th><th>Side</th><th class="num">Entry</th><th class="num">Stop</th><th class="num">Now</th><th class="num">Unrealised</th><th class="num">Open</th><th></th></tr>
+          {% for t in live_trades %}
+            <tr>
+              <td>{{ t.instrument }}</td>
+              <td class="{{ 'up' if t.direction == 'LONG' else 'down' }}">{{ t.direction }}</td>
+              <td class="num">{{ t.entry_price }}</td>
+              <td class="num">{{ t.stop_loss }}</td>
+              <td class="num">{{ t.current_price if t.current_price is not none else '-' }}</td>
+              <td class="num {{ 'up' if t.unrealized_pnl and t.unrealized_pnl > 0 else ('down' if t.unrealized_pnl and t.unrealized_pnl < 0 else '') }}">{{ "%+.2f"|format(t.unrealized_pnl) if t.unrealized_pnl is not none else '-' }}</td>
+              <td class="num">{{ t.hours_open }}h</td>
+              <td class="num">
+                <form method="post" action="/close_trade/{{ t.trade_id }}" data-confirm="Close this {{ t.instrument }} position now? This locks in its current profit or loss.">
+                  <button class="btn danger" type="submit" data-busy="Closing...">Close</button>
+                </form>
+              </td>
+            </tr>
+          {% endfor %}
+        </table>
+      </div>
+      <form method="post" action="/cancel_all_trades" style="margin-top:12px;" data-confirm="Close every open position now?">
+        <button class="btn danger" type="submit" data-busy="Closing...">Close all</button>
       </form>
-    </details>
-  </div>
+    </section>
+  {% endif %}
 
-  <div class="card" id="notes">
-    <details>
-      <summary style="cursor:pointer; font-weight:600;">Developer Notes</summary>
-      <ul style="margin:0.75rem 0 0; padding-left:1.1rem; font-size:0.85rem; color:var(--muted);">
-        {% for date, note in developer_notes %}
-        <li style="margin-bottom:0.4rem;"><span style="color:var(--fg);">{{ note }}</span> <span style="opacity:0.7;">&mdash; {{ date }}</span></li>
-        {% endfor %}
+  <h2>Capital</h2>
+  <section class="panel">
+    <div class="muted">Currently {{ "{:,.2f}".format(strategy_capital) }} {{ account_currency }}, started at {{ "{:,.2f}".format(starting_capital) }}{% if broker_balance is not none %}. Broker practice balance {{ "{:,.0f}".format(broker_balance) }} (not used for sizing){% endif %}.</div>
+    <form method="post" action="/settings" data-confirm="Reset the capital? Profit and loss restarts from zero at the new amount. Switches and safety limits stay as they are.">
+      <div class="capital-row">
+        <input type="number" step="0.01" min="1" name="strategy_capital" value="{{ '%.2f'|format(strategy_capital) }}" aria-label="New capital amount" required>
+        <button class="btn ghost" type="submit" name="reset_capital" value="1" data-busy="Resetting...">Reset capital</button>
+      </div>
+    </form>
+    <div class="sub">Only the capital changes. Position sizes follow it.</div>
+  </section>
+
+  <h2>More</h2>
+  <details class="panel" id="advanced">
+    <summary>Safety limits and settings</summary>
+    <form method="post" action="/settings" class="body">
+      <div class="row">
+        <div><div>Half size mode</div><div class="hint">Halves the money risked on every trade.</div></div>
+        <label class="switch"><input type="checkbox" name="half_size_mode_enabled" {{ 'checked' if risk_config.half_size_mode_enabled }}><span class="track"></span></label>
+      </div>
+      <div class="field">
+        <label>Risk per trade: <b id="riskVal">{{ risk_config.risk_per_trade_pct }}</b>%
+          <input type="range" name="risk_per_trade_pct" min="1" max="2" step="0.1" value="{{ risk_config.risk_per_trade_pct }}" oninput="riskVal.textContent = this.value"></label>
+      </div>
+      <div class="row">
+        <div><div>Close everything before the weekend</div><div class="hint">10 minutes before Friday's close.</div></div>
+        <label class="switch"><input type="checkbox" name="friday_preclose_cancel_enabled" {{ 'checked' if friday_preclose_cancel_enabled }}><span class="track"></span></label>
+      </div>
+      <div class="row">
+        <div><div>Daily loss limit</div><div class="hint">Stops new trades for the day.</div></div>
+        <label class="switch"><input type="checkbox" name="daily_loss_limit_enabled" {{ 'checked' if risk_config.daily_loss_limit_enabled }}><span class="track"></span></label>
+      </div>
+      <div class="field">
+        <label>Daily limit: -<b id="dailyVal">{{ risk_config.max_daily_loss_pct }}</b>%
+          <input type="range" name="max_daily_loss_pct" min="{{ risk_config.max_daily_loss_pct_min }}" max="{{ risk_config.max_daily_loss_pct_max }}" step="1" value="{{ risk_config.max_daily_loss_pct }}" oninput="dailyVal.textContent = this.value"></label>
+      </div>
+      <div class="row">
+        <div><div>Drawdown breaker</div><div class="hint">Now {{ "%.1f"|format(drawdown_now_pct) }}% below the {{ "{:,.0f}".format(peak_equity) }} peak. Only a capital reset clears it.</div></div>
+        <label class="switch"><input type="checkbox" name="max_drawdown_enabled" {{ 'checked' if risk_config.max_drawdown_enabled }}><span class="track"></span></label>
+      </div>
+      <div class="field">
+        <label>Stop at -<b id="ddVal">{{ risk_config.max_drawdown_pct }}</b>% from the peak
+          <input type="range" name="max_drawdown_pct" min="{{ risk_config.max_drawdown_pct_min }}" max="{{ risk_config.max_drawdown_pct_max }}" step="1" value="{{ risk_config.max_drawdown_pct }}" oninput="ddVal.textContent = this.value"></label>
+      </div>
+      <div class="field">
+        <label>Trades per day, whole account: <b id="tradesVal">{{ risk_config.max_trades_per_day }}</b>
+          <input type="range" name="max_trades_per_day" min="{{ risk_config.max_trades_per_day_min }}" max="{{ risk_config.max_trades_per_day_max }}" step="1" value="{{ risk_config.max_trades_per_day }}" oninput="tradesVal.textContent = this.value"></label>
+      </div>
+      <div class="row">
+        <div><div>RSI Open: skip trades against the overnight gap</div><div class="hint">Off collects evidence on both kinds.</div></div>
+        <label class="switch"><input type="checkbox" name="rsi_open_gap_filter_enabled" {{ 'checked' if rsi_open_gap_filter_enabled }}><span class="track"></span></label>
+      </div>
+      <div class="row">
+        <div><div>VWAP Scalp: daily trade cap</div><div class="hint">Only matters while VWAP Scalp is on.</div></div>
+        <label class="switch"><input type="checkbox" name="vwap_scalp_daily_cap_enabled" {{ 'checked' if vwap_scalp_daily_cap_enabled }}><span class="track"></span></label>
+      </div>
+      <div class="field">
+        <label>VWAP trades per day: <b id="vwapVal">{{ vwap_scalp_max_trades_per_day }}</b>
+          <input type="range" name="vwap_scalp_max_trades_per_day" min="{{ vwap_scalp_max_trades_per_day_min }}" max="{{ vwap_scalp_max_trades_per_day_max }}" step="1" value="{{ vwap_scalp_max_trades_per_day }}" oninput="vwapVal.textContent = this.value"></label>
+      </div>
+      <div class="field">
+        <label>VWAP cooldown: <b id="coolVal">{{ vwap_scalp_global_cooldown_label }}</b>
+          <input type="range" name="vwap_scalp_global_cooldown_minutes" min="{{ vwap_scalp_global_cooldown_minutes_min }}" max="{{ vwap_scalp_global_cooldown_minutes_max }}" step="{{ vwap_scalp_global_cooldown_minutes_step }}" value="{{ vwap_scalp_global_cooldown_minutes }}" oninput="coolVal.textContent = this.value + ' min'"></label>
+      </div>
+      <div class="row">
+        <div><div>VWAP Scalp: 3x target experiment</div></div>
+        <label class="switch"><input type="checkbox" name="vwap_scalp_target_multiple_enabled" {{ 'checked' if vwap_scalp_target_multiple_enabled }}><span class="track"></span></label>
+      </div>
+      <div class="row">
+        <div>Telegram "still scanning" check-in</div>
+        <select name="scan_digest_interval_minutes" aria-label="Check-in interval">
+          {% for value, text in [(0, 'Off'), (60, '1 hr'), (120, '2 hr'), (180, '3 hr'), (240, '4 hr'), (360, '6 hr')] %}
+            <option value="{{ value }}" {{ 'selected' if scan_digest_interval_minutes == value }}>{{ text }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="row">
+        <div><div>Mode</div><div class="hint">Real money also needs OANDA_ENV=live on the server.</div></div>
+        <select name="mode" aria-label="Mode">
+          <option value="demo" {{ 'selected' if mode == 'demo' }}>Demo</option>
+          <option value="actual" {{ 'selected' if mode == 'actual' }}>Actual</option>
+        </select>
+      </div>
+      {% for warning in out_of_range_warnings %}<p class="out-of-range">{{ warning }}</p>{% endfor %}
+      <div class="save-row"><button class="btn" type="submit" data-busy="Saving...">Save settings</button></div>
+    </form>
+  </details>
+
+  <details class="panel" id="notes" style="margin-top:14px;">
+    <summary>Developer notes</summary>
+    <div class="body">
+      <ul class="notes">
+        {% for date, note in developer_notes %}<li><span style="color:var(--ink)">{{ note }}</span> <span class="sub">{{ date }}</span></li>{% endfor %}
       </ul>
-      {% if development_log_url %}
-      <p style="margin:0.75rem 0 0; font-size:0.85rem;">
-        <a href="{{ development_log_url }}" target="_blank" rel="noopener" style="color:var(--accent); text-decoration:none; font-weight:600;">
-          Find out more of the updates done so far &rarr;
-        </a>
-      </p>
-      {% endif %}
-    </details>
-  </div>
-
-  <button type="button" class="to-top" id="toTop" aria-label="Back to top" title="Back to top">&uarr;</button>
+      {% if development_log_url %}<a href="{{ development_log_url }}" target="_blank" rel="noopener">Full development log &rarr;</a>{% endif %}
+    </div>
+  </details>
 
   <footer>
-    <span class="{{ 'session-open' if forex_open else 'session-closed' }}">
-      {% if forex_open %}
-        Forex market: Open (24/5)
-      {% else %}
-        Forex market: Closed &middot; reopens in {{ reopens_in }}
-      {% endif %}
+    <span>Forex market {{ 'open' if forex_open else 'closed, reopens in ' ~ reopens_in }}</span>
+    <span>
+      {% if journal_url %}<a href="{{ journal_url }}" target="_blank" rel="noopener">Trade journal</a> &middot; {% endif %}
+      <a href="/journal.xlsx">Download .xlsx</a>
     </span>
   </footer>
+</div>
 
-  <script>
-
-    // Section nav: jump to a section and open it if it's a collapsed dropdown;
-    // highlight whichever section is in view. Back-to-top appears after scrolling.
-    (function () {
-      var links = [].slice.call(document.querySelectorAll('.topnav a'));
-      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-      function goTo(id, opts) {
-        var el = document.getElementById(id);
-        if (!el) return;
-        if (opts.open) {
-          var d = el.tagName === 'DETAILS' ? el : el.querySelector('details');
-          if (d) d.open = true;
-        }
-        el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+<script>
+  // Confirm anything that closes positions or restarts the capital, then show that the press was received.
+  document.querySelectorAll('form').forEach(function (form) {
+    form.addEventListener('submit', function (e) {
+      var question = form.getAttribute('data-confirm');
+      if (question && !window.confirm(question)) { e.preventDefault(); return; }
+      var btn = e.submitter || form.querySelector('button[type=submit]');
+      if (!btn) return;
+      // A disabled button is left out of the form data, so keep its name (reset_capital) as a hidden field first.
+      if (btn.name) {
+        var keep = document.createElement('input');
+        keep.type = 'hidden'; keep.name = btn.name; keep.value = btn.value;
+        form.appendChild(keep);
       }
-
-      links.forEach(function (a) {
-        a.addEventListener('click', function (e) {
-          e.preventDefault();
-          var id = a.getAttribute('href').slice(1);
-          goTo(id, { open: a.hasAttribute('data-open') });
-          history.replaceState(null, '', '#' + id);
-        });
-      });
-
-      if (location.hash.length > 1) {
-        var hashId = location.hash.slice(1);
-        var hashLink = links.filter(function (a) { return a.getAttribute('href') === '#' + hashId; })[0];
-        goTo(hashId, { open: !!(hashLink && hashLink.hasAttribute('data-open')) });
-      }
-
-      if ('IntersectionObserver' in window) {
-        var visible = {};
-        var observer = new IntersectionObserver(function (entries) {
-          entries.forEach(function (en) { visible[en.target.id] = en.isIntersecting; });
-          var current = null;
-          links.forEach(function (a) {
-            var id = a.getAttribute('href').slice(1);
-            if (!current && visible[id]) current = id;
-          });
-          if (current) links.forEach(function (a) {
-            a.classList.toggle('active', a.getAttribute('href') === '#' + current);
-          });
-        }, { rootMargin: '-15% 0px -70% 0px' });
-        links.forEach(function (a) {
-          var target = document.getElementById(a.getAttribute('href').slice(1));
-          if (target) observer.observe(target);
-        });
-      }
-
-      var toTop = document.getElementById('toTop');
-      function syncToTop() { toTop.classList.toggle('show', window.scrollY > 400); }
-      window.addEventListener('scroll', syncToTop, { passive: true });
-      syncToTop();
-      toTop.addEventListener('click', function () {
-        window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
-      });
-
-      // Dim the daily-cap slider while the cap is switched off.
-      var capBox = document.querySelector('input[name=vwap_scalp_daily_cap_enabled]');
-      var capSlider = document.getElementById('vwapCapSlider');
-      if (capBox && capSlider) {
-        var syncCap = function () { capSlider.style.opacity = capBox.checked ? '' : '0.4'; };
-        capBox.addEventListener('change', syncCap);
-        syncCap();
-      }
-    })();
-
-    function formatCooldownMinutes(mins) {
-      mins = parseInt(mins, 10);
-      if (mins < 60) return mins + ' min';
-      var h = Math.floor(mins / 60), m = mins % 60;
-      return m === 0 ? (h + 'hr') : (h + 'hr ' + m + 'min');
-    }
-
-    (function () {
-      // Carousel over per-strategy win rates (user request, 2026-09-05,
-      // now that base/VWAP Scalp all trade
-      // live off the same account) -- one shared pie chart, prev/next
-      // arrows and clickable dots switch which group's wins/losses it
-      // shows. Index 0 is always "Overall" so getting back to it is at
-      // most a couple of clicks (or one click on the first dot) from
-      // anywhere in the carousel.
-      var winRateGroups = {{ win_rate_breakdown|tojson }};
-      var winRateIndex = 0;
-
-      var winRateChart = new Chart(document.getElementById('winRateChart'), {
-        type: 'pie',
-        data: {
-          labels: ['Wins', 'Losses'],
-          datasets: [{ data: [winRateGroups[0].wins, winRateGroups[0].losses], backgroundColor: ['#3fb950', '#f85149'] }]
-        },
-        options: {
-          plugins: { legend: { position: 'bottom', labels: { color: '#e8e6e0' } } }
-        }
-      });
-
-      function renderWinRateGroup(index) {
-        var g = winRateGroups[index];
-        var total = g.wins + g.losses;
-
-        winRateChart.data.datasets[0].data = [g.wins, g.losses];
-        winRateChart.update();
-
-        document.getElementById('winRateGroupLabel').textContent = g.label;
-        document.getElementById('winRatePct').textContent = total > 0 ? ('— ' + (100 * g.wins / total).toFixed(1) + '%') : '';
-
-        document.getElementById('winRateClosedCount').textContent = g.closed_trades;
-        document.getElementById('winRateClosedPlural').textContent = g.closed_trades === 1 ? '' : 's';
-
-        var excludedEl = document.getElementById('winRateExcludedNote');
-        var excluded = g.closed_trades - total;
-        if (excluded > 0) {
-          excludedEl.style.display = '';
-          excludedEl.textContent = '(' + excluded + ' with unrecoverable P&L, excluded from win rate)';
-        } else {
-          excludedEl.style.display = 'none';
-        }
-
-        var dotsContainer = document.getElementById('winRateDots');
-        dotsContainer.innerHTML = '';
-        winRateGroups.forEach(function (group, i) {
-          var dot = document.createElement('button');
-          dot.type = 'button';
-          dot.setAttribute('aria-label', 'Show ' + group.label + ' win rate');
-          dot.textContent = i === index ? '●' : '○';
-          dot.style.cssText = 'background:none; border:none; color:var(--muted); cursor:pointer; ' +
-            'font-size:0.7rem; padding:0 0.15rem;';
-          dot.addEventListener('click', function () { winRateIndex = i; renderWinRateGroup(i); });
-          dotsContainer.appendChild(dot);
-        });
-      }
-
-      document.getElementById('winRatePrevBtn').addEventListener('click', function () {
-        winRateIndex = (winRateIndex - 1 + winRateGroups.length) % winRateGroups.length;
-        renderWinRateGroup(winRateIndex);
-      });
-      document.getElementById('winRateNextBtn').addEventListener('click', function () {
-        winRateIndex = (winRateIndex + 1) % winRateGroups.length;
-        renderWinRateGroup(winRateIndex);
-      });
-
-      renderWinRateGroup(0);
-    })();
-
-    {% if weekly_gain_chart %}
-    (function () {
-      var series = {
-        week: { labels: {{ weekly_gain_chart|map(attribute=0)|list|tojson }},
-                values: {{ weekly_gain_chart|map(attribute=1)|list|tojson }},
-                title: 'Gain per week' },
-        day: { labels: {{ daily_gain_chart|map(attribute=0)|list|tojson }},
-               values: {{ daily_gain_chart|map(attribute=1)|list|tojson }},
-               title: 'Gain per day (this week)' },
-      };
-      var summary = ' — {{ "%+.2f"|format(week_gain) }} {{ account_currency }} this week';
-      var titleEl = document.getElementById('gainChartTitle');
-      var weekBtn = document.getElementById('gainChartWeekBtn');
-      var dayBtn = document.getElementById('gainChartDayBtn');
-
-      function colorFor(values) {
-        var last = values.length ? values[values.length - 1] : 0;
-        return last >= 0 ? '#3fb950' : '#f85149';
-      }
-
-      var chart = new Chart(document.getElementById('weeklyGainChart'), {
-        type: 'line',
-        data: { labels: series.week.labels, datasets: [{
-          data: series.week.values, borderColor: colorFor(series.week.values),
-          backgroundColor: colorFor(series.week.values) + '26', fill: true, tension: 0.25,
-          pointRadius: 4, pointBackgroundColor: colorFor(series.week.values),
-        }] },
-        options: {
-          maintainAspectRatio: false,
-          plugins: { legend: { display: false } },
-          scales: {
-            x: { grid: { color: '#333' }, ticks: { color: '#999' } },
-            y: { grid: { color: '#333' }, ticks: { color: '#999' } },
-          }
-        }
-      });
-
-      // Toggle is purely client-side -- both series are already on the
-      // page, so switching views is instant with no extra request.
-      // "Per week" is the default view on every load, matching the
-      // explicit request that the chart show gain PER WEEK, not a
-      // daily breakdown, unless the user asks to drill into one week.
-      function show(key, activeBtn, inactiveBtn) {
-        var s = series[key];
-        var color = colorFor(s.values);
-        chart.data.labels = s.labels;
-        chart.data.datasets[0].data = s.values;
-        chart.data.datasets[0].borderColor = color;
-        chart.data.datasets[0].backgroundColor = color + '26';
-        chart.data.datasets[0].pointBackgroundColor = color;
-        chart.update();
-        titleEl.childNodes[0].textContent = s.title;
-        activeBtn.className = 'scan-btn';
-        activeBtn.style.cssText = 'padding:0.3rem 0.7rem; font-size:0.78rem;';
-        inactiveBtn.className = 'cancel-btn';
-        inactiveBtn.style.cssText = 'padding:0.3rem 0.7rem; font-size:0.78rem;';
-      }
-
-      document.getElementById('gainDetails').addEventListener('toggle', function () { chart.resize(); });
-      weekBtn.addEventListener('click', function () { show('week', weekBtn, dayBtn); });
-      dayBtn.addEventListener('click', function () { show('day', dayBtn, weekBtn); });
-    })();
-    {% endif %}
-
-    // "Cancel all trades" affects every open position at once -- require
-    // an explicit confirmation before it's even allowed to submit.
-    // Registered first and calls stopImmediatePropagation() on cancel so
-    // the generic loading-state handler below never fires for a
-    // submission the user actually backed out of.
-    var cancelAllForm = document.getElementById('cancelAllForm');
-    if (cancelAllForm) {
-      cancelAllForm.addEventListener('submit', function (e) {
-        if (!confirm('Cancel ALL open trades right now? This closes every position immediately, locking in whatever P&L it has this instant.')) {
-          e.preventDefault();
-          e.stopImmediatePropagation();
-        }
-      });
-    }
-
-    // Same "require an explicit confirmation" guard as Cancel all trades,
-    // scoped to just the one position this specific row's button closes.
-    document.querySelectorAll('.close-trade-form').forEach(function (form) {
-      form.addEventListener('submit', function (e) {
-        var instrument = form.getAttribute('data-instrument');
-        if (!confirm('Close this ' + instrument + ' position right now? This locks in whatever P&L it has this instant.')) {
-          e.preventDefault();
-          e.stopImmediatePropagation();
-        }
-      });
+      setTimeout(function () { btn.disabled = true; if (btn.dataset.busy) btn.textContent = btn.dataset.busy; }, 0);
     });
+  });
 
-    // Generic "this button is working" feedback for every form on the
-    // page -- disables the button, swaps its label, and shows an
-    // optional status line, so pressing anything always visibly
-    // acknowledges the press instead of looking like nothing happened
-    // while the request is in flight.
-    document.querySelectorAll('form').forEach(function (form) {
-      form.addEventListener('submit', function (e) {
-        // e.submitter is the button that was actually clicked -- a bare
-        // form.querySelector('button[type=submit]') always returns the
-        // FIRST submit button in the form regardless of which one fired
-        // the event, which used to make Settings' Reset capital button
-        // visually show Save settings' "Saving..." label instead of its
-        // own (real bug, 2026-09-08). Falls back to the old lookup for
-        // any browser without SubmitEvent.submitter (Safari <15.4).
-        var btn = e.submitter || form.querySelector('button[type=submit]');
-        if (!btn) return;
-        btn.disabled = true;
-        if (btn.dataset.loadingText) btn.textContent = btn.dataset.loadingText;
-        if (btn.dataset.loadingStatus) {
-          var status = document.createElement('span');
-          status.textContent = btn.dataset.loadingStatus;
-          status.style.cssText = 'margin-left:0.75rem; color:var(--muted); font-size:0.85rem;';
-          btn.insertAdjacentElement('afterend', status);
-        }
-      });
+  // "Unsaved changes" appears as soon as a strategy switch differs from what is saved.
+  (function () {
+    var form = document.getElementById('strategyForm');
+    var note = document.getElementById('unsaved');
+    var boxes = [].slice.call(form.querySelectorAll('input[type=checkbox]'));
+    var saved = boxes.map(function (b) { return b.checked; });
+    form.addEventListener('change', function () {
+      note.style.display = boxes.some(function (b, i) { return b.checked !== saved[i]; }) ? 'inline' : 'none';
     });
-  </script>
+  })();
+
+  (function () {
+    var canvas = document.getElementById('weekly');
+    if (!canvas || !window.Chart) return;
+    var labels = {{ weekly_gain_chart|map(attribute=0)|list|tojson }};
+    var values = {{ weekly_gain_chart|map(attribute=1)|list|tojson }};
+    new Chart(canvas, {
+      type: 'bar',
+      data: { labels: labels, datasets: [{ data: values, borderRadius: 6, maxBarThickness: 42,
+              backgroundColor: values.map(function (v) { return v >= 0 ? '#34d399' : '#f87171'; }) }] },
+      options: {
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false },
+                   tooltip: { callbacks: { title: function (i) { return 'Week of ' + i[0].label; },
+                                           label: function (i) { return (i.raw >= 0 ? '+' : '') + i.raw.toFixed(2) + ' {{ account_currency }}'; } } } },
+        scales: { x: { grid: { display: false }, ticks: { color: '#6f7a90' } },
+                  y: { grid: { color: '#1b2435' }, ticks: { color: '#6f7a90' }, border: { display: false } } }
+      }
+    });
+  })();
+</script>
 </body>
 </html>
