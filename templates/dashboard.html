@@ -5,45 +5,46 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Claude Forex Agent</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wght@500;600;700;800&family=Titillium+Web:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <style>
-    /* Papaya, anthracite and a touch of teal: the McLaren F1 palette (approximate values; no team marks are used). */
+    /* Racing green with a lime accent: the Aston Martin F1 palette (approximate values; no team marks are used). */
     :root {
-      --bg: #101113; --panel: #1a1c1f; --panel-2: #222428; --line: #2e3136; --line-soft: #26282d;
-      --ink: #f6f4f1; --ink-2: #bdbab5; --ink-3: #86847f;
-      --brand: #ff8000; --brand-ink: #141414; --brand-soft: rgba(255, 128, 0, .14); --teal: #00c2cb;
-      --up: #3ddc84; --down: #ff5263;
-      --radius: 10px;
-      --display: "Saira", "Titillium Web", "Segoe UI", system-ui, sans-serif;
+      --bg: #04140f; --panel: #0a231b; --panel-2: #0f2e24; --line: #1b4435; --line-soft: #14352a;
+      --ink: #f2f6f4; --ink-2: #b4c9c0; --ink-3: #7c978d;
+      --brand: #cedc00; --brand-ink: #04211a; --brand-soft: rgba(206, 220, 0, .13); --racing: #00665e;
+      --up: #4be38a; --down: #ff6b6b;
+      --radius: 12px;
+      --display: "Montserrat", "Inter", "Segoe UI", system-ui, sans-serif;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
     body {
       margin: 0; background: var(--bg); color: var(--ink); line-height: 1.5; -webkit-font-smoothing: antialiased;
-      font-family: "Titillium Web", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; font-size: 15.5px;
-      border-top: 4px solid var(--brand);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; font-size: 15px;
+      border-top: 4px solid var(--racing); box-shadow: inset 0 2px 0 var(--brand);
     }
     .wrap { max-width: 1040px; margin: 0 auto; padding: 28px 20px 56px; }
     header { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
     h1 { font-family: var(--display); font-size: 1.3rem; font-weight: 800; margin: 0; text-transform: uppercase; letter-spacing: .02em; }
     h1 span { color: var(--brand); }
     h2 { font-family: var(--display); font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; color: var(--ink-2); margin: 30px 0 12px; display: flex; align-items: center; gap: 10px; }
-    h2::before { content: ""; width: 18px; height: 4px; background: var(--brand); transform: skewX(-24deg); }
+    h2::before { content: ""; width: 22px; height: 3px; background: var(--brand); }
     .sub { color: var(--ink-3); font-size: .82rem; }
     .status { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
     .status-text { display: flex; flex-direction: column; align-items: flex-end; }
     .badge { display: inline-flex; align-items: center; gap: 7px; font-weight: 600; font-size: .86rem; }
     .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--ink-3); }
     .running .dot { background: var(--up); box-shadow: 0 0 0 4px rgba(61, 220, 132, .18); }
-    .waiting .dot { background: var(--teal); box-shadow: 0 0 0 4px rgba(0, 194, 203, .18); }
+    .waiting .dot { background: var(--brand); box-shadow: 0 0 0 4px rgba(206, 220, 0, .18); }
     .paused .dot { background: var(--down); box-shadow: 0 0 0 4px rgba(255, 82, 99, .18); }
 
     .panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
     .grid { display: grid; gap: 14px; }
     .kpis { grid-template-columns: 1.35fr 1fr 1fr; }
-    .kpis .panel { border-top: 3px solid var(--brand); }
+    .kpis .panel { background: linear-gradient(160deg, #00564f 0%, var(--panel) 62%); border-color: #17705f; }
+    .kpis .label, .kpis .muted { color: var(--ink-2); }
     .cards { grid-template-columns: 1fr 1fr; }
     @media (max-width: 780px) { .kpis, .cards { grid-template-columns: 1fr; } .status-text { align-items: flex-start; } }
 
@@ -69,10 +70,10 @@
 
     .switch { position: relative; display: inline-block; width: 46px; height: 26px; flex-shrink: 0; }
     .switch input { opacity: 0; width: 0; height: 0; }
-    .track { position: absolute; inset: 0; border-radius: 999px; background: #3a3d43; cursor: pointer; transition: background-color .15s; }
+    .track { position: absolute; inset: 0; border-radius: 999px; background: #2a5546; cursor: pointer; transition: background-color .15s; }
     .track::before { content: ""; position: absolute; width: 20px; height: 20px; left: 3px; top: 3px; border-radius: 50%; background: #fff; transition: transform .15s; }
     .switch input:checked + .track { background: var(--brand); }
-    .switch input:checked + .track::before { transform: translateX(20px); }
+    .switch input:checked + .track::before { transform: translateX(20px); background: var(--brand-ink); }
     .switch input:focus-visible + .track { outline: 2px solid var(--brand); outline-offset: 2px; }
 
     button, input, select { font: inherit; color: inherit; }
@@ -103,7 +104,7 @@
 
     .banner { padding: 12px 16px; border-radius: 10px; margin: 0 0 14px; border: 1px solid; font-size: .88rem; }
     .banner.error { background: rgba(255, 82, 99, .1); border-color: rgba(255, 82, 99, .38); color: #ffc2c8; }
-    .banner.success { background: rgba(61, 220, 132, .1); border-color: rgba(61, 220, 132, .35); color: #c4f5da; }
+    .banner.success { background: rgba(75, 227, 138, .1); border-color: rgba(75, 227, 138, .35); color: #cdf7dd; }
 
     .scroll { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: .88rem; font-variant-numeric: tabular-nums; }
@@ -113,7 +114,7 @@
 
     ul.notes { margin: 0; padding-left: 18px; color: var(--ink-2); font-size: .86rem; }
     ul.notes li { margin-bottom: 9px; }
-    a { color: var(--teal); text-decoration: none; font-weight: 600; }
+    a { color: var(--brand); text-decoration: none; font-weight: 600; }
     footer { margin-top: 28px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; color: var(--ink-3); font-size: .8rem; }
   </style>
 </head>
@@ -404,14 +405,14 @@
     new Chart(canvas, {
       type: 'bar',
       data: { labels: labels, datasets: [{ data: values, borderRadius: 6, maxBarThickness: 42,
-              backgroundColor: values.map(function (v) { return v >= 0 ? '#3ddc84' : '#ff5263'; }) }] },
+              backgroundColor: values.map(function (v) { return v >= 0 ? '#4be38a' : '#ff6b6b'; }) }] },
       options: {
         maintainAspectRatio: false,
         plugins: { legend: { display: false },
                    tooltip: { callbacks: { title: function (i) { return 'Week of ' + i[0].label; },
                                            label: function (i) { return (i.raw >= 0 ? '+' : '') + i.raw.toFixed(2) + ' {{ account_currency }}'; } } } },
-        scales: { x: { grid: { display: false }, ticks: { color: '#86847f' } },
-                  y: { grid: { color: '#26282d' }, ticks: { color: '#86847f' }, border: { display: false } } }
+        scales: { x: { grid: { display: false }, ticks: { color: '#7c978d' } },
+                  y: { grid: { color: '#14352a' }, ticks: { color: '#7c978d' }, border: { display: false } } }
       }
     });
   })();
