@@ -22,7 +22,7 @@
     "max_trades_per_day_max": 50
   },
   "phase_state": {
-    "phase": "manual_paper",
+    "phase": "autopilot",
     "closed_trades_in_phase": 0,
     "kill_switch_engaged": false
   },
@@ -50,8 +50,8 @@
   "last_friday_preclose_cancel_at": "2026-12-04T17:00:00-05:00",
   "vwap_scalp_enabled": false,
   "crypto_flow_enabled": false,
-  "rsi_breakout_enabled": false,
-  "rsi_open_enabled": false,
+  "rsi_breakout_enabled": true,
+  "rsi_open_enabled": true,
   "rsi_open_gap_filter_enabled": false,
   "vwap_scalp_max_trades_per_day": 50,
   "vwap_scalp_max_trades_per_day_min": 5,
