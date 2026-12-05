@@ -12527,3 +12527,5 @@ reversal re-checks after 2027-06. Dropped: weekend gap fade/follow on index CFDs
 Research result: 2026-12-04, 1 ideas tested, 0 credible
 
 2026-12-05 live fills vs research (13 RSI trades): two near-miss stop-outs explain almost the whole gap (live stops sit higher because entries are later and worse); order delay 14-275 s; spread as assumed. EVIDENCE_BAR.md now carries the engine v2 rules for all new research, which the daily routine reads. Registry engine label now judged from imports. Details in RESEARCH_INDEX.md.
+
+2026-12-05 RSI add-ons now check 20 s (and 50 s) after each 5-minute bar close; no rule change; RSI Open kept on (user). Treat live trades from this deploy as a new execution period.

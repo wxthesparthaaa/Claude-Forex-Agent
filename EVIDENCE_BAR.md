@@ -44,5 +44,5 @@ Added after an external audit. These apply to every new research script, includi
 4. **Registry:** put `PRE-REGISTERED` and `K = n` in the docstring, then run `python scripts/build_trial_registry.py` and commit `RESEARCH_REGISTRY.csv` with the script.
    Every historical period is EXPOSED: a backtest result is exploratory, and only trades after a rule is fixed are prospective evidence.
 5. **A null is not proof of no edge.** The gates have limited power (`scripts/power_calibration_2026_11_29.py`); report "no edge of roughly X R or more", not "no edge".
-6. **Execution realism:** live entries come 15 to 300 seconds after the bar closes, and a stop is placed from the live price. Report the one-bar-delay mode and do not
+6. **Execution realism:** live entries come seconds after the bar closes (14 to 275 seconds before the 2026-12-05 timing fix, about 20 to 60 since), and a stop is placed from the live price. Report the one-bar-delay mode and do not
    treat a result that only works with an instant fill as usable.

@@ -102,3 +102,30 @@ def test_render_ignores_research_only_paths_but_not_requirements():
         assert p in entries
     for forbidden in ("requirements.txt", "*.txt", "app.py", "src/**", "templates/**", "render.yaml"):
         assert forbidden not in entries                      # anything the live app needs must still trigger a deploy
+
+
+def test_rsi_checks_run_just_after_each_bar_close_whatever_the_boot_time():
+    import app
+    trig = app.rsi_bar_close_trigger()
+    for boot in (datetime(2026, 12, 7, 14, 31, 7, tzinfo=timezone.utc), datetime(2026, 12, 7, 14, 34, 59, tzinfo=timezone.utc)):
+        first = trig.get_next_fire_time(None, boot)
+        assert (first.minute % 5, first.second) in ((0, 20), (0, 50))
+    t = trig.get_next_fire_time(None, datetime(2026, 12, 7, 14, 35, 0, tzinfo=timezone.utc))
+    assert (t.hour, t.minute, t.second) == (14, 35, 20)                       # 20 seconds after the 14:30 bar closes
+    t2 = trig.get_next_fire_time(t, t + timedelta(seconds=1))
+    assert (t2.minute, t2.second) == (35, 50)                                  # second pass for a late-published bar
+    t3 = trig.get_next_fire_time(t2, t2 + timedelta(seconds=1))
+    assert (t3.minute, t3.second) == (40, 20)
+
+
+def test_both_rsi_jobs_use_the_bar_close_trigger_and_other_jobs_do_not():
+    import app
+    from apscheduler.triggers.cron import CronTrigger
+    sch = app.start_scheduler()
+    try:
+        by_func = {j.func.__name__: j for j in sch.get_jobs()}
+        for name in ("check_rsi_breakout", "check_rsi_open"):
+            assert isinstance(by_func[name].trigger, CronTrigger) and by_func[name].misfire_grace_time == 30
+        assert not isinstance(by_func["check_open_trades"].trigger, CronTrigger)
+    finally:
+        sch.shutdown(wait=False)

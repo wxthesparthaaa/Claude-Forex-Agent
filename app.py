@@ -25,6 +25,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "src"))
 from flask import Flask, render_template, redirect, url_for, request, flash, send_file
 from dotenv import load_dotenv
 from apscheduler.schedulers.background import BackgroundScheduler
+from apscheduler.triggers.cron import CronTrigger
 from apscheduler.triggers.date import DateTrigger
 from apscheduler.triggers.interval import IntervalTrigger
 
@@ -1049,6 +1050,11 @@ def catch_up_rsi_checks():
             print(f"WARNING: catch-up check of {name} failed: {e}", flush=True)
 
 
+def rsi_bar_close_trigger():
+    """Fires 20 and 50 seconds after each 5-minute bar close (:00, :05, :10 ... UTC), independent of when the process started."""
+    return CronTrigger(minute="*/5", second="20,50", timezone=timezone.utc)
+
+
 def start_scheduler():
     scheduler = BackgroundScheduler()
     # Real incident: Render's free tier sleeps the whole process after
@@ -1090,9 +1096,12 @@ def start_scheduler():
     scheduler.add_job(check_crypto_flow, IntervalTrigger(minutes=5, start_date=now + timedelta(minutes=5)))
     # RSI Breakout (off by default): the same 5-minute cadence; each tick closes positions whose RSI crossed back through 50 (or at 15:55 New York) and
     # looks for a fresh RSI cross on the latest completed 5-minute bar of SPX500/NAS100/US30, returning immediately when the toggle is off.
-    scheduler.add_job(check_rsi_breakout, IntervalTrigger(minutes=5, start_date=now + timedelta(minutes=5)))
-    # RSI Open (off by default): the same cadence; does nothing (no API calls) outside 09:30-10:10 New York unless one of its positions is open, and returns at once when the toggle is off.
-    scheduler.add_job(check_rsi_open, IntervalTrigger(minutes=5, start_date=now + timedelta(minutes=5)))
+    # TIMED TO THE BAR CLOSE (2026-12-05): with an interval trigger the check's phase was set by when the process last started, so orders went in 14 to 275 seconds after the
+    # bar closed; two live stops were hit that the research version survived because the late, worse entry put the stop higher. Both RSI add-ons now run 20 seconds after every
+    # 5-minute bar close, with a second pass at 50 seconds in case the broker had not yet published the completed bar (each bar is acted on once, and a running check is not re-entered).
+    scheduler.add_job(check_rsi_breakout, rsi_bar_close_trigger(), misfire_grace_time=30, coalesce=True)
+    # RSI Open (off by default): the same timing; does nothing (no API calls) outside 09:30-10:10 New York unless one of its positions is open, and returns at once when the toggle is off.
+    scheduler.add_job(check_rsi_open, rsi_bar_close_trigger(), misfire_grace_time=30, coalesce=True)
     # One-off catch-up check 60 seconds after boot for the two RSI add-ons (see catch_up_rsi_checks); misfire_grace_time keeps it from being dropped if the scheduler is briefly busy.
     scheduler.add_job(catch_up_rsi_checks, DateTrigger(run_date=now + timedelta(seconds=60)), misfire_grace_time=180)
     # Headline archive (read-only research data, no trading effect): hourly, collects market headlines from Finnhub and public RSS feeds into config/headline_archive.json

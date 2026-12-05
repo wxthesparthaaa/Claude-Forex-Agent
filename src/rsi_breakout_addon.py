@@ -22,7 +22,8 @@ PRE-REGISTERED FORWARD TEST (written before the first live trade):
   compare the journal's entry_price with the signal bar's close and the realized R with the research's +0.05..+0.13 on the same hours.
 
 MECHANICS (fixed here, not tuned):
-  * Runs on the existing 5-minute scheduler tick. For each index it reads the latest ~300 COMPLETE 5-minute bars, computes Wilder RSI(14) and ATR14 on the
+  * Runs 20 and 50 seconds after every 5-minute bar close (since 2026-12-05; before that on an interval whose phase depended on the last restart, so orders went in
+    14-275 seconds late). For each index it reads the latest ~300 COMPLETE 5-minute bars, computes Wilder RSI(14) and ATR14 on the
     mid prices, and looks at the LAST complete bar only. A signal needs: RSI crossed 70 (up) or 30 (down) on that bar, the bar started 09:30-15:50 New York
     on a weekday (so the entry bar is still inside the session), and the bar closed no more than 8 minutes ago (otherwise the entry would be late; a
     stale bar also means the market is shut). Each (instrument, bar) is acted on once, whatever happens (the log), except that an order that FAILED to
