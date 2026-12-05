@@ -1,225 +1,226 @@
 file,date,status,K,alpha,data,exposure,engine_version
-research_auction_nfci_vrp_2026_10_28.py,2026-10-28,pre-registered,3,0.05,D1 indices gold,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_auction_surprise_2026_11_05.py,2026-11-05,pre-registered,3,0.0167,M15 D1,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_bidask_fetch_2026_11_27.py,2026-11-27,exploratory (no pre-registration text),,,M15 M5 H1,"EXPOSED (discovery, holdout and fresh windows all inspected)",v2 from 2026-11-29
-research_binance_metrics_fetch_2026_11_16.py,2026-11-16,exploratory (no pre-registration text),,,,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_binance_positioning_2026_11_16.py,2026-11-16,pre-registered,3,0.05,H1 crypto,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_boj_parse_2026_11_13.py,2026-11-13,exploratory (no pre-registration text),,,,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_boj_rinban_cover_2026_11_13.py,2026-11-13,pre-registered,2,0.025,H1 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_bollinger_trend_2026_11_27.py,2026-11-27,pre-registered,8,0.05,M15 H4 9 FX pairs,"EXPOSED (discovery, holdout and fresh windows all inspected)",v2 from 2026-11-29
-research_bond_cfds_2026_10_25.py,2026-10-25,pre-registered,4,0.05,H4,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_bond_lead_2026_10_24.py,2026-10-24,pre-registered,6,0.05,H1 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_cash_open_gap_2026_11_30.py,2026-11-30,pre-registered,4,0.05,M5 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",v2 from 2026-11-29
-research_cb_premeeting_drift_2026_11_19.py,2026-11-19,pre-registered,3,0.05,H1 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_channel_breakout_backtest_2026_11_27.py,2026-11-27,pre-registered,4,0.05,M15 H4 9 FX pairs,"EXPOSED (discovery, holdout and fresh windows all inspected)",v2 from 2026-11-29
-research_channel_breakout_diagnostics_2026_11_27.py,2026-11-27,pre-registered,,,M15 H4 9 FX pairs,"EXPOSED (discovery, holdout and fresh windows all inspected)",v2 from 2026-11-29
-research_channel_breakout_fib_2026_11_27.py,2026-11-27,pre-registered,2,0.05,M15 H4 9 FX pairs,"EXPOSED (discovery, holdout and fresh windows all inspected)",v2 from 2026-11-29
-research_channel_breakout_improve_2026_11_27.py,2026-11-27,pre-registered,4,0.05,M15 H4 H1 9 FX pairs,"EXPOSED (discovery, holdout and fresh windows all inspected)",v2 from 2026-11-29
-research_channel_breakout_long_hold_2026_11_27.py,2026-11-27,pre-registered,16,0.05,M15 H4 9 FX pairs,"EXPOSED (discovery, holdout and fresh windows all inspected)",v2 from 2026-11-29
-research_channel_breakout_m5_2026_11_27.py,2026-11-27,pre-registered,4,0.05,M15 M5 H4 indices 9 FX pairs,"EXPOSED (discovery, holdout and fresh windows all inspected)",v2 from 2026-11-29
-research_channel_breakout_rsi_addendum_2026_11_27.py,2026-11-27,pre-registered,6,0.05,M15 9 FX pairs,"EXPOSED (discovery, holdout and fresh windows all inspected)",v2 from 2026-11-29
-research_channel_breakout_strict_fib_rr_2026_11_27.py,2026-11-27,pre-registered,12,0.05,M15 H4 9 FX pairs,"EXPOSED (discovery, holdout and fresh windows all inspected)",v2 from 2026-11-29
-research_channel_breakout_swing_2026_11_27.py,2026-11-27,pre-registered,4,0.05,M15 H4 H1 9 FX pairs,"EXPOSED (discovery, holdout and fresh windows all inspected)",v2 from 2026-11-29
-research_channel_breakout_timeframes_2026_11_27.py,2026-11-27,pre-registered,15,0.05,M15 M5 H4 H1 D1 9 FX pairs,"EXPOSED (discovery, holdout and fresh windows all inspected)",v2 from 2026-11-29
-research_channel_breakout_untried_2026_11_27.py,2026-11-27,pre-registered,16,0.05,M15 M5 H4 D1 9 FX pairs,"EXPOSED (discovery, holdout and fresh windows all inspected)",v2 from 2026-11-29
-research_channel_breakout_v2_2026_11_27.py,2026-11-27,exploratory (no pre-registration text),,,H4,"EXPOSED (discovery, holdout and fresh windows all inspected)",v2 from 2026-11-29
-research_channel_breakout_wide_stops_2026_11_27.py,2026-11-27,pre-registered,8,0.05,M15 H4 9 FX pairs,"EXPOSED (discovery, holdout and fresh windows all inspected)",v2 from 2026-11-29
-research_channel_double_touch_2026_11_27.py,2026-11-27,pre-registered,3,0.05,M15 H4 9 FX pairs,"EXPOSED (discovery, holdout and fresh windows all inspected)",v2 from 2026-11-29
-research_channel_double_touch_bounce_2026_11_27.py,2026-11-27,pre-registered,2,0.05,M15 H4 9 FX pairs,"EXPOSED (discovery, holdout and fresh windows all inspected)",v2 from 2026-11-29
-research_channel_double_touch_candle_2026_11_27.py,2026-11-27,pre-registered,6,0.05,M15 9 FX pairs,"EXPOSED (discovery, holdout and fresh windows all inspected)",v2 from 2026-11-29
-research_channel_double_touch_filters_2026_11_27.py,2026-11-27,pre-registered,8,0.05,M15 H4 9 FX pairs,"EXPOSED (discovery, holdout and fresh windows all inspected)",v2 from 2026-11-29
-research_channel_double_touch_indices_2026_11_27.py,2026-11-27,pre-registered,4,0.05,M15 M5 H4 indices 9 FX pairs,"EXPOSED (discovery, holdout and fresh windows all inspected)",v2 from 2026-11-29
-research_channel_double_touch_indices_open_2026_11_27.py,2026-11-27,pre-registered,12,0.05,M5 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",v2 from 2026-11-29
-research_channel_double_touch_intl_indices_2026_11_27.py,2026-11-27,pre-registered,4,0.05,M15 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",v2 from 2026-11-29
-research_channel_double_touch_stops_hours_2026_11_27.py,2026-11-27,pre-registered,9,0.05,M15 indices 9 FX pairs,"EXPOSED (discovery, holdout and fresh windows all inspected)",v2 from 2026-11-29
-research_channel_double_touch_targets_2026_11_27.py,2026-11-27,pre-registered,3,0.05,M15 H4 indices 9 FX pairs,"EXPOSED (discovery, holdout and fresh windows all inspected)",v2 from 2026-11-29
-research_channel_double_touch_timeframes_2026_11_27.py,2026-11-27,pre-registered,20,0.05,M15 M5 H4 H1 D1 indices 9 FX pairs,"EXPOSED (discovery, holdout and fresh windows all inspected)",v2 from 2026-11-29
-research_channel_fib_inside_2026_11_27.py,2026-11-27,pre-registered,3,0.05,M15 H4 9 FX pairs,"EXPOSED (discovery, holdout and fresh windows all inspected)",v2 from 2026-11-29
-research_channel_fib_inside_srstop_2026_11_27.py,2026-11-27,pre-registered,6,0.05,M15 H4 9 FX pairs,"EXPOSED (discovery, holdout and fresh windows all inspected)",v2 from 2026-11-29
-research_china_margin_flow_2026_11_23.py,2026-11-23,pre-registered,1,0.05,H1 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_close_reversal_2026_10_30.py,2026-10-30,pre-registered,3,0.0167,M15 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_commodity_fx_lag_2026_10_26.py,2026-10-26,pre-registered,4,0.05,D1,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_commodity_fx_lag_2026_12_02.py,2026-12-02,pre-registered,1,,H1 gold,"EXPOSED (discovery, holdout and fresh windows all inspected)",v2 from 2026-11-29
-research_commodity_momentum_2026_10_24.py,2026-10-24,pre-registered,,0.05,,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_confirmations_2026_11_27.py,2026-11-27,pre-registered,18,0.05,M15 H4 9 FX pairs,"EXPOSED (discovery, holdout and fresh windows all inspected)",v2 from 2026-11-29
-research_continuations_2026_10_24.py,2026-10-24,pre-registered,,0.05,,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_cot_monthend_2026_10_29.py,2026-10-29,pre-registered,2,0.05,D1 indices gold,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_country_etf_close_2026_11_24.py,2026-11-24,pre-registered,1,0.05,H1 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_country_momentum_2026_10_24.py,2026-10-24,pre-registered,,0.05,indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_cross_sectional_2026_10_25.py,2026-10-25,pre-registered,4,0.05,H1,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_cross_venue_gold_fx_2026_10_25.py,2026-10-25,pre-registered,4,0.05,H1 gold crypto,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_crypto_2026_10_25.py,2026-10-25,pre-registered,3,0.05,H1 gold crypto,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_crypto_attention_onchain_2026_10_25.py,2026-10-25,pre-registered,4,0.05,H1 crypto,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_crypto_capital_flows_2026_10_25.py,2026-10-25,pre-registered,4,0.05,H1 crypto,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_crypto_coinbase_gap_2026_10_25.py,2026-10-25,pre-registered,1,0.05,H1 crypto,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_crypto_composite_2026_10_25.py,2026-10-25,exploratory (no pre-registration text),2,0.05,crypto,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_crypto_dvol_2026_10_25.py,2026-10-25,pre-registered,4,0.05,H1 indices crypto,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_crypto_followup_2026_10_25.py,2026-10-25,pre-registered,,,H1 crypto,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_crypto_hourly_2026_10_25.py,2026-10-25,pre-registered,4,0.05,H1 crypto,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_crypto_lead_lag_2026_10_25.py,2026-10-25,pre-registered,2,0.05,H1 crypto,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_crypto_orderflow_2026_10_25.py,2026-10-25,pre-registered,4,0.05,H1 crypto,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_crypto_premium_2026_10_25.py,2026-10-25,pre-registered,4,0.05,H1 crypto,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_crypto_replication_2026_10_25.py,2026-10-25,pre-registered,1,0.05,H1 crypto,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_crypto_sentiment_2026_10_25.py,2026-10-25,pre-registered,4,0.05,H1 D1 indices crypto,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_crypto_signal_scan_2026_10_25.py,2026-10-25,pre-registered,,,H1 crypto,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_crypto_weekend_gap_2026_10_25.py,2026-10-25,pre-registered,2,0.05,H1 crypto,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_d1_fetch_2026_10_26.py,2026-10-26,exploratory (no pre-registration text),,,H1 D1,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_eia_reports_2026_10_25.py,2026-10-25,pre-registered,4,0.05,M15,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_em_carry_2026_10_24.py,2026-10-24,pre-registered,,0.05,M15,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_ema9_50_2026_11_22.py,2026-11-22,pre-registered,3,0.05,M15 M5 H1 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_etf_premium_2026_11_24.py,2026-11-24,pre-registered,2,0.05,H1 crypto,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_fade_ema50_2026_11_22.py,2026-11-22,pre-registered,2,0.05,,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_fetch_crypto_derivs_2026_10_25.py,2026-10-25,exploratory (no pre-registration text),,,indices crypto,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_fetch_oanda_books.py,,exploratory (no pre-registration text),,,,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_flag_pattern_2026_11_01.py,2026-11-01,pre-registered,2,0.05,M15 H1 indices gold,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_flow_and_range_2026_10_31.py,2026-10-31,pre-registered,5,0.05,M15 H1 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_fomc_drift_2026_10_25.py,2026-10-25,pre-registered,1,,H1 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_futures_venue_lag_2026_10_28.py,2026-10-28,pre-registered,4,0.05,H1 indices crypto,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_fx_breakout_holds_2026_11_25.py,2026-11-25,pre-registered,4,0.05,M15 H4 H1,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_fx_carry_2026_10_24.py,2026-10-24,pre-registered,,0.05,M15,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_fx_fade_2026_11_25.py,2026-11-25,pre-registered,3,0.05,M15,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_fx_filters_triggers_2026_11_25.py,2026-11-25,pre-registered,6,0.05,M15,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_fx_option_flow_2026_11_10.py,2026-11-10,pre-registered,2,0.025,H1,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_fx_option_pin_2026_11_09.py,2026-11-09,pre-registered,2,0.025,M15,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_fx_session_seasonality_2026_10_24.py,2026-10-24,pre-registered,6,0.0083,H1,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_fx_structure_stop_2026_11_25.py,2026-11-25,pre-registered,2,0.05,M15,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_fx_value_2026_10_25.py,2026-10-25,pre-registered,1,0.05,indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_gotobi_and_hour_scan_2026_10_25.py,2026-10-25,pre-registered,2,0.05,H1,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_gotobi_followup_2026_10_25.py,2026-10-25,pre-registered,4,0.05,H1,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_h1_fetch_2026_10_24.py,2026-10-24,exploratory (no pre-registration text),,,H1,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_h41_fetch_2026_11_22.py,2026-11-22,exploratory (no pre-registration text),,,H4,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_h4_momentum_2026_10_24.py,2026-10-24,pre-registered,3,0.05,H4,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_holiday_halloween_2026_10_25.py,2026-10-25,pre-registered,2,0.025,H1 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_hougaard_fetch_2026_11_21.py,2026-11-21,exploratory (no pre-registration text),,,M5 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_hougaard_orb_2026_11_21.py,2026-11-21,pre-registered,2,0.05,M5 D1,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_htf_sr_pattern_2026_11_22.py,2026-11-22,pre-registered,2,0.05,M15 H4 9 FX pairs,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_hybrid_regime_2026_11_22.py,2026-11-22,pre-registered,,,H1 D1,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_ibs_us_replication_2026_10_31.py,2026-10-31,pre-registered,6,0.0083,M15 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_index_beta_2026_10_25.py,2026-10-25,pre-registered,2,0.05,H1 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_index_dip_2026_10_24.py,2026-10-24,pre-registered,,0.05,indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_index_etf_close_2026_11_24.py,2026-11-24,pre-registered,2,0.05,H1 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_index_intraday_2026_10_24.py,2026-10-24,pre-registered,,0.05,M5 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_index_momentum_spillover_2026_11_25.py,2026-11-25,pre-registered,3,0.05,M15 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_index_pairs_2026_10_25.py,2026-10-25,pre-registered,2,0.05,H4 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_index_pairs_hourly_2026_10_25.py,2026-10-25,pre-registered,2,0.05,H1 indices gold,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_index_trend_replication_2026_11_22.py,2026-11-22,pre-registered,2,0.05,M15 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_index_trend_tf_2026_11_22.py,2026-11-22,pre-registered,3,0.05,M15 M5 H1 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_intl_index_fetch_2026_11_22.py,2026-11-22,exploratory (no pre-registration text),,,M15 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_intl_index_sessions_2026_10_30.py,2026-10-30,pre-registered,2,0.025,M15 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_intra_oanda_lag_2026_11_30.py,2026-11-30,pre-registered,2,0.025,M5 gold crypto,"EXPOSED (discovery, holdout and fresh windows all inspected)",v2 from 2026-11-29
-research_intraday_periodicity_2026_12_01.py,2026-12-01,pre-registered,2,0.025,H1,"EXPOSED (discovery, holdout and fresh windows all inspected)",v2 from 2026-11-29
-research_jp225y_rsi_breakout_2026_11_27.py,2026-11-27,pre-registered,2,0.05,M5 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",v2 from 2026-11-29
-research_kimchi_fetch_2026_11_17.py,2026-11-17,exploratory (no pre-registration text),,,,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_kimchi_premium_2026_11_17.py,2026-11-17,pre-registered,2,0.05,H1 crypto,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_limit_orders_2026_10_25.py,2026-10-25,pre-registered,2,0.05,,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_liquidity_shock_2026_11_27.py,2026-11-27,pre-registered,4,0.05,M15 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",v2 from 2026-11-29
-research_low_cost_universe_2026_10_25.py,2026-10-25,pre-registered,4,0.0125,indices gold crypto,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_malaysian_snr_2026_10_29.py,2026-10-29,pre-registered,3,0.05,H4 H1 gold,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_malaysian_snr_diagnostics_2026_10_29.py,2026-10-29,exploratory (no pre-registration text),,,H1,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_managed_fx_trend_2026_10_25.py,2026-10-25,pre-registered,4,0.05,,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_ml_macro_2026_10_25.py,2026-10-25,pre-registered,2,0.05,indices gold,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_ml_walkforward_2026_10_25.py,2026-10-25,pre-registered,2,0.05,H1,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_mof_weekly_flows_2026_11_12.py,2026-11-12,pre-registered,2,0.025,H1,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_momentum_triggers_2026_11_24.py,2026-11-24,pre-registered,4,0.05,M15 M5 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_monthend_posthoc_2026_10_29.py,2026-10-29,exploratory (no pre-registration text),,,indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_monthend_replication_2026_10_29.py,2026-10-29,pre-registered,,,D1,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_net_liquidity_2026_10_25.py,2026-10-25,pre-registered,2,0.05,indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_new_strategy_2026_10_24.py,2026-10-24,pre-registered,4,0.05,D1,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_news_fetch_2026_11_26.py,2026-11-26,pre-registered,,,indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_news_tone_2026_11_26.py,2026-11-26,pre-registered,4,0.05,M15 M5,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_nfci_rebound_replication_2026_10_28.py,2026-10-28,pre-registered,1,,D1 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_nikkei_identity_2026_10_25.py,2026-10-25,pre-registered,2,0.05,H1 gold,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_nonus_index_us_hours_2026_11_25.py,2026-11-25,pre-registered,1,0.05,M15 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_nonus_news_shock_2026_11_06.py,2026-11-06,pre-registered,2,0.025,M15,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_norges_fx_flow_2026_11_11.py,2026-11-11,pre-registered,2,0.025,H1,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_opex_week_2026_10_25.py,2026-10-25,pre-registered,2,0.05,indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_orb10et_2026_11_21.py,2026-11-21,pre-registered,2,0.05,M15,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_orb10et_fetch_2026_11_21.py,2026-11-21,exploratory (no pre-registration text),,,M15,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_order_book_2026_10_25.py,2026-10-25,pre-registered,4,0.05,H1,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_parallel_channel_2026_11_27.py,2026-11-27,pre-registered,12,0.05,M15 H4 9 FX pairs,"EXPOSED (discovery, holdout and fresh windows all inspected)",v2 from 2026-11-29
-research_parallel_channel_fib_2026_11_27.py,2026-11-27,pre-registered,15,0.05,M15 H4 H1 D1 9 FX pairs,"EXPOSED (discovery, holdout and fresh windows all inspected)",v2 from 2026-11-29
-research_parallel_channel_tf_2026_11_27.py,2026-11-27,pre-registered,4,0.05,M15 H4 H1 D1 9 FX pairs,"EXPOSED (discovery, holdout and fresh windows all inspected)",v2 from 2026-11-29
-research_pboc_fix_surprise_2026_11_03.py,2026-11-03,pre-registered,3,0.0167,M15,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_primary_dealer_positions_2026_11_18.py,2026-11-18,pre-registered,2,0.05,H1 D1,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_quarter_end_usd_2026_10_25.py,2026-10-25,pre-registered,2,0.05,,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_rates_rebalancing_2026_10_27.py,2026-10-27,pre-registered,3,0.05,H1 D1 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_relative_value_2026_10_24.py,2026-10-24,pre-registered,2,0.025,H4 gold,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_reopen_and_cross_lag_2026_11_02.py,2026-11-02,pre-registered,3,0.0167,M15 H1 indices gold,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_retail_positioning_2026_10_25.py,2026-10-25,pre-registered,4,0.05,H1,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_round_orders_2026_11_22.py,2026-11-22,pre-registered,2,0.05,M15 9 FX pairs,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_rsi_bands_and_hours_2026_11_27.py,2026-11-27,pre-registered,8,0.05,M15 M5 H1 indices 9 FX pairs,"EXPOSED (discovery, holdout and fresh windows all inspected)",v2 from 2026-11-29
-research_rsi_breakout_2026_11_24.py,2026-11-24,pre-registered,,0.05,M15 M5 H1 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_rsi_breakout_followup_2026_11_24.py,2026-11-24,pre-registered,2,0.05,M15 M5 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_rsi_channel_bounce_2026_11_27.py,2026-11-27,pre-registered,12,0.05,M15 H4 9 FX pairs,"EXPOSED (discovery, holdout and fresh windows all inspected)",v2 from 2026-11-29
-research_rsi_channel_setup1_relaxed_2026_11_27.py,2026-11-27,pre-registered,8,0.05,M15 H4 9 FX pairs,"EXPOSED (discovery, holdout and fresh windows all inspected)",v2 from 2026-11-29
-research_rsi_channel_setups_2026_11_27.py,2026-11-27,pre-registered,12,0.05,M15 H4 9 FX pairs,"EXPOSED (discovery, holdout and fresh windows all inspected)",v2 from 2026-11-29
-research_rsi_combined_2026_11_24.py,2026-11-24,pre-registered,2,0.05,M15 M5 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_rsi_confirm_stop_2026_11_24.py,2026-11-24,pre-registered,2,0.05,M15 M5 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_rsi_exit_variants_2026_11_24.py,2026-11-24,pre-registered,4,0.05,M15 M5 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_rsi_open_costs_2026_11_27.py,2026-11-27,pre-registered,,,M5 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",v2 from 2026-11-29
-research_rsi_open_improve_2026_11_27.py,2026-11-27,pre-registered,,0.05,M5 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",v2 from 2026-11-29
-research_rsi_open_replication_2026_11_27.py,2026-11-27,pre-registered,4,0.05,M5 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",v2 from 2026-11-29
-research_rsi_open_risk_2026_11_27.py,2026-11-27,pre-registered,,,M5,"EXPOSED (discovery, holdout and fresh windows all inspected)",v2 from 2026-11-29
-research_rsi_open_robustness_2026_12_01.py,2026-12-01,pre-registered,2,0.05,M5 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",v2 from 2026-11-29
-research_rsi_opening_asia_long_2026_11_27.py,2026-11-27,pre-registered,1,0.05,M15 M5 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",v2 from 2026-11-29
-research_rsi_opening_family_2026_11_27.py,2026-11-27,pre-registered,18,0.05,M15 M5 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",v2 from 2026-11-29
-research_rsi_opening_sessions_2026_11_27.py,2026-11-27,pre-registered,4,0.05,M15 M5 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",v2 from 2026-11-29
-research_rsi_other_markets_2026_11_24.py,2026-11-24,pre-registered,6,0.05,M15 indices crypto,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_rsi_spread_filter_2026_11_24.py,2026-11-24,pre-registered,3,0.05,M15 M5 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_rsi_target_winrate_2026_11_27.py,2026-11-27,exploratory (no pre-registration text),,,M5,"EXPOSED (discovery, holdout and fresh windows all inspected)",v2 from 2026-11-29
-research_rsi_time_of_day_2026_11_24.py,2026-11-24,pre-registered,4,0.05,M15 M5 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_rsi_us_session_cross_asset_2026_12_03.py,2026-12-03,pre-registered,2,0.05,M15 M5 H1 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",v2 from 2026-11-29
-research_rsi_vwap_context_2026_11_24.py,2026-11-24,pre-registered,2,0.05,M15 M5 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_seasonal_claims_2026_10_26.py,2026-10-26,pre-registered,3,0.05,D1 indices gold,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_section_g_2026_11_22.py,2026-11-22,pre-registered,4,0.05,H4 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_settlement_window_2026_11_26.py,2026-11-26,pre-registered,3,0.05,M15 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_sgd_neer_band_2026_11_20.py,2026-11-20,pre-registered,2,0.05,D1 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_sge_premium_2026_11_04.py,2026-11-04,pre-registered,3,0.0167,M15 gold,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_sge_premium_fx_2026_11_04.py,2026-11-04,pre-registered,2,0.025,M15 gold,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_signal_scan_2026_10_25.py,2026-10-25,pre-registered,,,indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_snb_sight_deposits_2026_11_11.py,2026-11-11,pre-registered,2,0.025,H1,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_social_media_engine_bias_2026_10_29.py,2026-10-29,pre-registered,,,,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_social_media_round_2026_10_29.py,2026-10-29,pre-registered,5,0.05,M15 H4 H1,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_southbound_flow_2026_11_23.py,2026-11-23,pre-registered,2,0.05,H1 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_spillover_fetch_2026_11_25.py,2026-11-25,exploratory (no pre-registration text),,,M15 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_stablecoin_diagnostics_2026_10_25.py,2026-10-25,exploratory (no pre-registration text),,,crypto,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_stablecoin_events_2026_10_25.py,2026-10-25,exploratory (no pre-registration text),,,,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_stop_magnet_dose_2026_10_25.py,2026-10-25,pre-registered,1,0.05,H1,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_stress_rebound_2026_10_25.py,2026-10-25,pre-registered,4,0.05,indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_thin_hours_reversal_2026_12_02.py,2026-12-02,pre-registered,2,0.025,H1 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",v2 from 2026-11-29
-research_tiktok_round_2026_10_29.py,2026-10-29,pre-registered,6,0.05,M15 H1,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_triangular_gold_2026_10_25.py,2026-10-25,pre-registered,2,0.05,H1 gold,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_turn_of_month_2026_10_24.py,2026-10-24,pre-registered,,0.05,indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_us_news_shock_2026_10_24.py,2026-10-24,pre-registered,6,0.0083,M15 indices gold,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_venue_lag_bonds_fx_2026_11_13.py,2026-11-13,pre-registered,2,0.025,H1 indices crypto,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_venue_lag_other_2026_11_05.py,2026-11-05,pre-registered,3,0.05,H1 indices crypto,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_vix_divergence_2026_11_26.py,2026-11-26,pre-registered,3,0.05,M15 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_vix_rsi_signal_2026_11_21.py,2026-11-21,exploratory (no pre-registration text),,,,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_vol_surface_2026_10_25.py,2026-10-25,pre-registered,4,0.05,H1 indices crypto,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_vol_surface_replication_2026_10_25.py,2026-10-25,pre-registered,3,0.05,H1 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_volume_and_levels_2026_10_25.py,2026-10-25,pre-registered,4,0.05,H1,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_vrp_2026_10_25.py,2026-10-25,pre-registered,2,0.05,H1 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_vt1_episodes_2026_10_25.py,2026-10-25,pre-registered,,,indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_vt1_first_day_2026_10_25.py,2026-10-25,exploratory (no pre-registration text),,,H1 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_vt1_frequency_2026_10_25.py,2026-10-25,pre-registered,1,0.05,H1 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_vwap_2x_review_desc_2026_11_18.py,2026-11-18,exploratory (no pre-registration text),,,,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_vwap_2x_review_fetch_m1_2026_11_18.py,2026-11-18,exploratory (no pre-registration text),,,,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_vwap_2x_review_sim_2026_11_18.py,2026-11-18,exploratory (no pre-registration text),,,,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_vwap_2x_review_subsets_2026_11_18.py,2026-11-18,exploratory (no pre-registration text),,,,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_vwap_backtest_cooldown_2026_11_22.py,2026-11-22,pre-registered,4,,,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_vwap_ema_2026_11_22.py,2026-11-22,pre-registered,4,0.05,M15 M5 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_vwap_ema_fetch_2026_11_22.py,2026-11-22,exploratory (no pre-registration text),,,M15 M5 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_vwap_pattern_context_2026_11_22.py,2026-11-22,pre-registered,3,0.05,,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_vwap_rr_structure_mtf_2026_11_24.py,2026-11-24,pre-registered,4,0.05,,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_vwap_rsi_candle_htf_2026_11_24.py,2026-11-24,pre-registered,4,0.05,M15 M5 H1,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_vwap_scalp_relax_filters.py,,pre-registered,,,,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_vwap_scalp_size_by_quality.py,,pre-registered,6,,,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_vwap_scalp_spread_to_stop.py,,pre-registered,,,H1 D1,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_vwap_scalp_weekly_2026_10_10.py,2026-10-10,pre-registered,7,,,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_vwap_scalp_weekly_2026_10_17.py,2026-10-17,pre-registered,3,0.05,H4 D1,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_vwap_scalp_weekly_2026_10_24.py,2026-10-24,pre-registered,4,0.05,,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_vwap_swing_filter_2026_11_22.py,2026-11-22,pre-registered,2,0.05,,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_vwap_swing_tp_2026_11_22.py,2026-11-22,pre-registered,2,0.05,,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_vwap_trend_day_2026_11_22.py,2026-11-22,pre-registered,1,,,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_weekend_crypto_lead_2026_11_03.py,2026-11-03,pre-registered,2,0.025,H1 indices crypto,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
-research_xs_currency_momentum_2026_10_24.py,2026-10-24,pre-registered,,0.05,H4,"EXPOSED (discovery, holdout and fresh windows all inspected)",pre-v2 (see RESEARCH_INDEX.md)
+research_auction_nfci_vrp_2026_10_28.py,2026-10-28,pre-registered,3,0.05,D1 indices gold,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_auction_surprise_2026_11_05.py,2026-11-05,pre-registered,3,0.0167,M15 D1,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_bidask_fetch_2026_11_27.py,2026-11-27,exploratory (no pre-registration text),,,M15 M5 H1,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_binance_metrics_fetch_2026_11_16.py,2026-11-16,exploratory (no pre-registration text),,,,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_binance_positioning_2026_11_16.py,2026-11-16,pre-registered,3,0.05,H1 crypto,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_boj_parse_2026_11_13.py,2026-11-13,exploratory (no pre-registration text),,,,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_boj_rinban_cover_2026_11_13.py,2026-11-13,pre-registered,2,0.025,H1 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_bollinger_trend_2026_11_27.py,2026-11-27,pre-registered,8,0.05,M15 H4 9 FX pairs,"EXPOSED (discovery, holdout and fresh windows all inspected)",uses the shared v2 rules (results before 2026-11-29 were produced with the old engine)
+research_bond_cfds_2026_10_25.py,2026-10-25,pre-registered,4,0.05,H4,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_bond_lead_2026_10_24.py,2026-10-24,pre-registered,6,0.05,H1 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_cash_open_gap_2026_11_30.py,2026-11-30,pre-registered,4,0.05,M5 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_cb_premeeting_drift_2026_11_19.py,2026-11-19,pre-registered,3,0.05,H1 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_channel_breakout_backtest_2026_11_27.py,2026-11-27,pre-registered,4,0.05,M15 H4 9 FX pairs,"EXPOSED (discovery, holdout and fresh windows all inspected)",uses the shared v2 rules (results before 2026-11-29 were produced with the old engine)
+research_channel_breakout_diagnostics_2026_11_27.py,2026-11-27,pre-registered,,,M15 H4 9 FX pairs,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_channel_breakout_fib_2026_11_27.py,2026-11-27,pre-registered,2,0.05,M15 H4 9 FX pairs,"EXPOSED (discovery, holdout and fresh windows all inspected)",uses the shared v2 rules (results before 2026-11-29 were produced with the old engine)
+research_channel_breakout_improve_2026_11_27.py,2026-11-27,pre-registered,4,0.05,M15 H4 H1 9 FX pairs,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_channel_breakout_long_hold_2026_11_27.py,2026-11-27,pre-registered,16,0.05,M15 H4 9 FX pairs,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_channel_breakout_m5_2026_11_27.py,2026-11-27,pre-registered,4,0.05,M15 M5 H4 indices 9 FX pairs,"EXPOSED (discovery, holdout and fresh windows all inspected)",uses the shared v2 rules (results before 2026-11-29 were produced with the old engine)
+research_channel_breakout_rsi_addendum_2026_11_27.py,2026-11-27,pre-registered,6,0.05,M15 9 FX pairs,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_channel_breakout_strict_fib_rr_2026_11_27.py,2026-11-27,pre-registered,12,0.05,M15 H4 9 FX pairs,"EXPOSED (discovery, holdout and fresh windows all inspected)",uses the shared v2 rules (results before 2026-11-29 were produced with the old engine)
+research_channel_breakout_swing_2026_11_27.py,2026-11-27,pre-registered,4,0.05,M15 H4 H1 9 FX pairs,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_channel_breakout_timeframes_2026_11_27.py,2026-11-27,pre-registered,15,0.05,M15 M5 H4 H1 D1 9 FX pairs,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_channel_breakout_untried_2026_11_27.py,2026-11-27,pre-registered,16,0.05,M15 M5 H4 D1 9 FX pairs,"EXPOSED (discovery, holdout and fresh windows all inspected)",uses the shared v2 rules (results before 2026-11-29 were produced with the old engine)
+research_channel_breakout_v2_2026_11_27.py,2026-11-27,exploratory (no pre-registration text),,,H4,"EXPOSED (discovery, holdout and fresh windows all inspected)",uses the shared v2 rules (results before 2026-11-29 were produced with the old engine)
+research_channel_breakout_wide_stops_2026_11_27.py,2026-11-27,pre-registered,8,0.05,M15 H4 9 FX pairs,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_channel_double_touch_2026_11_27.py,2026-11-27,pre-registered,3,0.05,M15 H4 9 FX pairs,"EXPOSED (discovery, holdout and fresh windows all inspected)",uses the shared v2 rules (results before 2026-11-29 were produced with the old engine)
+research_channel_double_touch_bounce_2026_11_27.py,2026-11-27,pre-registered,2,0.05,M15 H4 9 FX pairs,"EXPOSED (discovery, holdout and fresh windows all inspected)",uses the shared v2 rules (results before 2026-11-29 were produced with the old engine)
+research_channel_double_touch_candle_2026_11_27.py,2026-11-27,pre-registered,6,0.05,M15 9 FX pairs,"EXPOSED (discovery, holdout and fresh windows all inspected)",uses the shared v2 rules (results before 2026-11-29 were produced with the old engine)
+research_channel_double_touch_filters_2026_11_27.py,2026-11-27,pre-registered,8,0.05,M15 H4 9 FX pairs,"EXPOSED (discovery, holdout and fresh windows all inspected)",uses the shared v2 rules (results before 2026-11-29 were produced with the old engine)
+research_channel_double_touch_indices_2026_11_27.py,2026-11-27,pre-registered,4,0.05,M15 M5 H4 indices 9 FX pairs,"EXPOSED (discovery, holdout and fresh windows all inspected)",uses the shared v2 rules (results before 2026-11-29 were produced with the old engine)
+research_channel_double_touch_indices_open_2026_11_27.py,2026-11-27,pre-registered,12,0.05,M5 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",uses the shared v2 rules (results before 2026-11-29 were produced with the old engine)
+research_channel_double_touch_intl_indices_2026_11_27.py,2026-11-27,pre-registered,4,0.05,M15 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",uses the shared v2 rules (results before 2026-11-29 were produced with the old engine)
+research_channel_double_touch_stops_hours_2026_11_27.py,2026-11-27,pre-registered,9,0.05,M15 indices 9 FX pairs,"EXPOSED (discovery, holdout and fresh windows all inspected)",uses the shared v2 rules (results before 2026-11-29 were produced with the old engine)
+research_channel_double_touch_targets_2026_11_27.py,2026-11-27,pre-registered,3,0.05,M15 H4 indices 9 FX pairs,"EXPOSED (discovery, holdout and fresh windows all inspected)",uses the shared v2 rules (results before 2026-11-29 were produced with the old engine)
+research_channel_double_touch_timeframes_2026_11_27.py,2026-11-27,pre-registered,20,0.05,M15 M5 H4 H1 D1 indices 9 FX pairs,"EXPOSED (discovery, holdout and fresh windows all inspected)",uses the shared v2 rules (results before 2026-11-29 were produced with the old engine)
+research_channel_fib_inside_2026_11_27.py,2026-11-27,pre-registered,3,0.05,M15 H4 9 FX pairs,"EXPOSED (discovery, holdout and fresh windows all inspected)",uses the shared v2 rules (results before 2026-11-29 were produced with the old engine)
+research_channel_fib_inside_srstop_2026_11_27.py,2026-11-27,pre-registered,6,0.05,M15 H4 9 FX pairs,"EXPOSED (discovery, holdout and fresh windows all inspected)",uses the shared v2 rules (results before 2026-11-29 were produced with the old engine)
+research_china_margin_flow_2026_11_23.py,2026-11-23,pre-registered,1,0.05,H1 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_close_reversal_2026_10_30.py,2026-10-30,pre-registered,3,0.0167,M15 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_commodity_fx_lag_2026_10_26.py,2026-10-26,pre-registered,4,0.05,D1,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_commodity_fx_lag_2026_12_02.py,2026-12-02,pre-registered,1,,H1 gold,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_commodity_momentum_2026_10_24.py,2026-10-24,pre-registered,,0.05,,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_confirmations_2026_11_27.py,2026-11-27,pre-registered,18,0.05,M15 H4 9 FX pairs,"EXPOSED (discovery, holdout and fresh windows all inspected)",uses the shared v2 rules (results before 2026-11-29 were produced with the old engine)
+research_continuations_2026_10_24.py,2026-10-24,pre-registered,,0.05,,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_cot_monthend_2026_10_29.py,2026-10-29,pre-registered,2,0.05,D1 indices gold,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_country_etf_close_2026_11_24.py,2026-11-24,pre-registered,1,0.05,H1 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_country_momentum_2026_10_24.py,2026-10-24,pre-registered,,0.05,indices,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_cross_sectional_2026_10_25.py,2026-10-25,pre-registered,4,0.05,H1,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_cross_venue_gold_fx_2026_10_25.py,2026-10-25,pre-registered,4,0.05,H1 gold crypto,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_crypto_2026_10_25.py,2026-10-25,pre-registered,3,0.05,H1 gold crypto,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_crypto_attention_onchain_2026_10_25.py,2026-10-25,pre-registered,4,0.05,H1 crypto,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_crypto_capital_flows_2026_10_25.py,2026-10-25,pre-registered,4,0.05,H1 crypto,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_crypto_coinbase_gap_2026_10_25.py,2026-10-25,pre-registered,1,0.05,H1 crypto,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_crypto_composite_2026_10_25.py,2026-10-25,exploratory (no pre-registration text),2,0.05,crypto,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_crypto_dvol_2026_10_25.py,2026-10-25,pre-registered,4,0.05,H1 indices crypto,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_crypto_followup_2026_10_25.py,2026-10-25,pre-registered,,,H1 crypto,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_crypto_hourly_2026_10_25.py,2026-10-25,pre-registered,4,0.05,H1 crypto,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_crypto_lead_lag_2026_10_25.py,2026-10-25,pre-registered,2,0.05,H1 crypto,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_crypto_orderflow_2026_10_25.py,2026-10-25,pre-registered,4,0.05,H1 crypto,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_crypto_premium_2026_10_25.py,2026-10-25,pre-registered,4,0.05,H1 crypto,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_crypto_replication_2026_10_25.py,2026-10-25,pre-registered,1,0.05,H1 crypto,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_crypto_sentiment_2026_10_25.py,2026-10-25,pre-registered,4,0.05,H1 D1 indices crypto,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_crypto_signal_scan_2026_10_25.py,2026-10-25,pre-registered,,,H1 crypto,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_crypto_weekend_gap_2026_10_25.py,2026-10-25,pre-registered,2,0.05,H1 crypto,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_d1_fetch_2026_10_26.py,2026-10-26,exploratory (no pre-registration text),,,H1 D1,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_eia_reports_2026_10_25.py,2026-10-25,pre-registered,4,0.05,M15,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_em_carry_2026_10_24.py,2026-10-24,pre-registered,,0.05,M15,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_ema9_50_2026_11_22.py,2026-11-22,pre-registered,3,0.05,M15 M5 H1 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",uses the shared v2 rules (results before 2026-11-29 were produced with the old engine)
+research_etf_premium_2026_11_24.py,2026-11-24,pre-registered,2,0.05,H1 crypto,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_fade_ema50_2026_11_22.py,2026-11-22,pre-registered,2,0.05,,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_fetch_crypto_derivs_2026_10_25.py,2026-10-25,exploratory (no pre-registration text),,,indices crypto,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_fetch_oanda_books.py,,exploratory (no pre-registration text),,,,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_flag_pattern_2026_11_01.py,2026-11-01,pre-registered,2,0.05,M15 H1 indices gold,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_flow_and_range_2026_10_31.py,2026-10-31,pre-registered,5,0.05,M15 H1 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_fomc_drift_2026_10_25.py,2026-10-25,pre-registered,1,,H1 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_futures_venue_lag_2026_10_28.py,2026-10-28,pre-registered,4,0.05,H1 indices crypto,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_fx_breakout_holds_2026_11_25.py,2026-11-25,pre-registered,4,0.05,M15 H4 H1,"EXPOSED (discovery, holdout and fresh windows all inspected)",uses the shared v2 rules (results before 2026-11-29 were produced with the old engine)
+research_fx_carry_2026_10_24.py,2026-10-24,pre-registered,,0.05,M15,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_fx_fade_2026_11_25.py,2026-11-25,pre-registered,3,0.05,M15,"EXPOSED (discovery, holdout and fresh windows all inspected)",uses the shared v2 rules (results before 2026-11-29 were produced with the old engine)
+research_fx_filters_triggers_2026_11_25.py,2026-11-25,pre-registered,6,0.05,M15,"EXPOSED (discovery, holdout and fresh windows all inspected)",uses the shared v2 rules (results before 2026-11-29 were produced with the old engine)
+research_fx_option_flow_2026_11_10.py,2026-11-10,pre-registered,2,0.025,H1,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_fx_option_pin_2026_11_09.py,2026-11-09,pre-registered,2,0.025,M15,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_fx_session_seasonality_2026_10_24.py,2026-10-24,pre-registered,6,0.0083,H1,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_fx_structure_stop_2026_11_25.py,2026-11-25,pre-registered,2,0.05,M15,"EXPOSED (discovery, holdout and fresh windows all inspected)",uses the shared v2 rules (results before 2026-11-29 were produced with the old engine)
+research_fx_value_2026_10_25.py,2026-10-25,pre-registered,1,0.05,indices,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_gotobi_and_hour_scan_2026_10_25.py,2026-10-25,pre-registered,2,0.05,H1,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_gotobi_followup_2026_10_25.py,2026-10-25,pre-registered,4,0.05,H1,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_h1_fetch_2026_10_24.py,2026-10-24,exploratory (no pre-registration text),,,H1,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_h41_fetch_2026_11_22.py,2026-11-22,exploratory (no pre-registration text),,,H4,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_h4_momentum_2026_10_24.py,2026-10-24,pre-registered,3,0.05,H4,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_holiday_halloween_2026_10_25.py,2026-10-25,pre-registered,2,0.025,H1 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_hougaard_fetch_2026_11_21.py,2026-11-21,exploratory (no pre-registration text),,,M5 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_hougaard_orb_2026_11_21.py,2026-11-21,pre-registered,2,0.05,M5 D1,"EXPOSED (discovery, holdout and fresh windows all inspected)",uses the shared v2 rules (results before 2026-11-29 were produced with the old engine)
+research_htf_sr_pattern_2026_11_22.py,2026-11-22,pre-registered,2,0.05,M15 H4 9 FX pairs,"EXPOSED (discovery, holdout and fresh windows all inspected)",uses the shared v2 rules (results before 2026-11-29 were produced with the old engine)
+research_hybrid_regime_2026_11_22.py,2026-11-22,pre-registered,,,H1 D1,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_ibs_us_replication_2026_10_31.py,2026-10-31,pre-registered,6,0.0083,M15 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_index_beta_2026_10_25.py,2026-10-25,pre-registered,2,0.05,H1 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_index_dip_2026_10_24.py,2026-10-24,pre-registered,,0.05,indices,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_index_etf_close_2026_11_24.py,2026-11-24,pre-registered,2,0.05,H1 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_index_intraday_2026_10_24.py,2026-10-24,pre-registered,,0.05,M5 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_index_momentum_spillover_2026_11_25.py,2026-11-25,pre-registered,3,0.05,M15 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_index_pairs_2026_10_25.py,2026-10-25,pre-registered,2,0.05,H4 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_index_pairs_hourly_2026_10_25.py,2026-10-25,pre-registered,2,0.05,H1 indices gold,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_index_trend_replication_2026_11_22.py,2026-11-22,pre-registered,2,0.05,M15 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",uses the shared v2 rules (results before 2026-11-29 were produced with the old engine)
+research_index_trend_tf_2026_11_22.py,2026-11-22,pre-registered,3,0.05,M15 M5 H1 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",uses the shared v2 rules (results before 2026-11-29 were produced with the old engine)
+research_index_weekend_gap_2026_12_04.py,2026-12-04,pre-registered,4,0.05,H1 indices crypto,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_intl_index_fetch_2026_11_22.py,2026-11-22,exploratory (no pre-registration text),,,M15 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_intl_index_sessions_2026_10_30.py,2026-10-30,pre-registered,2,0.025,M15 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_intra_oanda_lag_2026_11_30.py,2026-11-30,pre-registered,2,0.025,M5 gold crypto,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_intraday_periodicity_2026_12_01.py,2026-12-01,pre-registered,2,0.025,H1,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_jp225y_rsi_breakout_2026_11_27.py,2026-11-27,pre-registered,2,0.05,M5 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",uses the shared v2 rules (results before 2026-11-29 were produced with the old engine)
+research_kimchi_fetch_2026_11_17.py,2026-11-17,exploratory (no pre-registration text),,,,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_kimchi_premium_2026_11_17.py,2026-11-17,pre-registered,2,0.05,H1 crypto,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_limit_orders_2026_10_25.py,2026-10-25,pre-registered,2,0.05,,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_liquidity_shock_2026_11_27.py,2026-11-27,pre-registered,4,0.05,M15 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_low_cost_universe_2026_10_25.py,2026-10-25,pre-registered,4,0.0125,indices gold crypto,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_malaysian_snr_2026_10_29.py,2026-10-29,pre-registered,3,0.05,H4 H1 gold,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_malaysian_snr_diagnostics_2026_10_29.py,2026-10-29,exploratory (no pre-registration text),,,H1,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_managed_fx_trend_2026_10_25.py,2026-10-25,pre-registered,4,0.05,,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_ml_macro_2026_10_25.py,2026-10-25,pre-registered,2,0.05,indices gold,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_ml_walkforward_2026_10_25.py,2026-10-25,pre-registered,2,0.05,H1,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_mof_weekly_flows_2026_11_12.py,2026-11-12,pre-registered,2,0.025,H1,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_momentum_triggers_2026_11_24.py,2026-11-24,pre-registered,4,0.05,M15 M5 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",uses the shared v2 rules (results before 2026-11-29 were produced with the old engine)
+research_monthend_posthoc_2026_10_29.py,2026-10-29,exploratory (no pre-registration text),,,indices,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_monthend_replication_2026_10_29.py,2026-10-29,pre-registered,,,D1,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_net_liquidity_2026_10_25.py,2026-10-25,pre-registered,2,0.05,indices,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_new_strategy_2026_10_24.py,2026-10-24,pre-registered,4,0.05,D1,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_news_fetch_2026_11_26.py,2026-11-26,pre-registered,,,indices,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_news_tone_2026_11_26.py,2026-11-26,pre-registered,4,0.05,M15 M5,"EXPOSED (discovery, holdout and fresh windows all inspected)",uses the shared v2 rules (results before 2026-11-29 were produced with the old engine)
+research_nfci_rebound_replication_2026_10_28.py,2026-10-28,pre-registered,1,,D1 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_nikkei_identity_2026_10_25.py,2026-10-25,pre-registered,2,0.05,H1 gold,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_nonus_index_us_hours_2026_11_25.py,2026-11-25,pre-registered,1,0.05,M15 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_nonus_news_shock_2026_11_06.py,2026-11-06,pre-registered,2,0.025,M15,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_norges_fx_flow_2026_11_11.py,2026-11-11,pre-registered,2,0.025,H1,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_opex_week_2026_10_25.py,2026-10-25,pre-registered,2,0.05,indices,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_orb10et_2026_11_21.py,2026-11-21,pre-registered,2,0.05,M15,"EXPOSED (discovery, holdout and fresh windows all inspected)",uses the shared v2 rules (results before 2026-11-29 were produced with the old engine)
+research_orb10et_fetch_2026_11_21.py,2026-11-21,exploratory (no pre-registration text),,,M15,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_order_book_2026_10_25.py,2026-10-25,pre-registered,4,0.05,H1,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_parallel_channel_2026_11_27.py,2026-11-27,pre-registered,12,0.05,M15 H4 9 FX pairs,"EXPOSED (discovery, holdout and fresh windows all inspected)",uses the shared v2 rules (results before 2026-11-29 were produced with the old engine)
+research_parallel_channel_fib_2026_11_27.py,2026-11-27,pre-registered,15,0.05,M15 H4 H1 D1 9 FX pairs,"EXPOSED (discovery, holdout and fresh windows all inspected)",uses the shared v2 rules (results before 2026-11-29 were produced with the old engine)
+research_parallel_channel_tf_2026_11_27.py,2026-11-27,pre-registered,4,0.05,M15 H4 H1 D1 9 FX pairs,"EXPOSED (discovery, holdout and fresh windows all inspected)",uses the shared v2 rules (results before 2026-11-29 were produced with the old engine)
+research_pboc_fix_surprise_2026_11_03.py,2026-11-03,pre-registered,3,0.0167,M15,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_primary_dealer_positions_2026_11_18.py,2026-11-18,pre-registered,2,0.05,H1 D1,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_quarter_end_usd_2026_10_25.py,2026-10-25,pre-registered,2,0.05,,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_rates_rebalancing_2026_10_27.py,2026-10-27,pre-registered,3,0.05,H1 D1 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_relative_value_2026_10_24.py,2026-10-24,pre-registered,2,0.025,H4 gold,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_reopen_and_cross_lag_2026_11_02.py,2026-11-02,pre-registered,3,0.0167,M15 H1 indices gold,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_retail_positioning_2026_10_25.py,2026-10-25,pre-registered,4,0.05,H1,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_round_orders_2026_11_22.py,2026-11-22,pre-registered,2,0.05,M15 9 FX pairs,"EXPOSED (discovery, holdout and fresh windows all inspected)",uses the shared v2 rules (results before 2026-11-29 were produced with the old engine)
+research_rsi_bands_and_hours_2026_11_27.py,2026-11-27,pre-registered,8,0.05,M15 M5 H1 indices 9 FX pairs,"EXPOSED (discovery, holdout and fresh windows all inspected)",uses the shared v2 rules (results before 2026-11-29 were produced with the old engine)
+research_rsi_breakout_2026_11_24.py,2026-11-24,pre-registered,,0.05,M15 M5 H1 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",uses the shared v2 rules (results before 2026-11-29 were produced with the old engine)
+research_rsi_breakout_followup_2026_11_24.py,2026-11-24,pre-registered,2,0.05,M15 M5 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",uses the shared v2 rules (results before 2026-11-29 were produced with the old engine)
+research_rsi_channel_bounce_2026_11_27.py,2026-11-27,pre-registered,12,0.05,M15 H4 9 FX pairs,"EXPOSED (discovery, holdout and fresh windows all inspected)",uses the shared v2 rules (results before 2026-11-29 were produced with the old engine)
+research_rsi_channel_setup1_relaxed_2026_11_27.py,2026-11-27,pre-registered,8,0.05,M15 H4 9 FX pairs,"EXPOSED (discovery, holdout and fresh windows all inspected)",uses the shared v2 rules (results before 2026-11-29 were produced with the old engine)
+research_rsi_channel_setups_2026_11_27.py,2026-11-27,pre-registered,12,0.05,M15 H4 9 FX pairs,"EXPOSED (discovery, holdout and fresh windows all inspected)",uses the shared v2 rules (results before 2026-11-29 were produced with the old engine)
+research_rsi_combined_2026_11_24.py,2026-11-24,pre-registered,2,0.05,M15 M5 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",uses the shared v2 rules (results before 2026-11-29 were produced with the old engine)
+research_rsi_confirm_stop_2026_11_24.py,2026-11-24,pre-registered,2,0.05,M15 M5 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",uses the shared v2 rules (results before 2026-11-29 were produced with the old engine)
+research_rsi_exit_variants_2026_11_24.py,2026-11-24,pre-registered,4,0.05,M15 M5 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",uses the shared v2 rules (results before 2026-11-29 were produced with the old engine)
+research_rsi_open_costs_2026_11_27.py,2026-11-27,pre-registered,,,M5 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",uses the shared v2 rules (results before 2026-11-29 were produced with the old engine)
+research_rsi_open_improve_2026_11_27.py,2026-11-27,pre-registered,,0.05,M5 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",uses the shared v2 rules (results before 2026-11-29 were produced with the old engine)
+research_rsi_open_replication_2026_11_27.py,2026-11-27,pre-registered,4,0.05,M5 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_rsi_open_risk_2026_11_27.py,2026-11-27,pre-registered,,,M5,"EXPOSED (discovery, holdout and fresh windows all inspected)",uses the shared v2 rules (results before 2026-11-29 were produced with the old engine)
+research_rsi_open_robustness_2026_12_01.py,2026-12-01,pre-registered,2,0.05,M5 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",uses the shared v2 rules (results before 2026-11-29 were produced with the old engine)
+research_rsi_opening_asia_long_2026_11_27.py,2026-11-27,pre-registered,1,0.05,M15 M5 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_rsi_opening_family_2026_11_27.py,2026-11-27,pre-registered,18,0.05,M15 M5 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_rsi_opening_sessions_2026_11_27.py,2026-11-27,pre-registered,4,0.05,M15 M5 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",uses the shared v2 rules (results before 2026-11-29 were produced with the old engine)
+research_rsi_other_markets_2026_11_24.py,2026-11-24,pre-registered,6,0.05,M15 indices crypto,"EXPOSED (discovery, holdout and fresh windows all inspected)",uses the shared v2 rules (results before 2026-11-29 were produced with the old engine)
+research_rsi_spread_filter_2026_11_24.py,2026-11-24,pre-registered,3,0.05,M15 M5 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",uses the shared v2 rules (results before 2026-11-29 were produced with the old engine)
+research_rsi_target_winrate_2026_11_27.py,2026-11-27,exploratory (no pre-registration text),,,M5,"EXPOSED (discovery, holdout and fresh windows all inspected)",uses the shared v2 rules (results before 2026-11-29 were produced with the old engine)
+research_rsi_time_of_day_2026_11_24.py,2026-11-24,pre-registered,4,0.05,M15 M5 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",uses the shared v2 rules (results before 2026-11-29 were produced with the old engine)
+research_rsi_us_session_cross_asset_2026_12_03.py,2026-12-03,pre-registered,2,0.05,M15 M5 H1 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",uses the shared v2 rules (results before 2026-11-29 were produced with the old engine)
+research_rsi_vwap_context_2026_11_24.py,2026-11-24,pre-registered,2,0.05,M15 M5 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",uses the shared v2 rules (results before 2026-11-29 were produced with the old engine)
+research_seasonal_claims_2026_10_26.py,2026-10-26,pre-registered,3,0.05,D1 indices gold,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_section_g_2026_11_22.py,2026-11-22,pre-registered,4,0.05,H4 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_settlement_window_2026_11_26.py,2026-11-26,pre-registered,3,0.05,M15 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_sgd_neer_band_2026_11_20.py,2026-11-20,pre-registered,2,0.05,D1 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_sge_premium_2026_11_04.py,2026-11-04,pre-registered,3,0.0167,M15 gold,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_sge_premium_fx_2026_11_04.py,2026-11-04,pre-registered,2,0.025,M15 gold,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_signal_scan_2026_10_25.py,2026-10-25,pre-registered,,,indices,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_snb_sight_deposits_2026_11_11.py,2026-11-11,pre-registered,2,0.025,H1,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_social_media_engine_bias_2026_10_29.py,2026-10-29,pre-registered,,,,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_social_media_round_2026_10_29.py,2026-10-29,pre-registered,5,0.05,M15 H4 H1,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_southbound_flow_2026_11_23.py,2026-11-23,pre-registered,2,0.05,H1 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_spillover_fetch_2026_11_25.py,2026-11-25,exploratory (no pre-registration text),,,M15 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_stablecoin_diagnostics_2026_10_25.py,2026-10-25,exploratory (no pre-registration text),,,crypto,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_stablecoin_events_2026_10_25.py,2026-10-25,exploratory (no pre-registration text),,,,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_stop_magnet_dose_2026_10_25.py,2026-10-25,pre-registered,1,0.05,H1,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_stress_rebound_2026_10_25.py,2026-10-25,pre-registered,4,0.05,indices,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_thin_hours_reversal_2026_12_02.py,2026-12-02,pre-registered,2,0.025,H1 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_tiktok_round_2026_10_29.py,2026-10-29,pre-registered,6,0.05,M15 H1,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_triangular_gold_2026_10_25.py,2026-10-25,pre-registered,2,0.05,H1 gold,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_turn_of_month_2026_10_24.py,2026-10-24,pre-registered,,0.05,indices,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_us_news_shock_2026_10_24.py,2026-10-24,pre-registered,6,0.0083,M15 indices gold,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_venue_lag_bonds_fx_2026_11_13.py,2026-11-13,pre-registered,2,0.025,H1 indices crypto,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_venue_lag_other_2026_11_05.py,2026-11-05,pre-registered,3,0.05,H1 indices crypto,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_vix_divergence_2026_11_26.py,2026-11-26,pre-registered,3,0.05,M15 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_vix_rsi_signal_2026_11_21.py,2026-11-21,exploratory (no pre-registration text),,,,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_vol_surface_2026_10_25.py,2026-10-25,pre-registered,4,0.05,H1 indices crypto,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_vol_surface_replication_2026_10_25.py,2026-10-25,pre-registered,3,0.05,H1 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_volume_and_levels_2026_10_25.py,2026-10-25,pre-registered,4,0.05,H1,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_vrp_2026_10_25.py,2026-10-25,pre-registered,2,0.05,H1 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_vt1_episodes_2026_10_25.py,2026-10-25,pre-registered,,,indices,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_vt1_first_day_2026_10_25.py,2026-10-25,exploratory (no pre-registration text),,,H1 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_vt1_frequency_2026_10_25.py,2026-10-25,pre-registered,1,0.05,H1 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_vwap_2x_review_desc_2026_11_18.py,2026-11-18,exploratory (no pre-registration text),,,,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_vwap_2x_review_fetch_m1_2026_11_18.py,2026-11-18,exploratory (no pre-registration text),,,,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_vwap_2x_review_sim_2026_11_18.py,2026-11-18,exploratory (no pre-registration text),,,,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_vwap_2x_review_subsets_2026_11_18.py,2026-11-18,exploratory (no pre-registration text),,,,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_vwap_backtest_cooldown_2026_11_22.py,2026-11-22,pre-registered,4,,,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_vwap_ema_2026_11_22.py,2026-11-22,pre-registered,4,0.05,M15 M5 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)",uses the shared v2 rules (results before 2026-11-29 were produced with the old engine)
+research_vwap_ema_fetch_2026_11_22.py,2026-11-22,exploratory (no pre-registration text),,,M15 M5 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_vwap_pattern_context_2026_11_22.py,2026-11-22,pre-registered,3,0.05,,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_vwap_rr_structure_mtf_2026_11_24.py,2026-11-24,pre-registered,4,0.05,,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_vwap_rsi_candle_htf_2026_11_24.py,2026-11-24,pre-registered,4,0.05,M15 M5 H1,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_vwap_scalp_relax_filters.py,,pre-registered,,,,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_vwap_scalp_size_by_quality.py,,pre-registered,6,,,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_vwap_scalp_spread_to_stop.py,,pre-registered,,,H1 D1,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_vwap_scalp_weekly_2026_10_10.py,2026-10-10,pre-registered,7,,,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_vwap_scalp_weekly_2026_10_17.py,2026-10-17,pre-registered,3,0.05,H4 D1,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_vwap_scalp_weekly_2026_10_24.py,2026-10-24,pre-registered,4,0.05,,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_vwap_swing_filter_2026_11_22.py,2026-11-22,pre-registered,2,0.05,,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_vwap_swing_tp_2026_11_22.py,2026-11-22,pre-registered,2,0.05,,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_vwap_trend_day_2026_11_22.py,2026-11-22,pre-registered,1,,,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_weekend_crypto_lead_2026_11_03.py,2026-11-03,pre-registered,2,0.025,H1 indices crypto,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_xs_currency_momentum_2026_10_24.py,2026-10-24,pre-registered,,0.05,H4,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"

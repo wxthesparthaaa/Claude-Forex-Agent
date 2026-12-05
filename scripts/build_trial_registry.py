@@ -16,6 +16,17 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 
 
+# modules that are, or take their trade simulation from, the shared engine rules
+V2_MARKERS = ("engine_exits", "research_parallel_channel", "research_rsi_breakout_2026_11_24", "research_channel_breakout_v2", "research_rsi_open_improve", "research_channel_double_touch")
+
+
+def engine_of(name, txt):
+    """'v2 shared rules' only if the script imports them (directly or through a patched simulator); judged from the code, not the file date."""
+    if re.search(r"^\s*(?:import|from)\s+(?:%s)" % "|".join(V2_MARKERS), txt, re.M) or name == "engine_exits.py":
+        return "uses the shared v2 rules (results before 2026-11-29 were produced with the old engine)"
+    return "own simulator, not v2 (see RESEARCH_INDEX.md)"
+
+
 def main():
     rows = []
     for p in sorted(glob.glob(os.path.join(HERE, "research_*.py"))):
@@ -35,7 +46,7 @@ def main():
         for key, lab in (("M15", "M15"), ("M5", "M5"), ("H4", "H4"), ("H1", "H1"), ("D1", "D1"), ("index", "indices"), ("nine", "9 FX pairs"), ("gold", "gold"), ("crypto", "crypto")):
             if re.search(key, doc, re.I):
                 data.append(lab)
-        rows.append(dict(file=name, date=date, status=kind, K=k, alpha=alpha, data=" ".join(dict.fromkeys(data)), exposure="EXPOSED (discovery, holdout and fresh windows all inspected)", engine_version=("v2 from 2026-11-29" if date >= "2026-11-27" else "pre-v2 (see RESEARCH_INDEX.md)")))
+        rows.append(dict(file=name, date=date, status=kind, K=k, alpha=alpha, data=" ".join(dict.fromkeys(data)), exposure="EXPOSED (discovery, holdout and fresh windows all inspected)", engine_version=engine_of(name, txt)))
     out = os.path.join(ROOT, "RESEARCH_REGISTRY.csv")
     with open(out, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
