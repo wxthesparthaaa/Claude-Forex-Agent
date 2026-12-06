@@ -125,7 +125,12 @@ def find_events(raw15, hs, ls, wait_bars=None, retest_mode="rebound", close_tol=
                 else:
                     ext_low = max(ext_low, hl_[m])
                 if retest is None:
-                    if retest_mode == "close_on_line":
+                    if retest_mode == "touch":
+                        # user's reading (2026-12-06): the retracement must TOUCH the broken line: the candle's extreme (high of a short's bounce, low of a long's) comes within close_tol x ATR of it
+                        # (or through it) while the close stays on the outside (a close back inside already ended the attempt above)
+                        if (d == -1 and hl_[m] >= ln - close_tol * a) or (d == 1 and ll_[m] <= ln + close_tol * a):
+                            retest = m
+                    elif retest_mode == "close_on_line":
                         # strict reading: a CANDLE CLOSES ON the broken line (within close_tol x ATR of it, still on the outside); coming near is not enough
                         if (d == -1 and cl_[m] >= ln - close_tol * a) or (d == 1 and cl_[m] <= ln + close_tol * a):
                             retest = m
