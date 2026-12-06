@@ -1,6 +1,6 @@
 """
 Python reference for mt5/Channel_Breakout_EA.mq5 (2026-12-06).
-Runs the research engine's channel BREAKOUT (4-hour channel, 15-minute entries, retracement = a candle TOUCHES the broken line, two-part exit, engine v2 rules) on
+Runs the research engine's channel BREAKOUT (4-hour channel, 15-minute entries, retracement = back at least halfway (set RETEST_MODE=touch for "touches the line"), two-part exit, engine v2 rules) on
 real OANDA bid/ask candles for one pair and a date window, and optionally compares the trades with the Expert Advisor's CSV
 (Common\\Files\\chan_ea_trades_<SYMBOL>_53001.csv: open time, close time, symbol, direction, R, profit; times in the MT5 SERVER clock = New York + 7 hours).
 Usage: python scripts/mt5_channel_reference.py <dir with <PAIR>_M15.npz> <PAIR e.g. EUR_USD> <from YYYY-MM-DD> <to YYYY-MM-DD> [path to the EA's CSV]
@@ -22,9 +22,12 @@ V = PC.V
 NY = ZoneInfo("America/New_York")
 
 
+MODE = os.environ.get("RETEST_MODE", "rebound")          # "rebound" = at least halfway back (default), "touch" = a candle touches the broken line (match InpRetraceMode in the EA)
+
+
 def reference_trades(dirpath, pair, d0, d1):
     raw = V.load(dirpath, pair, "M15")
-    S = V2.find_events(raw, 14400, 900, retest_mode="touch", close_tol=0.1)
+    S = V2.find_events(raw, 14400, 900, retest_mode=MODE, close_tol=0.1)
     t = S["t"]
     out, free = [], -1
     for ev in S["events2"]:

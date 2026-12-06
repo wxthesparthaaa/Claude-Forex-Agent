@@ -14,9 +14,10 @@
 //|            line has >= 2 separate touch groups (within 10% of the  |
 //|            width). The lines are frozen between 4-hour bars.       |
 //| 2 BREAK    A 15-minute candle CLOSES outside a line.              |
-//| 3 RETRACE  Within 48 hours, a candle's extreme TOUCHES the broken  |
-//|            line (comes within 0.10 ATR of it or through it) while  |
-//|            no candle has closed back inside.                       |
+//| 3 RETRACE  Within 48 hours price comes back AT LEAST HALFWAY from  |
+//|            the far end of the break leg toward the broken line    |
+//|            (default; a switch selects "touch the line" instead)    |
+//|            while no candle has closed back inside.                 |
 //| 4 CONFIRM  A candle closes outside again, beyond the most extreme  |
 //|            close since the break by at least 0.25 ATR. Enter at    |
 //|            the next candle's open, in the direction of the break.  |
@@ -47,8 +48,11 @@ input double InpWidthMaxAtr   = 6.0;    // InpWidthMaxAtr: and at most this wide
 input double InpTouchFrac     = 0.10;   // InpTouchFrac: a bar touches a line within this share of the width
 
 input group "Break, retracement, confirmation (15-minute bars)"
+enum RetraceMode { RETRACE_HALFWAY = 0, RETRACE_TOUCH = 1 };
+input RetraceMode InpRetraceMode = RETRACE_HALFWAY;   // InpRetraceMode: HALFWAY = back at least half of the break leg (default), TOUCH = a candle touches the broken line
+input double InpRebound       = 0.5;    // InpRebound: HALFWAY mode: the share of the break leg price must come back
 input int    InpWaitBars      = 192;    // InpWaitBars: retracement and confirmation within 48 hours (192 bars)
-input double InpTouchTolAtr   = 0.10;   // InpTouchTolAtr: the retracement must come within this many ATR of the line
+input double InpTouchTolAtr   = 0.10;   // InpTouchTolAtr: TOUCH mode: the retracement must come within this many ATR of the line
 input double InpConfirmAtr    = 0.25;   // InpConfirmAtr: confirmation beyond the furthest close by this many ATR
 
 input group "Targets and stop"
@@ -399,6 +403,7 @@ bool FindSignal(const int m)
       double sj = g_chS[j], t0 = g_h4Start[j];
       int retest = -1;
       double extClose = cK;
+      double extLeg = (d == 1) ? g_r[k].high : g_r[k].low;        // the far end of the break leg: highest high after an upward break, lowest low after a downward one
       for(int q = k + 1; q <= m; q++)
         {
          if(g_r[q].time - g_r[q - 1].time > 3 * TFSEC) break;
@@ -407,10 +412,20 @@ bool FindSignal(const int m)
          double a = g_atr[q];
          if(a <= 0.0) break;
          if((d == 1 && g_r[q].close <= ln) || (d == -1 && g_r[q].close >= ln)) break;      // closed back inside: the break failed
+         if(d == -1) extLeg = MathMin(extLeg, g_r[q].low); else extLeg = MathMax(extLeg, g_r[q].high);
          if(retest < 0)
            {
-            if((d == -1 && g_r[q].high >= ln - InpTouchTolAtr * a) || (d == 1 && g_r[q].low <= ln + InpTouchTolAtr * a))
-               retest = q;                                                                     // the retracement touched the broken line
+            if(InpRetraceMode == RETRACE_TOUCH)
+              {
+               if((d == -1 && g_r[q].high >= ln - InpTouchTolAtr * a) || (d == 1 && g_r[q].low <= ln + InpTouchTolAtr * a))
+                  retest = q;                                                                  // the retracement touched the broken line
+              }
+            else
+              {
+               double leg = MathAbs(ln - extLeg);
+               bool back = (d == -1 && g_r[q].high >= extLeg + InpRebound * leg) || (d == 1 && g_r[q].low <= extLeg - InpRebound * leg);
+               if(leg >= a && back) retest = q;                                                // price came back at least halfway toward the broken line
+              }
            }
          else
            {
