@@ -12535,3 +12535,5 @@ Research result: 2026-12-04, 1 ideas tested, 0 credible
 2026-12-06 channel breakout with the user's strict 'touch the line' retracement: Python reference 175 trades over 2025-26, mean R -0.13 (exploratory); MetaTrader 5 Expert Advisor and comparison script written (uncompiled). Details in RESEARCH_INDEX.md.
 
 2026-12-06 MetaTrader 5 cross-check of the channel breakout (halfway retracement), 2021-26, seven pairs: 546 MT5 vs 558 Python trades, 86% matched, R correlation 0.94; mean R -0.15 (MT5) vs -0.24 (Python): negative every year. Details in RESEARCH_INDEX.md.
+
+2026-12-06 decision: the channel breakout is set aside as not tradable (no edge after costs, confirmed independently in MetaTrader 5).
