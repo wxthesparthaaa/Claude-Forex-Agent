@@ -26,6 +26,8 @@
 
 ## Inputs
 
+The tester's Inputs tab shows each input's label (it starts with the input's name), not just the bare name.
+
 | Input | RSI Breakout | RSI Open |
 |---|---|---|
 | InpRsiHigh / InpRsiLow | 70 / 30 | 75 / 25 |

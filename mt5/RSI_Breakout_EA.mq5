@@ -24,30 +24,30 @@
 #include <Trade\Trade.mqh>
 
 input group "Rule"
-input ENUM_TIMEFRAMES InpTimeframe      = PERIOD_M5;
-input int             InpRsiPeriod      = 14;
-input double          InpRsiHigh        = 70.0;    // RSI Open: 75
-input double          InpRsiLow         = 30.0;    // RSI Open: 25
-input double          InpRsiExit        = 50.0;
-input int             InpAtrPeriod      = 14;
-input double          InpStopAtr        = 1.5;
-input double          InpTargetAtr      = 10.0;    // 0 = no take-profit
-input bool            InpAddToPosition  = false;   // RSI Open: true (adds in the same direction, never against)
-input int             InpMaxHoldHours   = 7;
+input ENUM_TIMEFRAMES InpTimeframe      = PERIOD_M5;  // InpTimeframe: chart timeframe
+input int             InpRsiPeriod      = 14;  // InpRsiPeriod: RSI period
+input double          InpRsiHigh        = 70.0;  // InpRsiHigh: RSI high line (Breakout 70, Open 75)
+input double          InpRsiLow         = 30.0;  // InpRsiLow: RSI low line (Breakout 30, Open 25)
+input double          InpRsiExit        = 50.0;  // InpRsiExit: exit when RSI is back through this
+input int             InpAtrPeriod      = 14;  // InpAtrPeriod: ATR period
+input double          InpStopAtr        = 1.5;  // InpStopAtr: stop distance in ATR
+input double          InpTargetAtr      = 10.0;  // InpTargetAtr: take-profit in ATR (0 = none)
+input bool            InpAddToPosition  = false;  // InpAddToPosition: add in the same direction (Breakout false, Open true)
+input int             InpMaxHoldHours   = 7;  // InpMaxHoldHours: safety exit after this many hours
 
 input group "Session, in SERVER time (minutes after midnight)"
-input int             InpFirstSignalBarMin = 990;  // 16:30 = 09:30 New York on a server that is New York + 7 hours
-input int             InpLastSignalBarMin  = 1370; // 22:50 = 15:50 New York.  RSI Open: 1015 (16:55 = 09:55 New York)
-input int             InpExitFromMin       = 1375; // 22:55 = 15:55 New York
+input int             InpFirstSignalBarMin = 990;  // InpFirstSignalBarMin: first signal bar, server minutes (990 = 16:30 = 09:30 New York)
+input int             InpLastSignalBarMin  = 1370;  // InpLastSignalBarMin: last signal bar (Breakout 1370 = 22:50, Open 1015 = 16:55)
+input int             InpExitFromMin       = 1375;  // InpExitFromMin: session exit (1375 = 22:55 server = 15:55 New York)
 
 input group "Size"
-input double          InpRiskPercent    = 0.375;   // of balance per trade (1.5% x half size x a quarter = 0.375%)
-input double          InpFixedLots      = 0.0;     // if above 0, ignores the risk percent
+input double          InpRiskPercent    = 0.375;  // InpRiskPercent: risk per trade, % of balance (0.375 = the live size)
+input double          InpFixedLots      = 0.0;  // InpFixedLots: fixed lots (0 = use the risk percent)
 
 input group "Other"
-input long            InpMagic          = 52001;   // use a different number for the RSI Open run
-input int             InpMaxSpreadPoints = 0;      // 0 = no limit
-input bool            InpWriteCsv       = true;    // trade list in the shared Common\Files folder
+input long            InpMagic          = 52001;  // InpMagic: magic number (Breakout 52001, Open 52002)
+input int             InpMaxSpreadPoints = 0;  // InpMaxSpreadPoints: skip if the spread is wider (0 = no limit)
+input bool            InpWriteCsv       = true;  // InpWriteCsv: save the trade list as a CSV
 
 CTrade   g_trade;
 int      g_hRsi = INVALID_HANDLE;
