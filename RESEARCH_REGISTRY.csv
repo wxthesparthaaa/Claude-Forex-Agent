@@ -40,6 +40,7 @@ research_channel_fib_inside_srstop_2026_11_27.py,2026-11-27,pre-registered,6,0.0
 research_channel_pattern_filter_2026_12_06.py,2026-12-06,pre-registered,35,0.05,M15 H4 9 FX pairs,"EXPOSED (discovery, holdout and fresh windows all inspected)",uses the shared v2 rules (results before 2026-11-29 were produced with the old engine)
 research_china_margin_flow_2026_11_23.py,2026-11-23,pre-registered,1,0.05,H1 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
 research_close_reversal_2026_10_30.py,2026-10-30,pre-registered,3,0.0167,M15 indices,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
+research_comex_settle_2026_12_07.py,2026-12-07,pre-registered,1,0.05,M15 gold,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
 research_commodity_fx_lag_2026_10_26.py,2026-10-26,pre-registered,4,0.05,D1,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
 research_commodity_fx_lag_2026_12_02.py,2026-12-02,pre-registered,1,,H1 gold,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
 research_commodity_momentum_2026_10_24.py,2026-10-24,pre-registered,,0.05,,"EXPOSED (discovery, holdout and fresh windows all inspected)","own simulator, not v2 (see RESEARCH_INDEX.md)"
