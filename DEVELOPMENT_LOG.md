@@ -12545,3 +12545,47 @@ Research result: 2026-12-04, 1 ideas tested, 0 credible
 2026-12-06 research (user request, 'go deeper on the US index RSI trades'): plain-return intraday momentum is absent (the sign of the first 30 minutes does not predict the rest of the day), cross-index agreement and a NAS100-leads-the-others test add nothing, the overnight-gap-aligned filter is strong in 2021-24 only and fails the pre-registered rule; the edge is NAS100 itself (mean +0.30 R, positive in 9 of 11 years) while SPX500 + US30 together are about zero (+0.016) and lottery-like. Details in RESEARCH_INDEX.md and RSI_OPEN_DEEP_DIVE_2026_12_06.txt. Nothing changed in the live bot; not committed or pushed.
 
 2026-12-06 forward-test tracking (user: 'yes track NAS100 separately and log the gap'): LOGGING AND DISPLAY ONLY, no trading decision changed. (1) src/rsi_breakout_addon.py: every OPENED signal is now tagged in rsi_breakout_log.json with the overnight gap, whether it is aligned with the trade, and whether the signal bar is inside the first 30 minutes (gap_tag(), called AFTER the order is placed, wrapped so it can never raise or delay an entry; RSI Open already tagged its signals since 2026-11-27). (2) new src/rsi_forward_tracking.py (read-only): NAS100 vs SPX500 + US30 and gap-aligned vs not aligned (also NAS100 alone), per add-on, with the pre-registered readings in its docstring (NAS100 needs 100 closed trades, mean R > 0 and a 95% lower bound > 0, the EVIDENCE_BAR.md live bar; the gap split needs 200 aligned + 100 against and z >= 2.0). (3) the Telegram scan digest gains a 'Tracking' block under the RSI Breakout section (rsi_breakout_stats()['tracking'], notification_formats.py). (4) scripts/rsi_forward_tracking_report.py prints the same on demand from the state-sync branch. Tests: tests/test_rsi_forward_tracking.py (9), full suite 623 passed. The 11 live Breakout trades opened before this change have no gap tag. NOT committed, NOT pushed (a push to main restarts the Render bot; the user decides when). Nothing switches on this evidence: SPX500 / US30 stay on and no gap filter is enabled.
+
+## 2026-12-07 -- daily research (scheduled routine): London precious-metal benchmark auctions and the COMEX gold / silver settlement, both RULED OUT
+
+**Health check** (state-sync read 2026-12-06 22:35 UTC): heartbeat 22:31:51 UTC (app alive). Test suite 623 passed. OANDA (read-only): 0 open trades, 0 open positions;
+nothing unexpected. Dashboard: VWAP Scalp OFF (no VWAP trades since the last run), Crypto Flow OFF (no log entries expected; live record unchanged: 5 closed, 3 wins,
+net +1.27 SGD), RSI Breakout ON, RSI Open ON (gap filter off). Strategy balance 5,000.00 SGD (capital reset by the user 2026-12-05 14:32 UTC; realized since then 0).
+Trades since the last run (Fri 4 Dec): RSI Breakout US30 SHORT (bar 20:00 UTC, RSI 29.0) -0.86 SGD and SPX500 SHORT (bar 20:20, RSI 29.5) -0.59 SGD, both stopped out.
+Replay of 4 Dec with both modules' own detect_signal on real M5 bars (320-bar window, now = bar close + 1 min): exactly these two signals and no other (no RSI Open
+signal), so nothing was missed. Both entries came ~4 minutes after the bar close (before the 2026-12-05 timing deploy). Live records: RSI Breakout 11 closed (5 wins),
+net +4.55 SGD; RSI Open 2 closed (0 wins), -2.33 SGD. Far too few to judge; the 40-trade early-stop check is not reached.
+
+**Tested** (both pre-registered and committed before any run: d8134ac35; COMEX follow-up c5b945847, before it was run).
+1. `scripts/research_metal_fix_2026_12_07.py` (K = 3, alpha 0.0167, engine v2, report() gates, 20-seed random-walk benchmark). NEW STRUCTURE: the LBMA gold (10:30 /
+   15:00 London), silver (12:00) and platinum / palladium (09:45 / 14:00) benchmark auctions; first use of XPT_USD / XPD_USD intraday. Mechanism: dealers pre-position
+   benchmark orders in the hour before each auction and the uninformed push reverses after it. Pre-fix hour move z vs the previous 60 same auctions, |z| >= 0.5,
+   1.5 ATR14 stop, 1-hour hold. OANDA M15 bid/ask 2016-01..2026-12-04, 7 auctions a day.
+| cell | holdout net (n) | gross disc / hold / fresh | halves (net) | fresh net | +20% / delayed | trades/wk | verdict |
+|---|---|---|---|---|---|---|---|
+| V1 FADE fix -> +60 (primary) | -0.368 (4800) | +0.013 / -0.007 / +0.032 | -0.407 / -0.329 | -0.140 | -0.444 / -0.342 | 19.2 | RULED OUT |
+| V2 FOLLOW fix -> +60 | -0.351 (4800) | -0.009 / +0.002 / -0.014 | -0.377 / -0.325 | -0.184 | -0.421 / -0.335 | 19.2 | RULED OUT |
+| V3 FADE fix+15 -> +75 | -0.338 (4799) | +0.017 / -0.009 / +0.003 | -0.380 / -0.295 | -0.164 | -0.409 / -0.336 | 19.2 | RULED OUT |
+   Every auction is net negative in the holdout (least bad XAU 15:00 -0.02..-0.10; XPT/XPD -0.42..-0.60, spreads 19-28 bp). Benchmark (random walk) +0.05..+0.06 R,
+   excess z -4.8 / -6.5 / -5.3. Pooled gross se 0.010: no gross edge of roughly +0.03 R or more in either direction. SELF-TEST FIX (disclosed in the docstring; made
+   after the first run aborted and before any real-data result was computed): the 4-sub-step random-walk path overshoots the stop while the fill is booked at the stop,
+   so the stop-on benchmark is +0.05 R by construction; the look-ahead self-test now runs with the stop disabled (-0.008, se 0.011), the stop-on benchmark is kept for
+   the gate (stricter). Peek +0.70. Lesson: since the 2015 ICE auction reform there is no detectable pre-fix drift or post-fix reversal in OANDA's metal prices.
+2. `scripts/research_comex_settle_2026_12_07.py` (K = 1, alpha 0.05; follow-up written after seeing #1, disclosed). Same rule at the COMEX gold / silver settlement
+   (pre-window 12:30-13:30 New York, fade 13:30 -> 14:30), XAU + XAG: holdout net -0.128 (n 1387, gross -0.016), discovery gross +0.075 (net -0.184), halves
+   -0.136 / -0.120, fresh -0.070, +20% -0.151, delayed -0.147, 5.2 trades/wk; benchmark +0.049, excess z -1.77. RULED OUT (a small 2016-2020 reversal is gone since 2021;
+   same story as the energy settlement window of 2026-11-26).
+Variants this run: 4 (all pre-registered, none post-hoc). Running total: about 304 routine variants in 146 families (plus ~9,500 scan cells); 0 pass the strict bar.
+
+Best practice-trial candidate so far: RSI Breakout on the US indices (INDEX-M5, scripts/research_rsi_breakout_2026_11_24.py): holdout net +0.131 R (2021-2025.09, p 0.0005),
+fresh +0.097, +20% spread +0.124, one-bar delay +0.113, about 22 trades/week; caveats: 2016-2020 net -0.045, dozens of surrounding tests, the 2026-12-06 deep dive puts the
+edge in NAS100 alone. ALREADY BUILT and ON (src/rsi_breakout_addon.py; live 11 trades, net +4.55 SGD), alongside RSI Open (src/rsi_open_addon.py, user request 2026-11-27;
+live 2 trades, -2.33 SGD). Deadline rule: practice trials exist, so nothing else is built. Runners-up: M1 month-end rebalancing (+0.028 / +0.088, 10.4/wk), Q1 ETF closing
+premium (+0.013 / +0.062, 8.5/wk).
+
+**Queue** (ranked): (1) report the RSI Breakout and RSI Open forward tests each run (missed signals vs a replay, live NAS100 vs the rest per src/rsi_forward_tracking.py,
+the 100-trade checks); (2) OANDA commodity CFD vs futures curve at roll dates (needs a contract-month price source); (3) JP225Y RSI breakout re-check on data after 2027-06;
+(4) Q1 re-check on fresh data after 2027-02; (5) Nikkei CFD vs CME gap on NEW data after 2026-12; (6) kimchi premium re-check after 2027-03; (7) intraday VIX divergence and
+thin-hours reversal re-checks after 2027-06. Dropped: LBMA metal auctions (fade / follow), COMEX gold / silver settlement fade.
+
+Research result: 2026-12-07, 2 ideas tested, 0 credible
