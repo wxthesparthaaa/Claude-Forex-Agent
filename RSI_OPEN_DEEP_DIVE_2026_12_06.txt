@@ -1,0 +1,86 @@
+engine v2; same-candle pessimistic
+self-test 3 passed: Part 1 on a random walk (2597 sessions): g1 -0.42 bp (t -0.83), g2 -0.13 bp (t -0.90)
+self-test 1+2 passed: base trade lists reproduce research_rsi_open_improve.simulate ([1214, 1523, 1392] trades) and a forced replay of NAS100's own signals reproduces them
+
+######## PART 1: plain-return intraday momentum (sign of the first 30 minutes -> the rest of the day / the last 30 minutes), basis points per day ########
+   sessions used: SPX500_USD 2583, NAS100_USD 2714, US30_USD 2716
+   DISCOVERY 2016-2020        days 1108 | S1 gross  +1.39 bp (t +0.62, p 0.2344) | S1 net  -0.11 bp (t -0.05, p 0.5223) | S2 gross  -0.19 bp (t -0.20, p 0.5845) | S2 net  -1.56 bp (t -1.63, p 0.9322)
+   HOLDOUT 2021-01..2025-09   days 1177 | S1 gross  +0.83 bp (t +0.39, p 0.3543) | S1 net  +0.16 bp (t +0.08, p 0.4739) | S2 gross  -0.84 bp (t -1.29, p 0.9056) | S2 net  -1.40 bp (t -2.15, p 0.9846)
+   FRESH 2025-10..            days  292 | S1 gross  -1.06 bp (t -0.30, p 0.6022) | S1 net  -1.68 bp (t -0.47, p 0.6567) | S2 gross  -1.58 bp (t -1.83, p 0.9442) | S2 net  -2.05 bp (t -2.38, p 0.9808)
+   ALL                        days 2577 | S1 gross  +0.86 bp (t +0.60, p 0.2724) | S1 net  -0.16 bp (t -0.11, p 0.5470) | S2 gross  -0.64 bp (t -1.24, p 0.8774) | S2 net  -1.54 bp (t -2.98, p 0.9976)
+     SPX500_USD  disc  n 1112: S1 gross  +0.25 bp, S2 gross  -0.68 bp, corr(first 30 min, rest of day) -0.066
+     SPX500_USD  hold  n 1178: S1 gross  +1.76 bp, S2 gross  -0.55 bp, corr(first 30 min, rest of day) +0.049
+     SPX500_USD  fresh n  293: S1 gross  +0.64 bp, S2 gross  -1.43 bp, corr(first 30 min, rest of day) +0.032
+     NAS100_USD  disc  n 1240: S1 gross  +3.52 bp, S2 gross  +0.22 bp, corr(first 30 min, rest of day) -0.007
+     NAS100_USD  hold  n 1181: S1 gross  +3.93 bp, S2 gross  -0.93 bp, corr(first 30 min, rest of day) +0.092
+     NAS100_USD  fresh n  293: S1 gross  -1.81 bp, S2 gross  -1.50 bp, corr(first 30 min, rest of day) +0.048
+     US30_USD    disc  n 1240: S1 gross  +0.45 bp, S2 gross  -0.13 bp, corr(first 30 min, rest of day) -0.093
+     US30_USD    hold  n 1182: S1 gross  -2.81 bp, S2 gross  -1.03 bp, corr(first 30 min, rest of day) -0.003
+     US30_USD    fresh n  294: S1 gross  -2.07 bp, S2 gross  -1.66 bp, corr(first 30 min, rest of day) -0.033
+   VERDICT S1 (rest of the day after 10:00): EFFECT NO (holdout gross +0.83 bp, p 0.3543; fresh -1.06) | TRADABLE NO (holdout net +0.16 bp, p 0.4739)
+   VERDICT S2 (last 30 minutes): EFFECT NO (holdout gross -0.84 bp, p 0.9056; fresh -1.58) | TRADABLE NO (holdout net -1.40 bp, p 0.9846)
+
+base rule: 4129 trades, net +0.122; holdout +0.181 (n 1799); by A (agreement): A=0: n 343, A=1: n 1005, A=2: n 2781
+
+######## PART 2: cross-index agreement (K = 1) ########
+
+  A = 2 (both other indices' RSI beyond 55 / 45 on the same bar) vs A <= 1: keep 2781 (4.9/wk), drop 1348
+     discovery  keep n  1427 net +0.044 (se 0.084) | drop n   465 net -0.045 (se 0.108) | difference +0.089, z +0.65
+     HOLDOUT    keep n  1125 net +0.187 (se 0.090) | drop n   674 net +0.170 (se 0.091) | difference +0.016, z +0.13
+     fresh      keep n   229 net +0.196 (se 0.233) | drop n   209 net +0.445 (se 0.219) | difference -0.250, z -0.78
+        SPX500_USD  holdout keep +0.082 (n 411) vs drop +0.229 (n 119)
+        NAS100_USD  holdout keep +0.380 (n 358) vs drop +0.310 (n 294)
+        US30_USD    holdout keep +0.113 (n 356) vs drop -0.013 (n 261)
+     years keep > drop: 4 of 11 | VERDICT: NOT IMPROVES
+   descriptive splits of the holdout by A: A=0: n 170 net +0.230 | A=1: n 504 net +0.150 | A=2: n 1125 net +0.187
+
+######## PART 3: pre-open conditions (K = 2) ########
+
+  (a) overnight gap in the trade's direction vs against: keep 2452 (4.3/wk), drop 1674
+     discovery  keep n  1134 net +0.028 (se 0.086) | drop n   755 net +0.018 (se 0.111) | difference +0.010, z +0.07
+     HOLDOUT    keep n  1069 net +0.347 (se 0.091) | drop n   730 net -0.063 (se 0.096) | difference +0.410, z +3.09
+     fresh      keep n   249 net +0.271 (se 0.217) | drop n   189 net +0.373 (se 0.239) | difference -0.102, z -0.32
+        SPX500_USD  holdout keep +0.349 (n 311) vs drop -0.218 (n 219)
+        NAS100_USD  holdout keep +0.564 (n 380) vs drop +0.047 (n 272)
+        US30_USD    holdout keep +0.127 (n 378) vs drop -0.047 (n 239)
+     years keep > drop: 9 of 11 | VERDICT: NOT IMPROVES
+   big-gap cut point (top tercile of |gap| / ATR14 over 2016-2020 trades): 5.87
+
+  (b) BIG gap (|gap| / ATR14 in the top tercile) vs the rest: keep 1204 (2.1/wk), drop 2922
+     discovery  keep n   630 net +0.067 (se 0.118) | drop n  1259 net +0.002 (se 0.083) | difference +0.065, z +0.45
+     HOLDOUT    keep n   450 net +0.396 (se 0.148) | drop n  1349 net +0.109 (se 0.073) | difference +0.287, z +1.74
+     fresh      keep n   124 net +0.567 (se 0.364) | drop n   314 net +0.215 (se 0.176) | difference +0.352, z +0.87
+        SPX500_USD  holdout keep +0.233 (n 154) vs drop +0.066 (n 376)
+        NAS100_USD  holdout keep +0.792 (n 173) vs drop +0.188 (n 479)
+        US30_USD    holdout keep +0.042 (n 123) vs drop +0.064 (n 494)
+     years keep > drop: 6 of 11 | VERDICT: NOT IMPROVES
+
+######## PART 4: is NAS100 the leader? SPX500 + US30 traded on NAS100's signals (K = 1) ########
+   SPX500 + US30 on their OWN signals             disc n 1165 net -0.097 (se 0.074, p 0.9049) | HOLD n 1147 net +0.085 (se 0.072, p 0.1202) | fresh n  294 net +0.195 (se 0.157, p 0.1068)
+   SPX500 + US30 on NAS100's signals              disc n 1430 net -0.137 (se 0.069, p 0.9758) | HOLD n 1272 net +0.088 (se 0.074, p 0.1167) | fresh n  285 net +0.279 (se 0.180, p 0.0605)
+      SPX500_USD on NAS100's signals              disc n  717 net -0.190 (se 0.077, p 0.9930) | HOLD n  635 net +0.148 (se 0.095, p 0.0598) | fresh n  144 net +0.495 (se 0.290, p 0.0438)
+      US30_USD on NAS100's signals                disc n  713 net -0.084 (se 0.074, p 0.8720) | HOLD n  637 net +0.029 (se 0.075, p 0.3524) | fresh n  141 net +0.059 (se 0.152, p 0.3475)
+   control: NAS100 on SPX500's signals            disc n  540 net +0.219 (se 0.106, p 0.0195) | HOLD n  521 net +0.237 (se 0.105, p 0.0123) | fresh n  130 net +0.317 (se 0.244, p 0.0973)
+   reference: NAS100 on its OWN signals           disc n  727 net +0.214 (se 0.100, p 0.0160) | HOLD n  652 net +0.349 (se 0.104, p 0.0004) | fresh n  144 net +0.559 (se 0.279, p 0.0225)
+   VERDICT: followers holdout net +0.088 (p 0.1167) vs own +0.085, z +0.03, fresh +0.279 -> NAS100 LEADS: NO
+
+######## POST-HOC (written after reading Parts 1-4; descriptive only, NOT a test) ########
+   net R per trade by year: own trades of NAS100 | SPX500 + US30 | gap-aligned keep / drop (all three indices) | NAS100 gap-aligned keep / drop
+   2016: NAS +0.36 (149) | SPX+US30 +0.10 (227) | gap-aligned +0.18 (228) / against +0.25 (145) | NAS aligned +0.45 ( 79) / against +0.29 ( 68)
+   2017: NAS -0.05 (165) | SPX+US30 -0.26 (245) | gap-aligned -0.15 (256) / against -0.22 (154) | NAS aligned +0.09 (100) / against -0.27 ( 65)
+   2018: NAS +0.50 (139) | SPX+US30 -0.01 (221) | gap-aligned +0.20 (225) / against +0.17 (135) | NAS aligned +0.53 ( 78) / against +0.47 ( 61)
+   2019: NAS +0.44 (131) | SPX+US30 +0.06 (251) | gap-aligned +0.13 (232) / against +0.29 (150) | NAS aligned +0.50 ( 86) / against +0.32 ( 45)
+   2020: NAS -0.12 (143) | SPX+US30 -0.38 (221) | gap-aligned -0.25 (193) / against -0.32 (171) | NAS aligned -0.20 ( 76) / against -0.03 ( 67)
+   2021: NAS +0.50 (160) | SPX+US30 +0.24 (282) | gap-aligned +0.61 (257) / against -0.06 (185) | NAS aligned +0.83 ( 89) / against +0.09 ( 71)
+   2022: NAS +0.29 (139) | SPX+US30 +0.07 (228) | gap-aligned +0.27 (216) / against -0.02 (151) | NAS aligned +0.56 ( 73) / against -0.01 ( 66)
+   2023: NAS +0.15 (132) | SPX+US30 -0.04 (224) | gap-aligned +0.03 (216) / against +0.02 (140) | NAS aligned +0.16 ( 86) / against +0.12 ( 46)
+   2024: NAS +0.25 (119) | SPX+US30 -0.04 (227) | gap-aligned +0.31 (215) / against -0.36 (131) | NAS aligned +0.78 ( 71) / against -0.53 ( 48)
+   2025: NAS +0.39 (138) | SPX+US30 +0.07 (263) | gap-aligned +0.26 (237) / against +0.07 (164) | NAS aligned +0.24 ( 88) / against +0.65 ( 50)
+   2026: NAS +0.78 (108) | SPX+US30 +0.33 (217) | gap-aligned +0.49 (177) / against +0.47 (148) | NAS aligned +1.17 ( 55) / against +0.37 ( 53)
+   NAS100 discovery: gap-aligned n  419 net +0.271 (se 0.132) | against n  306 net +0.143 (se 0.153)
+   NAS100 holdout  : gap-aligned n  380 net +0.564 (se 0.140) | against n  272 net +0.047 (se 0.150)
+   NAS100 fresh    : gap-aligned n   82 net +0.677 (se 0.392) | against n   62 net +0.404 (se 0.390)
+   NAS100: 1523 trades, win rate 27%, mean +0.304, best 5% of trades earn 156% of the total R, mean without them -0.179
+   SPX500 + US30: 2606 trades, win rate 24%, mean +0.016, best 5% of trades earn 2325% of the total R, mean without them -0.373
+
+SUMMARY: Part 2 agreement no; Part 3 gap aligned no, big gap no (Part 1 and Part 4 verdicts above).

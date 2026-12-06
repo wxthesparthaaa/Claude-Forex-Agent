@@ -1,0 +1,110 @@
+engine v2; same-candle pessimistic
+self-test 1 passed: all 7 pattern detectors fire on a hand-built example, and only in the right direction (mirror gives the bearish form)
+instruments: ['SPX500_USD', 'NAS100_USD', 'US30_USD']
+self-test 3 passed: random walk at zero spread, 12 cells with >= 60 trades: mean of cell means +0.0570, largest |t| 1.23; a peeking rule gives +0.44 R
+self-test 2 passed: the RSI-70/30 first-30-minute trigger through this simulator reproduces research_rsi_open_improve.simulate exactly ([1214, 1523, 1392] trades)
+
+######## FAMILY A: 7 patterns x 4 oscillators x 2 modes (K = 56 of 63; alpha 0.00079); signal bar in the first 30 minutes of the US session, SPX500 + NAS100 + US30 ########
+  A MOM ENG+RSI                      n  1909 ( 3.4/wk) | HOLD n  838 net +0.071 (p 0.198) gross +0.126 (p 0.074) | disc gross +0.086 | fresh n 236 net +0.232 | 
+  A MOM ENG+STOCH                    n  1317 ( 2.3/wk) | HOLD n  596 net +0.076 (p 0.193) gross +0.140 (p 0.068) | disc gross +0.211 | fresh n 150 net +0.063 | 
+  A MOM ENG+MFI                      n  2138 ( 3.8/wk) | HOLD n  930 net +0.059 (p 0.217) gross +0.120 (p 0.064) | disc gross +0.127 | fresh n 251 net +0.245 | 
+  A MOM ENG+CCI                      n  2496 ( 4.4/wk) | HOLD n 1112 net +0.005 (p 0.470) gross +0.057 (p 0.210) | disc gross +0.075 | fresh n 298 net +0.187 | 
+  A MOM HAM+RSI                      n  1799 ( 3.2/wk) | HOLD n  806 net +0.159 (p 0.036) gross +0.201 (p 0.012) | disc gross +0.158 | fresh n 217 net +0.113 | 
+  A MOM HAM+STOCH                    n  2131 ( 3.7/wk) | HOLD n  952 net +0.018 (p 0.397) gross +0.072 (p 0.162) | disc gross +0.020 | fresh n 253 net +0.080 | 
+  A MOM HAM+MFI                      n  1871 ( 3.3/wk) | HOLD n  818 net +0.062 (p 0.206) gross +0.118 (p 0.065) | disc gross +0.067 | fresh n 216 net +0.021 | 
+  A MOM HAM+CCI                      n  2307 ( 4.1/wk) | HOLD n 1044 net +0.083 (p 0.122) gross +0.137 (p 0.032) | disc gross +0.012 | fresh n 278 net +0.059 | 
+  A MOM PIE+RSI                      n   254 ( 0.4/wk) | HOLD n  124 net -0.068 (p 0.633) gross -0.014 (p 0.527) | disc gross +0.159 | fresh n  27 net -0.166 | 
+  A MOM PIE+STOCH                    n   219 ( 0.4/wk) | HOLD n   98 net +0.297 (p 0.128) gross +0.369 (p 0.086) | disc gross +0.185 | fresh n  32 net -0.271 | 
+  A MOM PIE+MFI                      n   450 ( 0.8/wk) | HOLD n  206 net +0.033 (p 0.406) gross +0.091 (p 0.258) | disc gross +0.365 | fresh n  53 net +0.229 | 
+  A MOM PIE+CCI                      n   407 ( 0.7/wk) | HOLD n  193 net +0.075 (p 0.316) gross +0.127 (p 0.214) | disc gross +0.334 | fresh n  54 net -0.079 | 
+  A MOM MST+RSI                      n   184 ( 0.3/wk) | HOLD n   80 net +0.120 (p 0.282) gross +0.142 (p 0.250) | disc gross +0.109 | fresh n  23 net -0.848 | 
+  A MOM MST+STOCH                    n    45 ( 0.1/wk) | HOLD n   24 net +0.396 (p 0.124) gross +0.443 (p 0.102) | disc gross +0.456 | fresh n   3 net -1.000 | 
+  A MOM MST+MFI                      n   177 ( 0.3/wk) | HOLD n   86 net +0.070 (p 0.359) gross +0.101 (p 0.303) | disc gross +0.285 | fresh n  14 net -0.543 | 
+  A MOM MST+CCI                      n   257 ( 0.5/wk) | HOLD n  115 net +0.069 (p 0.347) gross +0.092 (p 0.302) | disc gross +0.061 | fresh n  30 net -0.638 | 
+  A MOM MEE+RSI                      trades     3 -> too few
+  A MOM MEE+STOCH                    trades     2 -> too few
+  A MOM MEE+MFI                      trades     1 -> too few
+  A MOM MEE+CCI                      trades     1 -> too few
+  A MOM HAR+RSI                      n   281 ( 0.5/wk) | HOLD n  128 net -0.076 (p 0.681) gross -0.008 (p 0.519) | disc gross +0.274 | fresh n  17 net +0.333 | 
+  A MOM HAR+STOCH                    n   268 ( 0.5/wk) | HOLD n  116 net -0.133 (p 0.801) gross +0.061 (p 0.375) | disc gross +0.194 | fresh n  25 net +0.456 | 
+  A MOM HAR+MFI                      n   462 ( 0.8/wk) | HOLD n  206 net -0.020 (p 0.560) gross +0.113 (p 0.222) | disc gross +0.114 | fresh n  34 net +0.303 | 
+  A MOM HAR+CCI                      n   477 ( 0.8/wk) | HOLD n  207 net -0.109 (p 0.801) gross +0.015 (p 0.460) | disc gross +0.296 | fresh n  46 net +0.576 | 
+  A MOM SOL+RSI                      n   903 ( 1.6/wk) | HOLD n  437 net +0.273 (p 0.024) gross +0.298 (p 0.016) | disc gross +0.101 | fresh n 123 net +0.223 | 
+  A MOM SOL+STOCH                    n   948 ( 1.7/wk) | HOLD n  461 net +0.245 (p 0.028) gross +0.274 (p 0.017) | disc gross +0.096 | fresh n 132 net +0.284 | 
+  A MOM SOL+MFI                      n   877 ( 1.5/wk) | HOLD n  416 net +0.225 (p 0.053) gross +0.269 (p 0.028) | disc gross +0.188 | fresh n 119 net +0.376 | 
+  A MOM SOL+CCI                      n  1062 ( 1.9/wk) | HOLD n  515 net +0.247 (p 0.021) gross +0.276 (p 0.012) | disc gross +0.151 | fresh n 149 net +0.253 | 
+  A REV ENG+RSI                      n   504 ( 0.9/wk) | HOLD n  236 net -0.084 (p 0.846) gross -0.058 (p 0.755) | disc gross +0.122 | fresh n  40 net -0.125 | 
+  A REV ENG+STOCH                    n  1041 ( 1.8/wk) | HOLD n  487 net -0.066 (p 0.899) gross -0.026 (p 0.691) | disc gross +0.069 | fresh n 112 net +0.065 | 
+  A REV ENG+MFI                      n  1225 ( 2.2/wk) | HOLD n  554 net -0.053 (p 0.873) gross -0.013 (p 0.606) | disc gross +0.065 | fresh n 131 net -0.108 | 
+  A REV ENG+CCI                      n  1481 ( 2.6/wk) | HOLD n  661 net -0.042 (p 0.832) gross -0.006 (p 0.549) | disc gross +0.051 | fresh n 172 net -0.088 | 
+  A REV HAM+RSI                      n  1992 ( 3.5/wk) | HOLD n  809 net -0.087 (p 0.960) gross -0.039 (p 0.783) | disc gross -0.002 | fresh n 179 net -0.134 | 
+  A REV HAM+STOCH                    n  1885 ( 3.3/wk) | HOLD n  757 net -0.111 (p 0.987) gross -0.061 (p 0.883) | disc gross +0.001 | fresh n 168 net -0.065 | 
+  A REV HAM+MFI                      n  3094 ( 5.4/wk) | HOLD n 1259 net -0.114 (p 1.000) gross -0.064 (p 0.966) | disc gross -0.029 | fresh n 298 net -0.073 | 
+  A REV HAM+CCI                      n  3378 ( 5.9/wk) | HOLD n 1362 net -0.074 (p 0.985) gross -0.026 (p 0.767) | disc gross -0.007 | fresh n 344 net -0.050 | 
+  A REV PIE+RSI                      n   492 ( 0.9/wk) | HOLD n  208 net +0.081 (p 0.193) gross +0.166 (p 0.041) | disc gross -0.035 | fresh n  53 net -0.070 | 
+  A REV PIE+STOCH                    n   720 ( 1.3/wk) | HOLD n  319 net +0.050 (p 0.251) gross +0.113 (p 0.066) | disc gross -0.071 | fresh n  78 net -0.032 | 
+  A REV PIE+MFI                      n   771 ( 1.4/wk) | HOLD n  336 net +0.028 (p 0.333) gross +0.078 (p 0.121) | disc gross -0.035 | fresh n  89 net -0.053 | 
+  A REV PIE+CCI                      n  1135 ( 2.0/wk) | HOLD n  507 net +0.048 (p 0.181) gross +0.103 (p 0.027) | disc gross -0.048 | fresh n 127 net -0.025 | 
+  A REV MST+RSI                      n   102 ( 0.2/wk) | HOLD n   50 net -0.256 (p 0.916) gross -0.241 (p 0.898) | disc gross +0.119 | fresh n   6 net -0.114 | 
+  A REV MST+STOCH                    n   230 ( 0.4/wk) | HOLD n  120 net -0.124 (p 0.904) gross -0.077 (p 0.783) | disc gross +0.069 | fresh n  16 net +0.344 | 
+  A REV MST+MFI                      n   234 ( 0.4/wk) | HOLD n  121 net -0.150 (p 0.934) gross -0.127 (p 0.894) | disc gross +0.030 | fresh n  15 net +0.277 | 
+  A REV MST+CCI                      n   252 ( 0.5/wk) | HOLD n  126 net -0.150 (p 0.934) gross -0.111 (p 0.861) | disc gross -0.015 | fresh n  15 net +0.148 | 
+  A REV MEE+RSI                      trades     4 -> too few
+  A REV MEE+STOCH                    trades     5 -> too few
+  A REV MEE+MFI                      trades     7 -> too few
+  A REV MEE+CCI                      trades     6 -> too few
+  A REV HAR+RSI                      n  1159 ( 2.0/wk) | HOLD n  520 net -0.073 (p 0.888) gross -0.046 (p 0.776) | disc gross +0.059 | fresh n 154 net -0.001 | 
+  A REV HAR+STOCH                    n  1368 ( 2.4/wk) | HOLD n  609 net -0.069 (p 0.907) gross -0.039 (p 0.769) | disc gross +0.047 | fresh n 166 net +0.069 | 
+  A REV HAR+MFI                      n  1546 ( 2.7/wk) | HOLD n  689 net -0.056 (p 0.874) gross -0.023 (p 0.676) | disc gross +0.060 | fresh n 190 net -0.039 | 
+  A REV HAR+CCI                      n  1993 ( 3.5/wk) | HOLD n  891 net -0.068 (p 0.947) gross -0.032 (p 0.776) | disc gross +0.038 | fresh n 248 net -0.012 | 
+  A REV SOL+RSI                      trades     7 -> too few
+  A REV SOL+STOCH                    trades     0 -> too few
+  A REV SOL+MFI                      n    58 ( 0.1/wk) | HOLD n   34 net -0.143 (p 0.852) gross -0.115 (p 0.796) | disc gross -0.217 | fresh n   3 net -0.610 | 
+  A REV SOL+CCI                      n    20 ( 0.0/wk) | HOLD n    7 net -0.321 (p 0.769) gross +0.106 (p 0.418) | disc gross +0.023 | fresh n   2 net +nan | 
+
+######## FAMILY B: the RSI 70/30 first-30-minute trigger (live BASE-70, MOM exit) taken only with a pattern on the signal bar (K = 7) ########
+  B control: RSI trigger, any bar    n  4129 ( 7.3/wk) | HOLD n 1799 net +0.181 (p 0.004) gross +0.230 (p 0.001) | disc gross +0.195 | fresh n 438 net +0.315 | TRIAL-BAR
+  B RSI70 + ENG                      n   466 ( 0.8/wk) | HOLD n  213 net +0.164 (p 0.143) gross +0.276 (p 0.051) | disc gross +0.086 | fresh n  56 net +0.468 | 
+  B RSI70 + HAM                      n    69 ( 0.1/wk) | HOLD n   36 net +0.025 (p 0.471) gross +0.043 (p 0.450) | disc gross +0.569 | fresh n   5 net -1.000 | 
+  B RSI70 + PIE                      n    28 ( 0.1/wk) | HOLD n   13 net +1.609 (p 0.027) gross +1.627 (p 0.026) | disc gross -0.107 | fresh n   3 net -0.840 | 
+  B RSI70 + MST                      n    53 ( 0.1/wk) | HOLD n   25 net -0.415 (p 0.969) gross -0.394 (p 0.958) | disc gross +0.739 | fresh n   3 net -1.000 | 
+  B RSI70 + MEE                      trades     0 -> too few
+  B RSI70 + HAR                      trades    10 -> too few
+  B RSI70 + SOL                      n   245 ( 0.4/wk) | HOLD n  111 net +0.196 (p 0.223) gross +0.221 (p 0.196) | disc gross +0.181 | fresh n  33 net +0.873 | 
+
+######## CONTROLS (descriptive, no verdict): oscillator zone alone, pattern alone ########
+  ctl MOM zone RSI alone             n 10733 (18.8/wk) | HOLD n 4493 net +0.064 (p 0.078) gross +0.116 (p 0.006) | disc gross +0.179 | fresh n 1149 net +0.145 | 
+  ctl MOM zone STOCH alone           n 11543 (20.3/wk) | HOLD n 4897 net +0.045 (p 0.131) gross +0.092 (p 0.013) | disc gross +0.109 | fresh n 1260 net +0.097 | 
+  ctl MOM zone MFI alone             n 13806 (24.2/wk) | HOLD n 5793 net +0.033 (p 0.176) gross +0.085 (p 0.011) | disc gross +0.119 | fresh n 1394 net +0.155 | 
+  ctl MOM zone CCI alone             n 15322 (26.9/wk) | HOLD n 6442 net +0.027 (p 0.226) gross +0.076 (p 0.018) | disc gross +0.132 | fresh n 1662 net +0.111 | 
+  ctl MOM pattern ENG alone          n  4780 ( 8.4/wk) | HOLD n 2135 net -0.007 (p 0.562) gross +0.043 (p 0.171) | disc gross +0.088 | fresh n 560 net +0.126 | 
+  ctl MOM pattern HAM alone          n  6263 (11.0/wk) | HOLD n 2633 net -0.004 (p 0.542) gross +0.049 (p 0.097) | disc gross +0.015 | fresh n 699 net -0.040 | 
+  ctl MOM pattern PIE alone          n  1804 ( 3.2/wk) | HOLD n  808 net -0.031 (p 0.722) gross +0.020 (p 0.354) | disc gross +0.113 | fresh n 220 net -0.063 | 
+  ctl MOM pattern MST alone          n   667 ( 1.2/wk) | HOLD n  321 net +0.025 (p 0.387) gross +0.062 (p 0.241) | disc gross +0.073 | fresh n  59 net -0.165 | 
+  ctl MOM pattern MEE alone          trades     9 -> too few
+  ctl MOM pattern HAR alone          n  2838 ( 5.0/wk) | HOLD n 1288 net -0.084 (p 0.991) gross -0.023 (p 0.736) | disc gross +0.081 | fresh n 333 net +0.028 | 
+  ctl MOM pattern SOL alone          n  1191 ( 2.1/wk) | HOLD n  571 net +0.226 (p 0.021) gross +0.256 (p 0.011) | disc gross +0.151 | fresh n 162 net +0.237 | 
+  ctl REV zone RSI alone             n 15162 (26.6/wk) | HOLD n 6246 net -0.059 (p 0.995) gross -0.021 (p 0.817) | disc gross -0.003 | fresh n 1604 net -0.067 | 
+  ctl REV zone STOCH alone           n 14711 (25.8/wk) | HOLD n 6151 net -0.047 (p 0.986) gross -0.004 (p 0.570) | disc gross -0.006 | fresh n 1568 net -0.027 | 
+  ctl REV zone MFI alone             n 18282 (32.1/wk) | HOLD n 7465 net -0.060 (p 0.999) gross -0.017 (p 0.816) | disc gross -0.002 | fresh n 1856 net -0.085 | 
+  ctl REV zone CCI alone             n 19932 (35.0/wk) | HOLD n 8221 net -0.052 (p 0.998) gross -0.009 (p 0.681) | disc gross +0.001 | fresh n 2130 net -0.046 | 
+  ctl REV pattern ENG alone          n  5085 ( 8.9/wk) | HOLD n 2274 net -0.031 (p 0.942) gross +0.014 (p 0.236) | disc gross +0.020 | fresh n 597 net -0.010 | 
+  ctl REV pattern HAM alone          n  6494 (11.4/wk) | HOLD n 2747 net -0.037 (p 0.965) gross +0.008 (p 0.346) | disc gross -0.004 | fresh n 731 net -0.094 | 
+  ctl REV pattern PIE alone          n  1819 ( 3.2/wk) | HOLD n  817 net -0.008 (p 0.587) gross +0.045 (p 0.115) | disc gross -0.022 | fresh n 224 net -0.049 | 
+  ctl REV pattern MST alone          n   673 ( 1.2/wk) | HOLD n  326 net -0.090 (p 0.961) gross -0.044 (p 0.805) | disc gross +0.079 | fresh n  58 net +0.128 | 
+  ctl REV pattern MEE alone          trades     9 -> too few
+  ctl REV pattern HAR alone          n  2855 ( 5.0/wk) | HOLD n 1291 net -0.058 (p 0.966) gross -0.013 (p 0.650) | disc gross +0.038 | fresh n 333 net +0.029 | 
+  ctl REV pattern SOL alone          n  1218 ( 2.1/wk) | HOLD n  584 net -0.052 (p 0.939) gross -0.002 (p 0.522) | disc gross +0.005 | fresh n 164 net -0.030 | 
+
+######## SUMMARY ########
+  family A: 46 cells with trades; holdout net > 0 with p < 0.05: 4 (chance expectation about 2.3); holdout gross > 0 with p < 0.05: 8; GROSS EDGE (strict): 0; trial bar: 0; SHIP: 0
+  family B: 5 cells with trades; holdout net > 0 with p < 0.05: 1 (chance expectation about 0.2); holdout gross > 0 with p < 0.05: 1; GROSS EDGE (strict): 0; trial bar: 0; SHIP: 0
+  family A: mean of the cells' holdout net +0.007, gross +0.067; cells with positive holdout net 23 of 46, positive gross 27 of 46
+  five best cells by holdout net t (selection-biased; judge against alpha, not 0.05):
+     A MOM SOL+CCI                      holdout net +0.247 (t +2.03, p 0.0212) n 515 gross +0.276 (1.9/wk)
+     A MOM SOL+RSI                      holdout net +0.273 (t +1.98, p 0.0241) n 437 gross +0.298 (1.6/wk)
+     B RSI70 + PIE                      holdout net +1.609 (t +1.93, p 0.0271) n 13 gross +1.627 (0.1/wk)
+     A MOM SOL+STOCH                    holdout net +0.245 (t +1.91, p 0.0284) n 461 gross +0.274 (1.7/wk)
+     A MOM HAM+RSI                      holdout net +0.159 (t +1.80, p 0.0358) n 806 gross +0.201 (3.2/wk)
+
+VERDICT: no cell reaches the gross-edge bar: all 63 cells RULED OUT.
