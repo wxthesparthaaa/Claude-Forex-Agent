@@ -169,6 +169,7 @@ def format_scan_digest_message(scan_count: int, instruments: list, window_start_
         ]
         if rsi_stats.get("stop_rule"):
             lines.append(f"  ⛔ {rsi_stats['stop_rule']}: switch it off and review")
+        lines.extend(rsi_stats.get("tracking") or [])
         base += "\n\n🧪 <b>RSI Breakout (forward test, US indices)</b>\n" + "\n".join(lines)
 
     return base

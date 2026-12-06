@@ -401,6 +401,26 @@ def _open_position(client, instrument: str, signal: dict, risk_config: RiskConfi
     return True
 
 
+def gap_tag(client, instrument: str, signal: dict, now: datetime) -> dict:
+    """Forward-test TRACKING only (2026-12-06): the overnight gap (today's 09:30 New York open minus the previous cash session's last close, mid prices) and whether it is aligned with the trade
+    (long: gap >= 0, short: gap <= 0), plus whether the signal bar is inside the first 30 minutes (the window the research covered). Called after the order has been placed; any failure gives None
+    values and never raises, so it cannot change a trade. Used by rsi_forward_tracking."""
+    out = {"gap": None, "gap_aligned": None, "open_window": None}
+    try:
+        start = datetime.strptime(signal["bar"], "%Y-%m-%dT%H:%M").replace(tzinfo=timezone.utc)
+        out["open_window"] = SESSION_OPEN <= _hm(start.astimezone(NEW_YORK)) < (10, 0)
+    except Exception:
+        pass
+    try:
+        from rsi_open_addon import fetch_gap, gap_aligned
+        gap = fetch_gap(client, instrument, now)
+        out["gap"] = None if gap is None else round(gap, 4)
+        out["gap_aligned"] = gap_aligned(signal["direction"], gap)
+    except Exception as e:
+        print(f"WARNING: RSI Breakout could not read the overnight gap for {instrument} (tracking only): {e}", flush=True)
+    return out
+
+
 def _close(client, entry: dict, why: str) -> None:
     try:
         result = client.close_trade(entry["trade_id"])
@@ -513,7 +533,8 @@ def _check_unsafe(client, enabled, now) -> list:
             record_log(instrument, signal["bar"], "skipped" if final else "retry", {**detail, "reason": f"{type(e).__name__}: {e}"[:200]})
             log = load_log()
             continue
-        record_log(instrument, signal["bar"], "opened" if ok else "skipped", {**detail, **({} if ok else {"reason": diag.get("skip_reason", "unknown")})})
+        tag_extra = gap_tag(client, instrument, signal, now) if ok else {}      # AFTER the order: tracking only, can never delay or block an entry
+        record_log(instrument, signal["bar"], "opened" if ok else "skipped", {**detail, **tag_extra, **({} if ok else {"reason": diag.get("skip_reason", "unknown")})})
         log = load_log()
         if ok:
             opened.append(instrument)
@@ -553,7 +574,14 @@ def rsi_breakout_stats(entries: list = None, now: datetime = None) -> dict:
         stop_rule = f"STOP RULE HIT: mean R {mean_r:+.2f} after {len(rs)} trades (limit {STOP_MEAN_R:+.2f})"
     elif recent_mean is not None and recent_mean < RECENT_STOP_R:
         stop_rule = f"STOP RULE HIT: mean R {recent_mean:+.2f} over the last {RECENT_N} trades (limit {RECENT_STOP_R:+.2f})"
+    tracking = []
+    try:                                                    # 2026-12-06 forward-test tracking (NAS100 vs the others, gap-aligned vs not); display only
+        from rsi_forward_tracking import tracking_lines
+        from rsi_open_addon import load_log as load_open_log
+        tracking = tracking_lines(entries, {RSI_BREAKOUT_TAG: load_log(), "RSI_OPEN": load_open_log()})
+    except Exception as e:
+        print(f"WARNING: RSI forward-test tracking lines failed (display only): {e}", flush=True)
     return {"closed": len(closed), "wins": wins, "losses": losses, "pnl": sum(e["realized_pnl"] for e in closed), "mean_r": mean_r,
             "currency": next((e.get("account_currency") for e in mine if e.get("account_currency")), ""),
             "open": sum(1 for e in mine if e.get("status") == "OPEN"), "opened_today": sum(1 for e in mine if str(e.get("opened_at", ""))[:10] == today),
-            "stop_rule": stop_rule}
+            "stop_rule": stop_rule, "tracking": tracking}
