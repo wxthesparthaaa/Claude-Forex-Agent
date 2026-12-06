@@ -32,7 +32,9 @@ profitable = holdout net > 0 with p < alpha, > 0 at +20% and delay, fresh > 0). 
 Practice-trial bar (routine Step 3b) also printed: holdout net > 0 with >= 300 trades, fresh > 0, +20% > 0, delay > 0, >= ~5 trades/week.
 RANDOM-WALK BENCHMARK (engine v2): 20 seeds from bench_seeds((71, 72, 73)); per bar 4 log sub-steps of sd sig/2 and mean null_log_mean(sig, 4) with
 sig = the instrument's M15 mid log-return sd, real timestamps and real per-bar spreads, open included in the high / low (with_open_extrema).
-SELF-TESTS (abort on failure): benchmark gross within 3.5 se of 0; a peeking rule (direction = sign of the hold's own mid move) > +0.3 R.
+SELF-TESTS (abort on failure): random-walk gross WITH THE STOP DISABLED within 3.5 se of 0 (SELF-TEST FIX, made after the first run aborted
+and before any real-data result was computed: with the stop, the 4-sub-step synthetic path overshoots the stop level while the fill is booked at the
+level, so the benchmark is +0.05 R by construction; that positive benchmark is kept unchanged for the gate, which makes the gate stricter); a peeking rule (direction = sign of the hold's own mid move) > +0.3 R.
 EXPECTED TRADES PER WEEK (stated before the run): 7 auctions x 5 days x ~0.6 (share |z| >= 0.5) -> about 20 a week.
 Usage: python3 scripts/research_metal_fix_2026_12_07.py /tmp/research/m15
 """
@@ -115,7 +117,7 @@ def priced(D, mult):
     return r
 
 
-def trades(inst, D, rows, z, atr, sign, off, hold, mult=1.0, delay=0, peek=False):
+def trades(inst, D, rows, z, atr, sign, off, hold, mult=1.0, delay=0, peek=False, nostop=False):
     r = priced(D, mult)
     t = D["t"]
     mo = (D["bid_o"] + D["ask_o"]) / 2
@@ -134,7 +136,7 @@ def trades(inst, D, rows, z, atr, sign, off, hold, mult=1.0, delay=0, peek=False
         risk = STOP_ATR * atr[ei]
         level = fill - d * risk
         px, how = None, "time"
-        for q in range(ei, xi):
+        for q in (range(ei, xi) if not nostop else ()):
             if (d == 1 and r["bid_l"][q] <= level) or (d == -1 and r["ask_h"][q] >= level):
                 px, how = ENG.stop_px(d, level, r, q), "stop"
                 break
@@ -190,10 +192,11 @@ def main(d):
             wa = {i: atr_series(W[i]) for i in W}
             means.append(E.stats(run_variant(W, sched, wz, wa, sign, off, hold, mult=0.0))[0])
         bm, bse = statistics.fmean(means), statistics.stdev(means) / math.sqrt(len(means))
-        one = E.stats(run_variant({i: random_walk(D, seeds[0] * 10 + j) for j, (i, D) in enumerate(data.items())}, sched,
-                                  {i: signals(random_walk(D, seeds[0] * 10 + j), sched[i]) for j, (i, D) in enumerate(data.items())},
-                                  {i: atr_series(random_walk(D, seeds[0] * 10 + j)) for j, (i, D) in enumerate(data.items())}, sign, off, hold, mult=0.0))
-        print(f"  benchmark {v}: random-walk gross {bm:+.4f} (se of {len(seeds)}-seed mean {bse:.4f}); one seed {one[0]:+.4f} (se {one[1]:.4f}, n {one[2]})", flush=True)
+        W0 = {i: random_walk(D, seeds[0] * 10 + j) for j, (i, D) in enumerate(data.items())}
+        one = E.stats(run_variant(W0, sched, {i: signals(W0[i], sched[i]) for i in W0}, {i: atr_series(W0[i]) for i in W0}, sign, off, hold,
+                                  mult=0.0, nostop=True))
+        print(f"  benchmark {v}: random-walk gross {bm:+.4f} (se of {len(seeds)}-seed mean {bse:.4f}); look-ahead self-test, one seed WITHOUT the stop "
+              f"{one[0]:+.4f} (se {one[1]:.4f}, n {one[2]})", flush=True)
         assert abs(one[0]) < 3.5 * one[1], f"look-ahead suspected in {v}"
         bench[v] = (bm, bse)
     pk = E.stats(run_variant(data, sched, zs, atrs, -1, 0, 4, mult=0.0, peek=True))[0]
