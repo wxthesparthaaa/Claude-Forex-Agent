@@ -53,6 +53,7 @@
   "rsi_breakout_enabled": true,
   "rsi_open_enabled": true,
   "rsi_open_gap_filter_enabled": false,
+  "noise_momentum_enabled": true,
   "vwap_scalp_max_trades_per_day": 50,
   "vwap_scalp_max_trades_per_day_min": 5,
   "vwap_scalp_max_trades_per_day_max": 50,
@@ -62,5 +63,5 @@
   "vwap_scalp_global_cooldown_minutes_min": 20,
   "vwap_scalp_global_cooldown_minutes_max": 120,
   "vwap_scalp_global_cooldown_minutes_step": 20,
-  "last_process_heartbeat_at": "2026-12-07T15:56:51.959957+00:00"
+  "last_process_heartbeat_at": "2026-12-07T16:00:30.765864+00:00"
 }
