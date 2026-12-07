@@ -1,0 +1,93 @@
+self-test 1 passed: bands, VWAP and 1450 trades identical on cut data (no look-ahead)
+self-test 2 passed: surrogate gross +0.99 bp/day (se 0.86)
+self-test 3 passed: peeking rule +50.9 bp/day
+   done SPX500_USD
+   done NAS100_USD
+   done US30_USD
+
+######## SPX500_USD ########  (bp of notional per day; Sharpe is annualised)
+   period       days | FINAL gross   null    edge      p    | FINAL net   t    Sharpe | +20% spread  1 bar late | vol-sized net Sharpe | BASE gross  BASE net
+   ALL          2791 |      +2.20   +0.23   +1.97   0.0064 |    +1.01  +1.30  +0.39 |     +0.77      +0.56   |          +0.40       |    +1.57    +0.74
+   P1 2016-20   1262 |      +1.83   +0.28   +1.54   0.1013 |    +0.05  +0.04  +0.02 |     -0.31      -0.17   |          -0.05       |    +0.98    -0.25
+   P2 2021-24   1032 |      +3.26   +0.26   +3.00   0.0093 |    +2.50  +2.00  +0.99 |     +2.35      +1.89   |          +1.29       |    +1.76    +1.22
+   OOS 2025-26   497 |      +0.95   +0.05   +0.90   0.3144 |    +0.36  +0.20  +0.14 |     +0.24      -0.33   |          -0.23       |    +2.67    +2.26
+   VERDICT SPX500_USD: GROSS EDGE YES | CANDIDATE FOR A FORWARD TEST NO
+   net by year (% of notional): 2016 -10.7  2017 -6.3  2018 +19.1  2019 -4.1  2020 +2.7  2021 +8.3  2022 +7.4  2023 +7.2  2024 +2.8  2025 +1.0  2026 +0.8
+   trades 2415 (0.87 a day, 4.3 a week), win 36%, mean +1.2 bp a trade; long +1.6 bp (n 1244), short +0.7 bp (n 1171)
+
+######## NAS100_USD ########  (bp of notional per day; Sharpe is annualised)
+   period       days | FINAL gross   null    edge      p    | FINAL net   t    Sharpe | +20% spread  1 bar late | vol-sized net Sharpe | BASE gross  BASE net
+   ALL          2801 |      +4.11   +0.18   +3.92   0.0001 |    +3.46  +3.38  +1.02 |     +3.33      +2.66   |          +1.03       |    +4.48    +4.02
+   P1 2016-20   1272 |      +3.43   +0.14   +3.29   0.0157 |    +2.49  +1.66  +0.74 |     +2.30      +1.79   |          +0.82       |    +2.81    +2.15
+   P2 2021-24   1032 |      +5.08   +0.32   +4.76   0.0016 |    +4.68  +2.96  +1.46 |     +4.60      +3.53   |          +1.59       |    +6.63    +6.33
+   OOS 2025-26   497 |      +3.80   -0.00   +3.80   0.0928 |    +3.42  +1.23  +0.87 |     +3.35      +3.09   |          +0.61       |    +4.25    +3.97
+   VERDICT NAS100_USD: GROSS EDGE YES | CANDIDATE FOR A FORWARD TEST YES
+   net by year (% of notional): 2016 -2.5  2017 +3.0  2018 +32.3  2019 +1.1  2020 -2.1  2021 +7.2  2022 +15.3  2023 +13.4  2024 +12.3  2025 +9.6  2026 +7.5
+   trades 2361 (0.84 a day, 4.2 a week), win 39%, mean +4.1 bp a trade; long +4.8 bp (n 1229), short +3.3 bp (n 1132)
+
+######## US30_USD ########  (bp of notional per day; Sharpe is annualised)
+   period       days | FINAL gross   null    edge      p    | FINAL net   t    Sharpe | +20% spread  1 bar late | vol-sized net Sharpe | BASE gross  BASE net
+   ALL          2801 |      +0.81   -0.09   +0.90   0.1131 |    +0.09  +0.12  +0.04 |     -0.06      -0.64   |          +0.04       |    +0.23    -0.29
+   P1 2016-20   1272 |      +1.25   +0.37   +0.88   0.2304 |    +0.29  +0.25  +0.11 |     +0.10      -0.10   |          +0.15       |    +1.54    +0.88
+   P2 2021-24   1032 |      +0.22   -0.61   +0.83   0.2374 |    -0.26  -0.23  -0.11 |     -0.36      -1.11   |          +0.01       |    -2.02    -2.39
+   OOS 2025-26   497 |      +0.91   -0.18   +1.09   0.2559 |    +0.29  +0.18  +0.13 |     +0.17      -1.07   |          -0.17       |    +1.52    +1.06
+   VERDICT US30_USD: GROSS EDGE NO | CANDIDATE FOR A FORWARD TEST NO
+   net by year (% of notional): 2016 -4.6  2017 -2.2  2018 +10.5  2019 +2.0  2020 -1.9  2021 -0.9  2022 -1.4  2023 +1.3  2024 -1.7  2025 +2.3  2026 -0.9
+   trades 2440 (0.87 a day, 4.4 a week), win 35%, mean +0.1 bp a trade; long -0.1 bp (n 1239), short +0.3 bp (n 1201)
+
+######## PORTFOLIO ########  (bp of notional per day; Sharpe is annualised)
+   period       days | FINAL gross   null    edge      p    | FINAL net   t    Sharpe | +20% spread  1 bar late | vol-sized net Sharpe | BASE gross  BASE net
+   ALL          2791 |      +2.38   +0.11   +2.27   0.0011 |    +1.53  +2.07  +0.62 |     +1.36      +0.86   |          +0.59       |    +2.10    +1.49
+   P1 2016-20   1262 |      +2.19   +0.27   +1.92   0.0469 |    +0.95  +0.84  +0.37 |     +0.71      +0.51   |          +0.37       |    +1.80    +0.94
+   P2 2021-24   1032 |      +2.86   -0.01   +2.86   0.0059 |    +2.31  +2.05  +1.01 |     +2.20      +1.44   |          +1.14       |    +2.12    +1.72
+   OOS 2025-26   497 |      +1.88   -0.05   +1.93   0.1476 |    +1.36  +0.75  +0.53 |     +1.25      +0.56   |          +0.10       |    +2.81    +2.43
+   VERDICT PORTFOLIO: GROSS EDGE YES | CANDIDATE FOR A FORWARD TEST NO
+   net by year (% of notional): 2016 -5.9  2017 -1.8  2018 +20.6  2019 -0.3  2020 -0.5  2021 +4.9  2022 +7.1  2023 +7.3  2024 +4.5  2025 +4.3  2026 +2.5
+
+######## overlap with the live RSI Breakout (70/30, whole session), daily net ########
+   SPX500_USD: correlation of daily results +0.39; days both traded 1565, same sign on 71% of them
+   NAS100_USD: correlation of daily results +0.39; days both traded 1556, same sign on 70% of them
+   US30_USD: correlation of daily results +0.40; days both traded 1565, same sign on 70% of them
+C:\Users\tehwe\Downloads\Claude-Forex-Agent\scripts\research_noise_area_checks_2026_12_07.py:43: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+  date = datetime.utcfromtimestamp(key * 86400).date().isoformat()
+
+######## NAS100_USD ########
+1. independent implementation: 2361 vs 2361 trades; 2801 common days; days differing by more than 0.01 bp: 0; mean difference +0.0000 bp
+2. neighbouring settings, net bp per day:
+   PAPER (14 d, 30 min)               all +3.46 (t +3.38) | 2016-20 +2.49 (t +1.66) | 2021-24 +4.68 (t +2.96) | 2025-26 +3.42 (t +1.23) | Sharpe +1.02
+   lookback 7 days                    all +3.60 (t +3.43) | 2016-20 +3.18 (t +2.10) | 2021-24 +5.19 (t +3.10) | 2025-26 +1.37 (t +0.49) | Sharpe +1.03
+   lookback 10 days                   all +3.42 (t +3.32) | 2016-20 +2.50 (t +1.64) | 2021-24 +5.03 (t +3.12) | 2025-26 +2.45 (t +0.89) | Sharpe +0.99
+   lookback 20 days                   all +3.65 (t +3.53) | 2016-20 +2.90 (t +1.98) | 2021-24 +5.17 (t +3.16) | 2025-26 +2.39 (t +0.83) | Sharpe +1.06
+   lookback 30 days                   all +3.67 (t +3.54) | 2016-20 +3.52 (t +2.41) | 2021-24 +4.59 (t +2.79) | 2025-26 +2.14 (t +0.74) | Sharpe +1.06
+   decide every 15 minutes            all +2.60 (t +2.47) | 2016-20 +2.45 (t +1.61) | 2021-24 +3.70 (t +2.30) | 2025-26 +0.70 (t +0.23) | Sharpe +0.74
+   decide every 60 minutes            all +3.63 (t +3.71) | 2016-20 +2.37 (t +1.70) | 2021-24 +5.03 (t +3.19) | 2025-26 +3.96 (t +1.50) | Sharpe +1.11
+   no gap adjustment                  all +3.97 (t +3.20) | 2016-20 +2.53 (t +1.43) | 2021-24 +6.09 (t +2.98) | 2025-26 +3.29 (t +1.02) | Sharpe +0.96
+   no VWAP in entry/exit              all +3.32 (t +3.20) | 2016-20 +2.34 (t +1.54) | 2021-24 +4.51 (t +2.78) | 2025-26 +3.36 (t +1.21) | Sharpe +0.96
+3. concentration and risk (paper settings, net):
+   without the best  5 days: +2.59 bp/day (total +72.4% vs +97.0%)
+   without the best 10 days: +2.05 bp/day (total +57.2% vs +97.0%)
+   without the best 25 days: +0.80 bp/day (total +22.2% vs +97.0%)
+   without the best 50 days: -0.73 bp/day (total -20.1% vs +97.0%)
+   total +97.0% of notional over 2801 days; max drawdown 18.0%; longest time under water 474 trading days; worst day -5.52%, best day +9.18%
+   worst single trade -4.32%, 1st percentile -1.17%, median -6.7 bp, 99th percentile +2.03%
+4. sample trades (last 6): 2026-11-20 short +343 bp; 2026-11-25 short +2 bp; 2026-12-01 long -64 bp; 2026-12-01 long +1 bp; 2026-12-03 long -14 bp; 2026-12-04 short -51 bp
+
+######## SPX500_USD ########
+1. independent implementation: 2415 vs 2415 trades; 2791 common days; days differing by more than 0.01 bp: 0; mean difference +0.0000 bp
+2. neighbouring settings, net bp per day:
+   PAPER (14 d, 30 min)               all +1.01 (t +1.30) | 2016-20 +0.05 (t +0.04) | 2021-24 +2.50 (t +2.00) | 2025-26 +0.36 (t +0.20) | Sharpe +0.39
+   lookback 7 days                    all +0.98 (t +1.25) | 2016-20 +0.03 (t +0.03) | 2021-24 +2.37 (t +1.86) | 2025-26 +0.48 (t +0.26) | Sharpe +0.37
+   lookback 10 days                   all +0.83 (t +1.09) | 2016-20 +0.10 (t +0.09) | 2021-24 +2.35 (t +1.90) | 2025-26 -0.48 (t -0.27) | Sharpe +0.33
+   lookback 20 days                   all +1.37 (t +1.68) | 2016-20 +0.51 (t +0.43) | 2021-24 +2.32 (t +1.88) | 2025-26 +1.59 (t +0.68) | Sharpe +0.50
+   lookback 30 days                   all +1.39 (t +1.67) | 2016-20 +0.60 (t +0.51) | 2021-24 +2.03 (t +1.59) | 2025-26 +2.05 (t +0.87) | Sharpe +0.50
+   decide every 15 minutes            all +0.55 (t +0.69) | 2016-20 -0.62 (t -0.52) | 2021-24 +2.75 (t +2.19) | 2025-26 -1.06 (t -0.58) | Sharpe +0.21
+   decide every 60 minutes            all +0.86 (t +1.16) | 2016-20 +0.31 (t +0.27) | 2021-24 +1.73 (t +1.46) | 2025-26 +0.44 (t +0.27) | Sharpe +0.35
+   no gap adjustment                  all +0.98 (t +1.00) | 2016-20 -0.96 (t -0.66) | 2021-24 +3.00 (t +1.96) | 2025-26 +1.74 (t +0.69) | Sharpe +0.30
+   no VWAP in entry/exit              all +0.91 (t +1.16) | 2016-20 -0.10 (t -0.08) | 2021-24 +2.41 (t +1.91) | 2025-26 +0.34 (t +0.19) | Sharpe +0.35
+3. concentration and risk (paper settings, net):
+   without the best  5 days: +0.43 bp/day (total +12.0% vs +28.2%)
+   without the best 10 days: -0.03 bp/day (total -0.7% vs +28.2%)
+   without the best 25 days: -1.08 bp/day (total -29.8% vs +28.2%)
+   without the best 50 days: -2.33 bp/day (total -63.8% vs +28.2%)
+   total +28.2% of notional over 2791 days; max drawdown 17.7%; longest time under water 740 trading days; worst day -2.45%, best day +3.62%
+   worst single trade -2.75%, 1st percentile -0.91%, median -6.5 bp, 99th percentile +1.87%

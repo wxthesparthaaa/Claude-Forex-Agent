@@ -29,7 +29,7 @@ def format_market_open_message(close_sgt) -> str:
 
 def format_scan_digest_message(scan_count: int, instruments: list, window_start_sgt=None,
                                 open_trades: list | None = None, risk_skips: list | None = None,
-                                vwap_buckets: list | None = None, rsi_stats: dict | None = None) -> str:
+                                vwap_buckets: list | None = None, rsi_stats: dict | None = None, noise_stats: dict | None = None) -> str:
     """The interval scanner is deliberately silent otherwise -- only an
     actual executed trade notifies -- so this periodic digest is the only
     proof-of-life during a stretch where nothing qualified. window_start_sgt:
@@ -171,6 +171,20 @@ def format_scan_digest_message(scan_count: int, instruments: list, window_start_
             lines.append(f"  ⛔ {rsi_stats['stop_rule']}: switch it off and review")
         lines.extend(rsi_stats.get("tracking") or [])
         base += "\n\n🧪 <b>RSI Breakout (forward test, US indices)</b>\n" + "\n".join(lines)
+
+    if noise_stats:
+        n = noise_stats["closed"]
+        decided = noise_stats["wins"] + noise_stats["losses"]
+        win = f", {100 * noise_stats['wins'] / decided:.0f}% win" if decided else ""
+        r = f", mean {noise_stats['mean_r']:+.2f} R, total {noise_stats['total_r']:+.1f} R" if noise_stats.get("mean_r") is not None else ""
+        lines = [
+            f"  Closed: {n} ({noise_stats['wins']}W/{noise_stats['losses']}L{win}), P&L {noise_stats['pnl']:+.2f} {noise_stats.get('currency', '')}{r}",
+            f"  Open now: {noise_stats['open']}, opened today (UTC): {noise_stats['opened_today']}",
+            f"  Trial: {min(n, 100)}/100 trades to the first check; the expected +0.05 R needs about 500-700 trades to confirm",
+        ]
+        if noise_stats.get("stop_rule"):
+            lines.append(f"  ⛔ {noise_stats['stop_rule']}: switch it off and review")
+        base += "\n\n🧭 <b>NAS100 Momentum (forward test)</b>\n" + "\n".join(lines)
 
     return base
 

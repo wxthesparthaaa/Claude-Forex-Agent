@@ -6,6 +6,7 @@ and the duplicate-position guard at the call site (see vwap_scalp_addon).
 """
 from __future__ import annotations
 
+import threading
 import time
 
 from oanda_client import OandaClient
@@ -16,6 +17,30 @@ from telegram_notifier import send_message
 def instrument_already_open(client: OandaClient, instrument: str) -> bool:
     open_trades = client.get_open_trades()
     return any(t["instrument"] == instrument for t in open_trades)
+
+
+# Several index strategies share instruments (NAS100) on an account that NETS positions: an order the other way would reduce or close another strategy's
+# trade instead of opening a new one. They run at the same second, so each holds this lock while it checks the open positions and places its order.
+INDEX_ORDER_LOCK = threading.Lock()
+
+
+def _signed_units(trade: dict) -> float:
+    try:
+        return float(trade.get("currentUnits", 0))
+    except (TypeError, ValueError):
+        return 0.0
+
+
+def opposite_position_open(client: OandaClient, instrument: str, direction: str) -> bool:
+    sign = 1 if direction == "LONG" else -1
+    return any(t["instrument"] == instrument and _signed_units(t) * sign < 0 for t in client.get_open_trades())
+
+
+def only_these_open(client: OandaClient, instrument: str, direction: str, trade_ids: set) -> bool:
+    """True when the instrument has open trades and every one of them is in trade_ids and in this direction."""
+    sign = 1 if direction == "LONG" else -1
+    here = [t for t in client.get_open_trades() if t["instrument"] == instrument]
+    return bool(here) and all(t.get("id") in trade_ids and _signed_units(t) * sign > 0 for t in here)
 
 
 def _verify_protective_orders_attached(client: OandaClient, trade_id: str, candidate: dict) -> None:

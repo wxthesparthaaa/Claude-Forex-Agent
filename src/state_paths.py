@@ -31,6 +31,7 @@ STATE_FILES = {
     "config/crypto_flow_log.json": os.path.join(STATE_DIR, "crypto_flow_log.json"),
     "config/rsi_breakout_log.json": os.path.join(STATE_DIR, "rsi_breakout_log.json"),
     "config/rsi_open_log.json": os.path.join(STATE_DIR, "rsi_open_log.json"),
+    "config/nas100_momentum_log.json": os.path.join(STATE_DIR, "nas100_momentum_log.json"),
     "config/headline_archive.json": os.path.join(STATE_DIR, "headline_archive.json"),
 }
 

@@ -243,10 +243,17 @@ def check_scan_digest(now: datetime = None, client: OandaClient = None) -> None:
                 rsi_stats = rsi_breakout_stats(now=now_utc)
         except Exception as e:
             print(f"WARNING: could not compute RSI Breakout stats for the scan digest: {e}", flush=True)
+        noise_stats = None
+        try:
+            if load_state().noise_momentum_enabled:
+                from nas100_momentum_addon import noise_momentum_stats
+                noise_stats = noise_momentum_stats(now=now_utc)
+        except Exception as e:
+            print(f"WARNING: could not compute NAS100 Momentum stats for the scan digest: {e}", flush=True)
         scan_count, instruments, window_start_sgt, risk_skips = send_args
         send_message(format_scan_digest_message(scan_count, instruments, window_start_sgt,
                                                   open_trades=open_trades, risk_skips=risk_skips,
-                                                  vwap_buckets=vwap_buckets, rsi_stats=rsi_stats))
+                                                  vwap_buckets=vwap_buckets, rsi_stats=rsi_stats, noise_stats=noise_stats))
 
 
 def run_nightly_review(client: OandaClient = None) -> list:

@@ -50,7 +50,7 @@ from position_sizing import resolve_conversion_rate
 from risk_engine import ProposedTrade, RiskViolation, risk_amount_for_trade, validate_trade
 from state_paths import STATE_DIR, atomic_write_json, load_json_resilient
 from telegram_notifier import send_message
-from trade_execution import place_and_record
+from trade_execution import INDEX_ORDER_LOCK, opposite_position_open, place_and_record
 from trade_journal import FAILED, JOURNAL_LOCK, SUCCESSFUL, load_journal, open_entries, save_journal
 
 import rsi_breakout_addon as rb
@@ -235,7 +235,11 @@ def _open_position(client, instrument: str, signal: dict, risk_config, account, 
         "experiment_tag": RSI_OPEN_TAG, "parent_trade_id": None, "entry_z": signal["rsi"],
     }
     try:
-        result = place_and_record(client, candidate, allow_duplicate=True)      # same-direction positions of other tests on the index are expected (see the module docstring)
+        with INDEX_ORDER_LOCK:
+            if opposite_position_open(client, instrument, direction):          # checked again here: another strategy may have just opened the other way
+                diag["skip_reason"] = "an open position in the opposite direction exists on this instrument"
+                return False
+            result = place_and_record(client, candidate, allow_duplicate=True)  # same-direction positions of other tests on the index are expected (see the module docstring)
     except Exception as e:
         raise TransientSkip(f"order request failed: {e}")
     if not result["success"]:

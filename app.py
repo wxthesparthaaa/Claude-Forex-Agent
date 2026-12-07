@@ -59,6 +59,7 @@ from crypto_flow_addon import check_crypto_flow, CRYPTO_FLOW_TAG
 from rsi_breakout_addon import (check_rsi_breakout, RSI_BREAKOUT_TAG, STATUS as RSI_BREAKOUT_STATUS, RISK_FRACTION as RSI_RISK_FRACTION,
                                 NEW_YORK, signal_window_ok)
 from rsi_open_addon import check_rsi_open, RSI_OPEN_TAG, STATUS as RSI_OPEN_STATUS
+from nas100_momentum_addon import check_nas100_momentum, NOISE_TAG, STATUS as NOISE_STATUS
 from risk_engine import risk_amount_for_trade
 from dashboard_state import tracked_equity
 from headline_archive import archive_headlines
@@ -78,6 +79,8 @@ app.secret_key = os.environ.get("FLASK_SECRET_KEY", "claude-forex-agent-local-de
 # dashboard) -- add one line here per notable change when it ships, and
 # a fuller problem/solution/date entry there.
 DEVELOPER_NOTES = [
+    ("2026-12-07", "New strategy, switched on: NAS100 Momentum, a small practice forward test of a published intraday rule. It checks every half hour in the US "
+                    "session and is out by the close. Expected edge is small, so judging it takes hundreds of trades."),
     ("2026-12-05", "New dashboard: capital, this week's gain and win rate at the top, a weekly gain chart, one switch per strategy with its own record, "
                     "and capital reset on its own. Fixed: the old Reset capital button also switched off autopilot, the strategies and half size mode."),
     ("2026-09-19", "Dashboard redesign: a status strip at the top (RUNNING / WAITING / PAUSED with the reason, "
@@ -479,6 +482,7 @@ DEVELOPER_NOTES = [
 STRATEGY_SWITCHES = [
     ("rsi_breakout_enabled", "RSI Breakout", RSI_BREAKOUT_TAG, "Follows 5-minute momentum: buys when RSI crosses above 70, sells below 30. SPX500, NAS100 and US30 during the US session.", True),
     ("rsi_open_enabled", "RSI Open", RSI_OPEN_TAG, "The same idea in the first 30 minutes of the US session only, with stricter lines (75 / 25). Often adds to a trade RSI Breakout already holds.", True),
+    ("noise_momentum_enabled", "NAS100 Momentum", NOISE_TAG, "Checks NAS100 every half hour from 10:00 New York: buys when price breaks above its usual range for that time of day, sells below it, and is out by the close. About 4 trades a week.", True),
     ("vwap_scalp_enabled", "VWAP Scalp", VWAP_SCALP_TAG, "Fades a stretched move from the session average. Did not pass the evidence bar.", False),
     ("crypto_flow_enabled", "Crypto Flow", CRYPTO_FLOW_TAG, "Small one-day crypto experiment, about 1-2 trades a week. Unproven.", False),
 ]
@@ -496,7 +500,7 @@ def _record(journal: list, tags) -> dict:
 
 
 def _strategy_cards(state, journal: list) -> list:
-    checks = {"rsi_breakout_enabled": RSI_BREAKOUT_STATUS, "rsi_open_enabled": RSI_OPEN_STATUS}
+    checks = {"rsi_breakout_enabled": RSI_BREAKOUT_STATUS, "rsi_open_enabled": RSI_OPEN_STATUS, "noise_momentum_enabled": NOISE_STATUS}
     return [{"field": field, "name": name, "rule": rule, "main": main, "enabled": bool(getattr(state, field)),
              "record": _record(journal, {tag}), "last_check": checks[field].lines() if field in checks else []}
             for field, name, tag, rule, main in STRATEGY_SWITCHES]
@@ -530,7 +534,7 @@ def _header_status(state, phase_state, reopen_delta, now=None) -> dict:
         return {"tone": "paused", "label": "All strategies off", "detail": "Switch a strategy on and save to start trading."}
     if reopen_delta is not None:
         return {"tone": "waiting", "label": "Market closed", "detail": f"Reopens in {format_duration(reopen_delta)}."}
-    only_us = all(n in ("RSI Breakout", "RSI Open") for n in on)
+    only_us = all(n in ("RSI Breakout", "RSI Open", "NAS100 Momentum") for n in on)
     if only_us and not signal_window_ok(now - timedelta(minutes=5)):
         return {"tone": "waiting", "label": "Waiting", "detail": f"US session: {_us_session_text(now)}, weekdays."}
     return {"tone": "running", "label": "Trading", "detail": f"{', '.join(on)} running."}
@@ -1050,7 +1054,7 @@ def settings():
 
 
 def catch_up_rsi_checks():
-    """One extra RSI Breakout + RSI Open check shortly after every boot (added 2026-12-02). Every jobs' first regular tick is a full 5 minutes after boot (see
+    """One extra RSI Breakout + RSI Open (+ NAS100 Momentum, 2026-12-07) check shortly after every boot (added 2026-12-02). Every jobs' first regular tick is a full 5 minutes after boot (see
     start_scheduler), and an RSI signal is only valid for 8 minutes after its bar closes, so a restart during the US open (27 Nov: the 09:30 NAS100 short) could
     silently drop a signal. State is re-pulled first so this process cannot act on a bar another instance (e.g. the one being replaced during a deploy) already
     handled; the add-ons' own once-per-bar log, the open-position check and the 8-minute freshness rule are unchanged, and both return at once when their toggle is off."""
@@ -1058,7 +1062,7 @@ def catch_up_rsi_checks():
         pull_state_from_github()
     except Exception as e:
         print(f"WARNING: catch-up: pull_state_from_github failed, continuing with local state: {e}", flush=True)
-    for name, fn in (("RSI Breakout", check_rsi_breakout), ("RSI Open", check_rsi_open)):
+    for name, fn in (("RSI Breakout", check_rsi_breakout), ("RSI Open", check_rsi_open), ("NAS100 Momentum", check_nas100_momentum)):
         try:
             fn()
         except Exception as e:
@@ -1117,6 +1121,8 @@ def start_scheduler():
     scheduler.add_job(check_rsi_breakout, rsi_bar_close_trigger(), misfire_grace_time=30, coalesce=True)
     # RSI Open (off by default): the same timing; does nothing (no API calls) outside 09:30-10:10 New York unless one of its positions is open, and returns at once when the toggle is off.
     scheduler.add_job(check_rsi_open, rsi_bar_close_trigger(), misfire_grace_time=30, coalesce=True)
+    # NAS100 Momentum (on by default, practice account only): decides at 10:00, 10:30 ... 15:30 New York and closes at 16:00; same bar-close timing.
+    scheduler.add_job(check_nas100_momentum, rsi_bar_close_trigger(), misfire_grace_time=30, coalesce=True)
     # One-off catch-up check 60 seconds after boot for the two RSI add-ons (see catch_up_rsi_checks); misfire_grace_time keeps it from being dropped if the scheduler is briefly busy.
     scheduler.add_job(catch_up_rsi_checks, DateTrigger(run_date=now + timedelta(seconds=60)), misfire_grace_time=180)
     # Headline archive (read-only research data, no trading effect): hourly, collects market headlines from Finnhub and public RSS feeds into config/headline_archive.json

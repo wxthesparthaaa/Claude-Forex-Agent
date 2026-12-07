@@ -76,9 +76,9 @@ def test_catch_up_pulls_state_then_runs_both_checks_and_survives_errors():
     calls = []
     with patch.object(app, "pull_state_from_github", side_effect=lambda: calls.append("pull")), \
          patch.object(app, "check_rsi_breakout", side_effect=lambda: calls.append("breakout") or (_ for _ in ()).throw(RuntimeError("boom"))), \
-         patch.object(app, "check_rsi_open", side_effect=lambda: calls.append("open")):
+         patch.object(app, "check_rsi_open", side_effect=lambda: calls.append("open")),          patch.object(app, "check_nas100_momentum", side_effect=lambda: calls.append("momentum")):
         app.catch_up_rsi_checks()
-    assert calls == ["pull", "breakout", "open"]            # an exception in one check does not stop the other
+    assert calls == ["pull", "breakout", "open", "momentum"]            # an exception in one check does not stop the other
 
 
 def test_catch_up_is_scheduled_once_60_seconds_after_boot():

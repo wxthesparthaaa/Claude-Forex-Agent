@@ -169,6 +169,9 @@ class DashboardState:
     rsi_open_enabled: bool = False
     # RSI Open's optional gap-aligned filter (2026-11-27): when on, a signal against the overnight gap is skipped. Off by default (signals are only tagged); see src/rsi_open_addon.py.
     rsi_open_gap_filter_enabled: bool = False
+    # NAS100 Momentum (2026-12-07): a small-size forward test on the PRACTICE account only. ON by default because the user asked for it to be built switched on
+    # (state saved before it existed has no value, so it takes this one); see src/nas100_momentum_addon.py for the pre-registered trial and the stop rule.
+    noise_momentum_enabled: bool = True
     # VWAP Scalp's OWN daily trade cap (2026-09-03) -- separate from and
     # tighter than the shared account-wide max_trades_per_day (real
     # incident: VWAP Scalp alone burned 18 of the account's 30-trade

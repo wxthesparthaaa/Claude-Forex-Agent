@@ -59,7 +59,7 @@ from position_sizing import resolve_conversion_rate
 from risk_engine import AccountState, ProposedTrade, RiskConfig, RiskViolation, validate_trade, risk_amount_for_trade
 from state_paths import STATE_DIR, atomic_write_json, load_json_resilient
 from telegram_notifier import send_message
-from trade_execution import place_and_record
+from trade_execution import INDEX_ORDER_LOCK, only_these_open, place_and_record
 from trade_journal import FAILED, JOURNAL_LOCK, SUCCESSFUL, load_journal, open_entries, save_journal
 
 import os
@@ -387,7 +387,13 @@ def _open_position(client, instrument: str, signal: dict, risk_config: RiskConfi
         "experiment_tag": RSI_BREAKOUT_TAG, "parent_trade_id": None, "entry_z": signal["rsi"],
     }
     try:
-        result = place_and_record(client, candidate)
+        with INDEX_ORDER_LOCK:
+            # A NAS100 Momentum position the SAME way does not block this strategy (it traded NAS100 on its own before that one existed); anything else does.
+            theirs = {e["trade_id"] for e in open_entries(load_journal()) if e.get("experiment_tag") == "NAS100_MOMENTUM" and e["instrument"] == instrument}
+            if theirs and only_these_open(client, instrument, direction, theirs):
+                result = place_and_record(client, candidate, allow_duplicate=True)
+            else:
+                result = place_and_record(client, candidate)
     except Exception as e:
         raise TransientSkip(f"order request failed: {e}")
     if not result["success"]:

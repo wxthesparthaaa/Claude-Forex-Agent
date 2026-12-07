@@ -46,7 +46,9 @@ def _block_real_telegram_sends():
          patch("dashboard_state.send_message"), \
          patch("vwap_scalp_addon.send_message"), \
          patch("crypto_flow_addon.send_message"), \
-         patch("rsi_breakout_addon.send_message"):
+         patch("rsi_breakout_addon.send_message"), \
+         patch("rsi_open_addon.send_message"), \
+         patch("nas100_momentum_addon.send_message"):
         yield
 
 
@@ -77,6 +79,14 @@ def _block_real_github_pushes(monkeypatch):
     monkeypatch.delenv("GITHUB_TOKEN", raising=False)
     monkeypatch.delenv("GITHUB_REPO", raising=False)
     monkeypatch.delenv("GITHUB_BRANCH", raising=False)
+
+
+@pytest.fixture(autouse=True)
+def _block_real_broker_credentials(monkeypatch):
+    """app.py loads .env at import, so without this a test that reached an unpatched strategy check could talk to (and trade on) the real practice
+    account. With no credentials OandaClient() raises; tests that need a client pass their own values or a fake."""
+    monkeypatch.delenv("OANDA_ACCESS_TOKEN", raising=False)
+    monkeypatch.delenv("OANDA_ACCOUNT_ID", raising=False)
 
 
 @pytest.fixture(autouse=True)
