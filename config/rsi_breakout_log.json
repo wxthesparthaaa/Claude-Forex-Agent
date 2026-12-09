@@ -253,5 +253,17 @@
     "gap": -140.1,
     "gap_aligned": true,
     "open_window": false
+  },
+  {
+    "instrument": "SPX500_USD",
+    "bar": "2026-12-09T19:05",
+    "result": "opened",
+    "at": "2026-12-09T19:10:27.301390+00:00",
+    "direction": "SHORT",
+    "rsi": 26.0,
+    "atr": 8.5,
+    "gap": -21.9,
+    "gap_aligned": true,
+    "open_window": false
   }
 ]
