@@ -1500,5 +1500,37 @@
     "vol_ratio": null,
     "spread_to_stop": null,
     "target_multiple": null
+  },
+  {
+    "trade_id": "9944",
+    "instrument": "NAS100_USD",
+    "direction": "SHORT",
+    "units": -0.2,
+    "entry_price": 26588.1,
+    "stop_loss": 26657.7,
+    "take_profit": 26135.5,
+    "confidence_pct": 0.0,
+    "rationale": [
+      "RSI Breakout (forward test): RSI(14) crossed below 30 on the 2026-12-09T19:10 UTC 5-minute bar (RSI 27.8); stop 1.5 x ATR14 (45.41); exits when RSI crosses back through 50 or at 15:55 New York"
+    ],
+    "opened_at": "2026-12-09T19:15:22.410828+00:00",
+    "account_currency": "SGD",
+    "risk_amount": 18.1183365,
+    "confidence_components": {},
+    "confidence_components_available": {},
+    "status": "OPEN",
+    "closed_at": null,
+    "exit_price": null,
+    "realized_pnl": null,
+    "pyramided": false,
+    "experiment_tag": "RSI_BREAKOUT",
+    "parent_trade_id": null,
+    "in_liquidity_window": null,
+    "decision_entry_price": 26589.6,
+    "entry_z": 27.83952900533764,
+    "session_drift_z": null,
+    "vol_ratio": null,
+    "spread_to_stop": null,
+    "target_multiple": null
   }
 ]
