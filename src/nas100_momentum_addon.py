@@ -23,7 +23,7 @@ trades (2.5 to 3 years) to be told apart from zero, so a good or bad streak is N
 re-examine) if, after 100 closed trades, the mean R is below -0.10, or if the running total of R falls more than 25 R below its highest point (worse than anything
 in 2016-2026). What a few weeks CAN show: whether live fills match the backtest.
 
-MECHANICS: runs 20 and 50 seconds after every 5-minute bar close. The rule's own position is recomputed from today's bars at every check, so a restart cannot
+MECHANICS: runs 5, 20 and 50 seconds after every 5-minute bar close (the 5-second pass since 2026-12-10). The rule's own position is recomputed from today's bars at every check, so a restart cannot
 lose it. An entry is placed only within 8 minutes of the check that created it (never late); exits happen whenever the rule is no longer in the trade's direction.
 Sized at 25% of the app's normal risk per trade, a take-profit 8 D-ATR away (the app requires one on every order; the research had none). The account nets
 positions, so it never opens against an open NAS100 position of another strategy. Needs the toggle ON, autopilot active and OANDA_ENV = practice. Journal tag

@@ -1070,8 +1070,11 @@ def catch_up_rsi_checks():
 
 
 def rsi_bar_close_trigger():
-    """Fires 20 and 50 seconds after each 5-minute bar close (:00, :05, :10 ... UTC), independent of when the process started."""
-    return CronTrigger(minute="*/5", second="20,50", timezone=timezone.utc)
+    """Fires 5, 20 and 50 seconds after each 5-minute bar close (:00, :05, :10 ... UTC), independent of when the process started. The 5-second pass was added
+    2026-12-10: OANDA marked a finished M5 bar complete within about 1 second of the close when measured live, and the 20-second pass cost about +0.03 R per
+    entry against the bar open the research uses. Every add-on acts only on bars the broker marks complete, so a pass that comes before the bar is published
+    does nothing and the 20 / 50-second passes act as before; each bar is acted on once."""
+    return CronTrigger(minute="*/5", second="5,20,50", timezone=timezone.utc)
 
 
 def start_scheduler():
@@ -1116,8 +1119,9 @@ def start_scheduler():
     # RSI Breakout (off by default): the same 5-minute cadence; each tick closes positions whose RSI crossed back through 50 (or at 15:55 New York) and
     # looks for a fresh RSI cross on the latest completed 5-minute bar of SPX500/NAS100/US30, returning immediately when the toggle is off.
     # TIMED TO THE BAR CLOSE (2026-12-05): with an interval trigger the check's phase was set by when the process last started, so orders went in 14 to 275 seconds after the
-    # bar closed; two live stops were hit that the research version survived because the late, worse entry put the stop higher. Both RSI add-ons now run 20 seconds after every
-    # 5-minute bar close, with a second pass at 50 seconds in case the broker had not yet published the completed bar (each bar is acted on once, and a running check is not re-entered).
+    # bar closed; two live stops were hit that the research version survived because the late, worse entry put the stop higher. Both RSI add-ons now run 5 seconds after every
+    # 5-minute bar close (since 2026-12-10; 20 seconds from 2026-12-05), with passes at 20 and 50 seconds in case the broker had not yet published the completed bar (each bar
+    # is acted on once, and a running check is not re-entered).
     scheduler.add_job(check_rsi_breakout, rsi_bar_close_trigger(), misfire_grace_time=30, coalesce=True)
     # RSI Open (off by default): the same timing; does nothing (no API calls) outside 09:30-10:10 New York unless one of its positions is open, and returns at once when the toggle is off.
     scheduler.add_job(check_rsi_open, rsi_bar_close_trigger(), misfire_grace_time=30, coalesce=True)

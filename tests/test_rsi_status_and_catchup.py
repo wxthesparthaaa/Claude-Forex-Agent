@@ -109,13 +109,15 @@ def test_rsi_checks_run_just_after_each_bar_close_whatever_the_boot_time():
     trig = app.rsi_bar_close_trigger()
     for boot in (datetime(2026, 12, 7, 14, 31, 7, tzinfo=timezone.utc), datetime(2026, 12, 7, 14, 34, 59, tzinfo=timezone.utc)):
         first = trig.get_next_fire_time(None, boot)
-        assert (first.minute % 5, first.second) in ((0, 20), (0, 50))
+        assert (first.minute % 5, first.second) in ((0, 5), (0, 20), (0, 50))
     t = trig.get_next_fire_time(None, datetime(2026, 12, 7, 14, 35, 0, tzinfo=timezone.utc))
-    assert (t.hour, t.minute, t.second) == (14, 35, 20)                       # 20 seconds after the 14:30 bar closes
-    t2 = trig.get_next_fire_time(t, t + timedelta(seconds=1))
-    assert (t2.minute, t2.second) == (35, 50)                                  # second pass for a late-published bar
+    assert (t.hour, t.minute, t.second) == (14, 35, 5)                        # 5 seconds after the 14:30 bar closes
+    t1 = trig.get_next_fire_time(t, t + timedelta(seconds=1))
+    assert (t1.minute, t1.second) == (35, 20)                                  # fallback if the bar was not yet published
+    t2 = trig.get_next_fire_time(t1, t1 + timedelta(seconds=1))
+    assert (t2.minute, t2.second) == (35, 50)                                  # last pass for a late-published bar
     t3 = trig.get_next_fire_time(t2, t2 + timedelta(seconds=1))
-    assert (t3.minute, t3.second) == (40, 20)
+    assert (t3.minute, t3.second) == (40, 5)
 
 
 def test_both_rsi_jobs_use_the_bar_close_trigger_and_other_jobs_do_not():
