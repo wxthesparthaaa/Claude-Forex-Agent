@@ -20,5 +20,16 @@
     "buy_above": 27028.5,
     "sell_below": 26401.1,
     "datr": 758.7
+  },
+  {
+    "instrument": "NAS100_USD",
+    "bar": "2026-12-11 10:30",
+    "result": "opened",
+    "at": "2026-12-11T15:30:12.437313+00:00",
+    "direction": "LONG",
+    "price": 26159.2,
+    "buy_above": 26145.0,
+    "sell_below": 25860.0,
+    "datr": 719.3
   }
 ]
