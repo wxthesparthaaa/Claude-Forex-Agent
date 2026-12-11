@@ -385,5 +385,15 @@
     "gap": -9.5,
     "gap_aligned": true,
     "open_window": false
+  },
+  {
+    "instrument": "NAS100_USD",
+    "bar": "2026-12-11T20:10",
+    "result": "skipped",
+    "at": "2026-12-11T20:15:17.741048+00:00",
+    "direction": "SHORT",
+    "rsi": 29.67,
+    "atr": 37.8429,
+    "reason": "order not filled: duplicate"
   }
 ]
