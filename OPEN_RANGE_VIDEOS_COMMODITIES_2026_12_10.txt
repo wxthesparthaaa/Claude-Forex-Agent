@@ -1,0 +1,44 @@
+   [NATGAS_USD done]
+   [XPD_USD done]
+   [XPT_USD done]
+   [BCO_USD done]
+   [XAG_USD done]
+   [XCU_USD done]
+   [XAU_USD done]
+   [WTICO_USD done]
+   [SUGAR_USD done]
+   [CORN_USD done]
+   [WHEAT_USD done]
+   [SOYBN_USD done]
+
+######## commodities: XAU_USD, XAG_USD, XPT_USD, XPD_USD, XCU_USD, WTICO_USD, BCO_USD, NATGAS_USD, CORN_USD, WHEAT_USD, SOYBN_USD, SUGAR_USD ########
+   cell                                      period     |     n | net R (se)      | +20% spr | gross-null      | win | avg win | trades/wk
+   A 3-candle retest, target recent level     2016-20    |   692 | -0.442 (0.040) | -0.480 | +0.055 (z +0.9) |  23% | +1.32 |   2.7
+                                              2021-25    |   585 | -0.249 (0.052) | -0.316 | -0.056 (z -0.5) |  31% | +1.33 |   2.4
+                                              2025-26    |   173 | -0.318 (0.086) | -0.331 | -0.149 (z -1.3) |  29% | +1.22 |   2.8
+                                              last 12 mo |   154 | -0.349 (0.091) | -0.369 | -0.249 (z -2.0) |  28% | +1.24 |   3.0
+   B 15-min range retest, target 2R           2016-20    | 10659 | -0.322 (0.012) | -0.361 | +0.015 (z +1.0) |  27% | +1.32 |  40.8
+                                              2021-25    | 10977 | -0.215 (0.013) | -0.257 | +0.008 (z +0.5) |  32% | +1.29 |  44.4
+                                              2025-26    |  2838 | -0.225 (0.026) | -0.262 | -0.010 (z -0.2) |  31% | +1.36 |  45.8
+                                              last 12 mo |  2382 | -0.228 (0.028) | -0.265 | -0.016 (z -0.4) |  31% | +1.34 |  45.8
+   C first-candle FVG + engulfing, 3R         2016-20    |   639 | -0.270 (0.065) | -0.308 | +0.077 (z +0.9) |  19% | +2.86 |   2.4
+                                              2021-25    |  2417 | -0.285 (0.033) | -0.322 | -0.010 (z -0.2) |  19% | +2.80 |   9.8
+                                              2025-26    |   657 | -0.437 (0.057) | -0.478 | -0.130 (z -1.5) |  14% | +2.90 |  10.6
+                                              last 12 mo |   547 | -0.405 (0.064) | -0.445 | -0.112 (z -1.2) |  15% | +2.92 |  10.5
+
+######## PER INSTRUMENT, net R / n (reference only, not tested) ########
+   -- 2021-25
+   A 3-candle retest, target rece XAU_US -0.15/52  XAG_US -0.21/32  XPT_US -0.47/39  XPD_US -0.63/59  XCU_US -0.08/65  WTICO_ +0.30/46  BCO_US +0.14/39  NATGAS -0.53/99  CORN_U -0.26/23  WHEAT_ +0.13/21  SOYBN_ -0.39/14  SUGAR_ -0.29/96
+   B 15-min range retest, target  XAU_US -0.07/991  XAG_US -0.14/934  XPT_US -0.38/865  XPD_US -0.44/807  XCU_US -0.11/1004  WTICO_ -0.05/1013  BCO_US -0.06/1007  NATGAS -0.26/934  CORN_U -0.38/796  WHEAT_ -0.17/891  SOYBN_ -0.29/869  SUGAR_ -0.35/866
+   C first-candle FVG + engulfing XAU_US -0.26/382  XAG_US -0.25/313  XPT_US -0.17/61  XPD_US -0.50/49  XCU_US -0.31/315  WTICO_ -0.21/405  BCO_US -0.18/383  NATGAS -0.46/166  CORN_U -0.62/60  WHEAT_ -0.42/133  SOYBN_ -0.41/70  SUGAR_ -0.36/80
+   -- last 12 mo
+   A 3-candle retest, target rece XAU_US +0.30/7  XAG_US -0.14/13  XPT_US -0.38/15  XPD_US -0.17/12  XCU_US -0.34/16  WTICO_ -0.25/15  BCO_US -0.20/17  NATGAS -0.46/20  CORN_U -0.57/9  WHEAT_ -1.00/5  SOYBN_ -0.21/3  SUGAR_ -0.63/22
+   B 15-min range retest, target  XAU_US +0.01/215  XAG_US -0.08/213  XPT_US -0.33/218  XPD_US -0.42/207  XCU_US -0.19/216  WTICO_ -0.01/220  BCO_US +0.01/216  NATGAS -0.22/203  CORN_U -0.44/161  WHEAT_ -0.29/190  SOYBN_ -0.36/163  SUGAR_ -0.60/160
+   C first-candle FVG + engulfing XAU_US -0.16/86  XAG_US -0.49/94  XPT_US -0.45/51  XPD_US -0.57/22  XCU_US -0.47/60  WTICO_ -0.41/95  BCO_US -0.37/76  NATGAS -0.12/23  CORN_U +1.43/1  WHEAT_ -0.82/23  SOYBN_ -1.00/4  SUGAR_ -0.58/12
+
+######## VERDICT (commodities; family K=6 across both universes) ########
+   REAL EDGE cells: NONE
+   cells with holdout net R >= +1.0 (n>=50): NONE
+   A 3-candle retest, target recent level: 2016-20 -0.442 | 2021-25 -0.249 (z -0.5) | since 2025-10 -0.318 | last 12 mo -0.349 (n 154)
+   B 15-min range retest, target 2R: 2016-20 -0.322 | 2021-25 -0.215 (z +0.5) | since 2025-10 -0.225 | last 12 mo -0.228 (n 2382)
+   C first-candle FVG + engulfing, 3R: 2016-20 -0.270 | 2021-25 -0.285 (z -0.2) | since 2025-10 -0.437 | last 12 mo -0.405 (n 547)

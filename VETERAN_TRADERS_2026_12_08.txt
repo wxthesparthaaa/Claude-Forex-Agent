@@ -1,0 +1,254 @@
+50 instruments loaded
+self-test 1 passed: 579 trades identical on data cut at 2017-12-21 (no look-ahead)
+self-test 3 passed: the version that knows the next five days earns +0.43 R a trade
+   done EUR_USD
+   done GBP_USD
+   done AUD_USD
+   done NZD_USD
+   done USD_CAD
+   done USD_CHF
+   done USD_JPY
+   done EUR_GBP
+   done EUR_AUD
+   done EUR_NZD
+   done EUR_CAD
+   done EUR_CHF
+   done EUR_JPY
+   done GBP_AUD
+   done GBP_NZD
+   done GBP_CAD
+   done GBP_CHF
+   done GBP_JPY
+   done AUD_NZD
+   done AUD_CAD
+   done AUD_CHF
+   done AUD_JPY
+   done NZD_CAD
+   done NZD_CHF
+   done NZD_JPY
+   done CAD_CHF
+   done CAD_JPY
+   done CHF_JPY
+   done USD_ZAR
+   done USD_MXN
+   done USD_SGD
+   done USD_NOK
+   done USD_SEK
+   done XAU_USD
+   done XAG_USD
+   done XCU_USD
+   done WTICO_USD
+   done BCO_USD
+   done NATGAS_USD
+   done CORN_USD
+   done WHEAT_USD
+   done SOYBN_USD
+   done SUGAR_USD
+   done SPX500_USD
+   done NAS100_USD
+   done US30_USD
+   done DE30_EUR
+   done UK100_GBP
+   done JP225_USD
+   done USB10Y_USD
+
+######## BRANDT 8wk MM ########
+   period  |     n   /wk | net R (se)      | gross R   null  gross-null  p     | +20% spread | win%  avg win  avg loss | >=1R  >=5R | net without best 1% | largest fall R
+   2005-15 |   1612   3.0 | +0.123 (0.069) | +0.211  -0.008  +0.219  0.0020 |    +0.115   |  31%   +2.73   -1.05   |  28%    3% |   +0.019            |     67.5
+   2016-25 |   1568   3.1 | -0.139 (0.057) | -0.048  +0.011  -0.059  0.8331 |    -0.147   |  27%   +2.37   -1.06   |  23%    1% |   -0.217            |    248.7
+   2025-26 |    202   3.3 | -0.358 (0.105) | -0.291  -0.023  -0.268  0.9850 |    -0.389   |  24%   +1.85   -1.05   |  17%    0% |   -0.423            |     89.8
+   self-test 2: surrogate mean -0.001 R
+   USER'S GOAL (+1 R): not met | REAL EDGE: no
+      holdout long: -0.038 R (n 820)
+      holdout short: -0.250 R (n 748)
+      holdout by market: commodities and bond -0.028 (n 338) | currencies -0.201 (n 1060) | indices +0.029 (n 170)
+      holdout mean days held: 21
+
+######## BRANDT 8wk TR ########
+   period  |     n   /wk | net R (se)      | gross R   null  gross-null  p     | +20% spread | win%  avg win  avg loss | >=1R  >=5R | net without best 1% | largest fall R
+   2005-15 |   1695   3.2 | +0.057 (0.074) | +0.134  -0.012  +0.146  0.0372 |    +0.050   |  32%   +1.93   -0.81   |  17%    2% |   -0.074            |     94.2
+   2016-25 |   1626   3.2 | -0.127 (0.057) | -0.048  +0.014  -0.062  0.8452 |    -0.132   |  29%   +1.54   -0.81   |  13%    1% |   -0.244            |    220.1
+   2025-26 |    206   3.3 | -0.195 (0.092) | -0.122  -0.061  -0.061  0.7358 |    -0.224   |  24%   +1.81   -0.82   |  13%    2% |   -0.258            |     62.2
+   self-test 2: surrogate mean -0.003 R
+   USER'S GOAL (+1 R): not met | REAL EDGE: no
+      holdout long: -0.012 R (n 846)
+      holdout short: -0.251 R (n 780)
+      holdout by market: commodities and bond +0.112 (n 349) | currencies -0.224 (n 1098) | indices +0.001 (n 179)
+      holdout mean days held: 15
+
+######## BRANDT 16wk MM ########
+   period  |     n   /wk | net R (se)      | gross R   null  gross-null  p     | +20% spread | win%  avg win  avg loss | >=1R  >=5R | net without best 1% | largest fall R
+   2005-15 |    846   1.6 | +0.342 (0.123) | +0.463  -0.026  +0.489  0.0001 |    +0.339   |  30%   +3.65   -1.07   |  29%    5% |   +0.193            |     35.2
+   2016-25 |    875   1.7 | -0.300 (0.071) | -0.208  +0.013  -0.222  0.9980 |    -0.301   |  19%   +3.04   -1.06   |  17%    3% |   -0.371            |    266.6
+   2025-26 |    130   2.1 | -0.097 (0.205) | -0.001  +0.090  -0.091  0.6583 |    -0.100   |  25%   +2.84   -1.06   |  18%    5% |   -0.169            |     25.4
+   self-test 2: surrogate mean -0.001 R
+   USER'S GOAL (+1 R): not met | REAL EDGE: no
+      holdout long: -0.185 R (n 470)
+      holdout short: -0.433 R (n 405)
+      holdout by market: commodities and bond -0.199 (n 185) | currencies -0.351 (n 596) | indices -0.171 (n 94)
+      holdout mean days held: 28
+
+######## BRANDT 16wk TR ########
+   period  |     n   /wk | net R (se)      | gross R   null  gross-null  p     | +20% spread | win%  avg win  avg loss | >=1R  >=5R | net without best 1% | largest fall R
+   2005-15 |    879   1.7 | +0.171 (0.102) | +0.252  +0.011  +0.241  0.0166 |    +0.167   |  35%   +1.96   -0.79   |  19%    3% |   +0.037            |     46.2
+   2016-25 |    899   1.8 | -0.154 (0.070) | -0.088  -0.009  -0.079  0.8596 |    -0.159   |  28%   +1.52   -0.81   |  13%    1% |   -0.238            |    145.4
+   2025-26 |    136   2.2 | +0.036 (0.225) | +0.116  -0.015  +0.131  0.2996 |    +0.032   |  29%   +1.92   -0.75   |  16%    3% |   -0.060            |     20.6
+   self-test 2: surrogate mean +0.001 R
+   USER'S GOAL (+1 R): not met | REAL EDGE: no
+      holdout long: -0.060 R (n 480)
+      holdout short: -0.262 R (n 419)
+      holdout by market: commodities and bond -0.082 (n 188) | currencies -0.182 (n 616) | indices -0.114 (n 95)
+      holdout mean days held: 14
+
+######## SOUP TRAIL ########
+   period  |     n   /wk | net R (se)      | gross R   null  gross-null  p     | +20% spread | win%  avg win  avg loss | >=1R  >=5R | net without best 1% | largest fall R
+   2005-15 |   7151  13.4 | -0.269 (0.034) | -0.117  -0.038  -0.079  0.9677 |    -0.295   |  15%   +3.97   -0.99   |  11%    4% |   -0.441            |   1974.7
+   2016-25 |   6875  13.5 | -0.233 (0.033) | -0.046  -0.030  -0.016  0.6515 |    -0.263   |  15%   +3.98   -0.98   |  11%    4% |   -0.414            |   1626.5
+   2025-26 |    879  14.2 | -0.315 (0.094) | -0.115  -0.010  -0.106  0.7779 |    -0.334   |  13%   +4.23   -0.99   |  10%    3% |   -0.461            |    289.7
+   self-test 2: surrogate mean -0.032 R
+   USER'S GOAL (+1 R): not met | REAL EDGE: no
+      holdout long: -0.250 R (n 3326)
+      holdout short: -0.218 R (n 3549)
+      holdout by market: commodities and bond -0.112 (n 1358) | currencies -0.275 (n 4722) | indices -0.194 (n 795)
+      holdout mean days held: 2
+
+######## SOUP 5R ########
+   period  |     n   /wk | net R (se)      | gross R   null  gross-null  p     | +20% spread | win%  avg win  avg loss | >=1R  >=5R | net without best 1% | largest fall R
+   2005-15 |   6988  13.1 | -0.239 (0.026) | -0.080  -0.046  -0.034  0.8716 |    -0.264   |  14%   +4.75   -1.02   |  13%    2% |   -0.294            |   1685.5
+   2016-25 |   6709  13.2 | -0.216 (0.029) | -0.034  -0.048  +0.014  0.3417 |    -0.243   |  14%   +4.65   -1.02   |  14%    2% |   -0.270            |   1467.4
+   2025-26 |    860  13.9 | -0.327 (0.094) | -0.127  -0.022  -0.106  0.8398 |    -0.360   |  12%   +4.60   -1.03   |  12%    2% |   -0.377            |    284.9
+   self-test 2: surrogate mean -0.045 R
+   USER'S GOAL (+1 R): not met | REAL EDGE: no
+      holdout long: -0.208 R (n 3249)
+      holdout short: -0.225 R (n 3460)
+      holdout by market: commodities and bond -0.196 (n 1324) | currencies -0.220 (n 4605) | indices -0.232 (n 780)
+      holdout mean days held: 2
+
+######## PTJ BRK ########
+   period  |     n   /wk | net R (se)      | gross R   null  gross-null  p     | +20% spread | win%  avg win  avg loss | >=1R  >=5R | net without best 1% | largest fall R
+   2005-15 |   4511   8.5 | +0.010 (0.062) | +0.115  +0.027  +0.089  0.0913 |    -0.009   |  19%   +4.36   -1.04   |  18%    0% |   -0.041            |    448.0
+   2016-25 |   4224   8.3 | -0.132 (0.049) | -0.013  +0.019  -0.032  0.7341 |    -0.137   |  17%   +4.16   -1.04   |  16%    0% |   -0.184            |    614.4
+   2025-26 |    573   9.3 | -0.141 (0.193) | -0.018  +0.021  -0.040  0.5779 |    -0.140   |  17%   +4.14   -1.05   |  16%    1% |   -0.194            |    151.2
+   self-test 2: surrogate mean +0.023 R
+   USER'S GOAL (+1 R): not met | REAL EDGE: no
+      holdout long: -0.043 R (n 2259)
+      holdout short: -0.234 R (n 1965)
+      holdout by market: commodities and bond -0.020 (n 942) | currencies -0.203 (n 2774) | indices +0.053 (n 508)
+      holdout mean days held: 16
+
+######## PTJ PULL ########
+   period  |     n   /wk | net R (se)      | gross R   null  gross-null  p     | +20% spread | win%  avg win  avg loss | >=1R  >=5R | net without best 1% | largest fall R
+   2005-15 |   2409   4.5 | -0.063 (0.062) | +0.040  +0.011  +0.029  0.3316 |    -0.067   |  23%   +3.12   -1.03   |  19%    0% |   -0.114            |    295.8
+   2016-25 |   2462   4.8 | -0.172 (0.053) | -0.073  +0.009  -0.082  0.9213 |    -0.179   |  21%   +2.97   -1.03   |  17%    0% |   -0.224            |    458.3
+   2025-26 |    269   4.4 | +0.104 (0.150) | +0.226  +0.027  +0.199  0.0948 |    +0.080   |  28%   +2.99   -1.03   |  22%    0% |   +0.066            |     47.2
+   self-test 2: surrogate mean +0.011 R
+   USER'S GOAL (+1 R): not met | REAL EDGE: no
+      holdout long: -0.052 R (n 1245)
+      holdout short: -0.294 R (n 1217)
+      holdout by market: commodities and bond -0.102 (n 547) | currencies -0.241 (n 1632) | indices +0.094 (n 283)
+      holdout mean days held: 28
+
+######## KOVNER ########
+   period  |     n   /wk | net R (se)      | gross R   null  gross-null  p     | +20% spread | win%  avg win  avg loss | >=1R  >=5R | net without best 1% | largest fall R
+   2005-15 |   3923   7.4 | -0.033 (0.062) | +0.068  +0.007  +0.061  0.1801 |    -0.038   |  27%   +2.29   -0.90   |  15%    3% |   -0.193            |    466.4
+   2016-25 |   3795   7.5 | -0.192 (0.038) | -0.092  -0.005  -0.087  0.9832 |    -0.199   |  26%   +1.75   -0.88   |  14%    2% |   -0.292            |    814.2
+   2025-26 |    455   7.4 | -0.185 (0.117) | -0.079  +0.021  -0.100  0.7781 |    -0.198   |  27%   +1.70   -0.89   |  15%    1% |   -0.280            |    136.9
+   self-test 2: surrogate mean +0.002 R
+   USER'S GOAL (+1 R): not met | REAL EDGE: no
+      holdout long: -0.063 R (n 1923)
+      holdout short: -0.323 R (n 1872)
+      holdout by market: commodities and bond -0.050 (n 801) | currencies -0.248 (n 2587) | indices -0.113 (n 407)
+      holdout mean days held: 31
+
+######## SEYKOTA ########
+   period  |     n   /wk | net R (se)      | gross R   null  gross-null  p     | +20% spread | win%  avg win  avg loss | >=1R  >=5R | net without best 1% | largest fall R
+   2005-15 |   2432   4.6 | +0.187 (0.143) | +0.395  +0.031  +0.364  0.0135 |    +0.167   |  17%   +5.98   -1.02   |  14%    6% |   -0.150            |    283.0
+   2016-25 |   2409   4.7 | -0.296 (0.080) | -0.131  +0.043  -0.174  0.9685 |    -0.301   |  14%   +4.27   -1.02   |  10%    3% |   -0.512            |    937.7
+   2025-26 |    305   4.9 | -0.261 (0.184) | -0.085  +0.002  -0.086  0.6556 |    -0.269   |  16%   +3.63   -1.02   |  13%    4% |   -0.429            |    184.0
+   self-test 2: surrogate mean +0.034 R
+   USER'S GOAL (+1 R): not met | REAL EDGE: no
+      holdout long: -0.064 R (n 1310)
+      holdout short: -0.571 R (n 1099)
+      holdout by market: commodities and bond +0.135 (n 483) | currencies -0.478 (n 1612) | indices -0.021 (n 314)
+      holdout mean days held: 27
+
+######## TURTLE 20 1U ########
+   period  |     n   /wk | net R (se)      | gross R   null  gross-null  p     | +20% spread | win%  avg win  avg loss | >=1R  >=5R | net without best 1% | largest fall R
+   2005-15 |   6147  11.5 | -0.011 (0.034) | +0.057  +0.005  +0.052  0.0817 |    -0.018   |  34%   +1.40   -0.73   |  15%    1% |   -0.096            |    380.7
+   2016-25 |   6037  11.9 | -0.109 (0.031) | -0.033  -0.007  -0.026  0.7910 |    -0.117   |  33%   +1.17   -0.73   |  13%    1% |   -0.171            |    686.8
+   2025-26 |    753  12.2 | -0.120 (0.083) | -0.023  -0.011  -0.011  0.5508 |    -0.132   |  31%   +1.28   -0.76   |  12%    1% |   -0.193            |    135.1
+   self-test 2: surrogate mean -0.002 R
+   USER'S GOAL (+1 R): not met | REAL EDGE: no
+      holdout long: -0.051 R (n 3091)
+      holdout short: -0.171 R (n 2946)
+      holdout by market: commodities and bond +0.000 (n 1251) | currencies -0.150 (n 4063) | indices -0.070 (n 723)
+      holdout mean days held: 20
+
+######## TURTLE 20 4U ########
+   period  |     n   /wk | net R (se)      | gross R   null  gross-null  p     | +20% spread | win%  avg win  avg loss | >=1R  >=5R | net without best 1% | largest fall R
+   2005-15 |   6577  12.3 | -0.015 (0.105) | +0.159  +0.031  +0.128  0.1199 |    -0.034   |  22%   +5.82   -1.66   |  18%    9% |   -0.325            |   1243.7
+   2016-25 |   6518  12.8 | -0.387 (0.094) | -0.173  +0.016  -0.189  0.9684 |    -0.405   |  20%   +4.72   -1.67   |  16%    7% |   -0.612            |   2608.7
+   2025-26 |    814  13.2 | -0.317 (0.262) | -0.087  +0.023  -0.110  0.6468 |    -0.334   |  20%   +5.18   -1.68   |  15%    7% |   -0.591            |    385.3
+   self-test 2: surrogate mean +0.023 R
+   USER'S GOAL (+1 R): not met | REAL EDGE: no
+      holdout long: -0.223 R (n 3325)
+      holdout short: -0.559 R (n 3193)
+      holdout by market: commodities and bond -0.056 (n 1356) | currencies -0.500 (n 4381) | indices -0.332 (n 781)
+      holdout mean days held: 17
+
+######## TURTLE 55 1U ########
+   period  |     n   /wk | net R (se)      | gross R   null  gross-null  p     | +20% spread | win%  avg win  avg loss | >=1R  >=5R | net without best 1% | largest fall R
+   2005-15 |   2871   5.4 | +0.037 (0.082) | +0.137  +0.016  +0.121  0.0811 |    +0.027   |  30%   +2.16   -0.86   |  17%    3% |   -0.114            |    233.5
+   2016-25 |   2811   5.5 | -0.147 (0.047) | -0.046  +0.005  -0.051  0.8437 |    -0.154   |  28%   +1.72   -0.86   |  15%    2% |   -0.248            |    468.3
+   2025-26 |    367   6.0 | -0.193 (0.113) | -0.096  +0.010  -0.106  0.8154 |    -0.202   |  29%   +1.57   -0.90   |  16%    1% |   -0.249            |    121.0
+   self-test 2: surrogate mean +0.011 R
+   USER'S GOAL (+1 R): not met | REAL EDGE: no
+      holdout long: +0.014 R (n 1419)
+      holdout short: -0.311 R (n 1392)
+      holdout by market: commodities and bond +0.098 (n 577) | currencies -0.251 (n 1906) | indices +0.023 (n 328)
+      holdout mean days held: 33
+
+######## TURTLE 55 4U ########
+   period  |     n   /wk | net R (se)      | gross R   null  gross-null  p     | +20% spread | win%  avg win  avg loss | >=1R  >=5R | net without best 1% | largest fall R
+   2005-15 |   3330   6.2 | +0.134 (0.224) | +0.368  +0.010  +0.358  0.0642 |    +0.107   |  19%   +8.96   -1.91   |  16%    9% |   -0.401            |    715.8
+   2016-25 |   3321   6.5 | -0.498 (0.130) | -0.223  +0.047  -0.270  0.9712 |    -0.521   |  16%   +6.95   -1.93   |  14%    7% |   -0.841            |   1851.5
+   2025-26 |    426   7.0 | -0.454 (0.253) | -0.172  +0.123  -0.295  0.8356 |    -0.481   |  18%   +6.07   -1.85   |  15%    8% |   -0.661            |    335.7
+   self-test 2: surrogate mean +0.033 R
+   USER'S GOAL (+1 R): not met | REAL EDGE: no
+      holdout long: -0.103 R (n 1688)
+      holdout short: -0.907 R (n 1633)
+      holdout by market: commodities and bond +0.265 (n 673) | currencies -0.812 (n 2261) | indices +0.010 (n 387)
+      holdout mean days held: 24
+
+######## SCHOOLRUN ########
+   period  |     n   /wk | net R (se)      | gross R   null  gross-null  p     | +20% spread | win%  avg win  avg loss | >=1R  >=5R | net without best 1% | largest fall R
+   2016-20 |   3813  14.6 | +0.033 (0.036) | +0.091  +0.014  +0.076  0.0243 |    +0.015   |  29%   +2.45   -0.96   |  21%    3% |   -0.068            |    138.2
+   2021-25 |   3630  14.7 | +0.013 (0.039) | +0.048  +0.019  +0.029  0.2454 |    +0.006   |  30%   +2.34   -0.97   |  21%    3% |   -0.084            |    172.4
+   2025-26 |    909  14.7 | +0.056 (0.074) | +0.098  +0.038  +0.060  0.2104 |    +0.055   |  30%   +2.43   -0.97   |  21%    4% |   -0.032            |     85.8
+   USER'S GOAL (+1 R): not met | REAL EDGE: no
+
+######## SCHOOLRUN ADD ########
+   period  |     n   /wk | net R (se)      | gross R   null  gross-null  p     | +20% spread | win%  avg win  avg loss | >=1R  >=5R | net without best 1% | largest fall R
+   2016-20 |   3813  14.6 | +0.070 (0.071) | +0.147  +0.043  +0.105  0.0879 |    +0.042   |  17%   +4.77   -0.88   |  14%    4% |   -0.198            |    206.9
+   2021-25 |   3630  14.7 | +0.024 (0.062) | +0.117  +0.073  +0.044  0.2727 |    +0.017   |  18%   +4.22   -0.87   |  14%    4% |   -0.207            |    227.2
+   2025-26 |    909  14.7 | -0.023 (0.096) | +0.037  +0.055  -0.018  0.5701 |    -0.027   |  16%   +4.50   -0.88   |  13%    4% |   -0.234            |    138.3
+   USER'S GOAL (+1 R): not met | REAL EDGE: no
+
+######## SUMMARY (holdout years, after costs) ########
+   strategy        |  net R per trade |  trades/wk | discovery net | fresh net | verdict
+   SCHOOLRUN ADD   |           +0.024 |       14.7 |        +0.070 |    -0.023 | USER'S GOAL (+1 R): not met | REAL EDGE: no
+   SCHOOLRUN       |           +0.013 |       14.7 |        +0.033 |    +0.056 | USER'S GOAL (+1 R): not met | REAL EDGE: no
+   TURTLE 20 1U    |           -0.109 |       11.9 |        -0.011 |    -0.120 | USER'S GOAL (+1 R): not met | REAL EDGE: no
+   BRANDT 8wk TR   |           -0.127 |        3.2 |        +0.057 |    -0.195 | USER'S GOAL (+1 R): not met | REAL EDGE: no
+   PTJ BRK         |           -0.132 |        8.3 |        +0.010 |    -0.141 | USER'S GOAL (+1 R): not met | REAL EDGE: no
+   BRANDT 8wk MM   |           -0.139 |        3.1 |        +0.123 |    -0.358 | USER'S GOAL (+1 R): not met | REAL EDGE: no
+   TURTLE 55 1U    |           -0.147 |        5.5 |        +0.037 |    -0.193 | USER'S GOAL (+1 R): not met | REAL EDGE: no
+   BRANDT 16wk TR  |           -0.154 |        1.8 |        +0.171 |    +0.036 | USER'S GOAL (+1 R): not met | REAL EDGE: no
+   PTJ PULL        |           -0.172 |        4.8 |        -0.063 |    +0.104 | USER'S GOAL (+1 R): not met | REAL EDGE: no
+   KOVNER          |           -0.192 |        7.5 |        -0.033 |    -0.185 | USER'S GOAL (+1 R): not met | REAL EDGE: no
+   SOUP 5R         |           -0.216 |       13.2 |        -0.239 |    -0.327 | USER'S GOAL (+1 R): not met | REAL EDGE: no
+   SOUP TRAIL      |           -0.233 |       13.5 |        -0.269 |    -0.315 | USER'S GOAL (+1 R): not met | REAL EDGE: no
+   SEYKOTA         |           -0.296 |        4.7 |        +0.187 |    -0.261 | USER'S GOAL (+1 R): not met | REAL EDGE: no
+   BRANDT 16wk MM  |           -0.300 |        1.7 |        +0.342 |    -0.097 | USER'S GOAL (+1 R): not met | REAL EDGE: no
+   TURTLE 20 4U    |           -0.387 |       12.8 |        -0.015 |    -0.317 | USER'S GOAL (+1 R): not met | REAL EDGE: no
+   TURTLE 55 4U    |           -0.498 |        6.5 |        +0.134 |    -0.454 | USER'S GOAL (+1 R): not met | REAL EDGE: no

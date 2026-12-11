@@ -1,0 +1,203 @@
+done TI-FX: 14 versions
+done TI-IDX: 13 versions
+done CR-FX: 4 versions
+done CR-IDX: 6 versions
+done VET: 16 versions
+done RSI: 84 versions
+done NOISE: 9 versions
+done ORB: 15 versions
+done GOLD: 12 versions
+
+random-direction check for the 15 best ...
+
+######## ALL 173 VERSIONS, ranked by net R per trade in the last year (2025-12-10 .. 2026-12-10) ########
+   version                                   | family | LY trades | LY net R (se)   | win  | earlier net R (trades) | random-direction check
+   RSI NAS100 OPEN 1 ATR RSI50                | RSI    |        75 | +1.616 (0.626) |  31% | +0.344 (   875)     | gross-null +1.358 (z +1.9)
+   RSI NAS100 OPEN 1 ATR let run              | RSI    |        75 | +1.603 (0.609) |  29% | +0.445 (   875)     | gross-null +1.263 (z +1.6)
+   RSI SPX500 OPEN 1 ATR RSI50                | RSI    |        63 | +1.445 (0.757) |  22% | +0.041 (   607)     | gross-null +1.441 (z +1.8)
+   RSI NAS100 OPEN 1.5 ATR RSI50              | RSI    |        70 | +1.401 (0.471) |  39% | +0.334 (   838)     | gross-null +1.181 (z +2.3)
+   RSI NAS100 OPEN filter SPREAD              | RSI    |        70 | +1.401 (0.471) |  39% | +0.331 (   829)     | gross-null +1.181 (z +2.3)
+   RSI NAS100 OPEN 1.5 ATR let run            | RSI    |        70 | +1.362 (0.455) |  40% | +0.456 (   838)     | gross-null +1.117 (z +2.0)
+   RSI SPX500 OPEN 1 ATR let run              | RSI    |        63 | +1.356 (0.803) |  21% | -0.049 (   607)     | gross-null +1.520 (z +1.8)
+   RSI SPX500 OPEN 1.5 ATR RSI50              | RSI    |        59 | +1.264 (0.553) |  31% | +0.111 (   591)     | gross-null +1.372 (z +2.3)
+   RSI SPX500 OPEN filter SPREAD              | RSI    |        59 | +1.264 (0.553) |  31% | +0.117 (   588)     | gross-null +1.372 (z +2.3)
+   RSI SPX500 OPEN 1.5 ATR let run            | RSI    |        59 | +1.082 (0.586) |  27% | +0.141 (   591)     | gross-null +1.271 (z +2.0)
+   RSI NAS100 OPEN filter TREND               | RSI    |        40 | +0.958 (0.511) |  40% | +0.370 (   415)     | gross-null +0.873 (z +1.7)
+   RSI SPX500 OPEN filter TREND               | RSI    |        30 | +0.780 (0.678) |  23% | +0.099 (   309)     | gross-null +0.705 (z +0.9)
+   RSI NAS100 OPEN 0.5 ATR RSI50              | RSI    |        80 | +0.604 (0.566) |  14% | +0.452 (   892)     | gross-null +0.679 (z +1.0)
+   RSI NAS100 OPEN 0.5 ATR let run            | RSI    |        80 | +0.457 (0.545) |  10% | +0.530 (   892)     | gross-null +0.497 (z +0.7)
+   RSI NAS100 BRK 1 ATR let run               | RSI    |       333 | +0.306 (0.177) |  23% | +0.205 (  4085)     | gross-null +0.198 (z +0.9)
+   RSI NAS100 BRK 1 ATR RSI50                 | RSI    |       344 | +0.245 (0.169) |  25% | +0.136 (  4265)     | 
+   RSI NAS100 BRK 0.5 ATR let run             | RSI    |       419 | +0.227 (0.221) |  11% | +0.168 (  5131)     | 
+   GOLD SWEEP H4>M15 20 RANGE                 | GOLD   |       106 | +0.223 (0.390) |  19% | -0.240 (  1115)     | 
+   RSI NAS100 BRK 1.5 ATR let run             | RSI    |       302 | +0.211 (0.142) |  29% | +0.194 (  3594)     | 
+   RSI NAS100 BRK filter SPREAD               | RSI    |       310 | +0.189 (0.136) |  30% | +0.140 (  3744)     | 
+   RSI NAS100 BRK 0.25 ATR let run            | RSI    |       484 | +0.186 (0.312) |   5% | +0.082 (  5780)     | 
+   RSI NAS100 BRK 1.5 ATR RSI50               | RSI    |       316 | +0.181 (0.133) |  30% | +0.136 (  3811)     | 
+   RSI SPX500 BRK filter TREND                | RSI    |       165 | +0.177 (0.175) |  28% | -0.052 (  1882)     | 
+   RSI US30_U OPEN 1 ATR let run              | RSI    |        91 | +0.150 (0.352) |  15% | -0.205 (   774)     | 
+   CR-IDX RSI2                                | CR-IDX |        38 | +0.149 (0.093) |  68% | +0.083 (   315)     | 
+   RSI NAS100 BRK 0.5 ATR RSI50               | RSI    |       426 | +0.141 (0.210) |  13% | +0.089 (  5243)     | 
+   RSI NAS100 BRK filter TREND                | RSI    |       162 | +0.137 (0.171) |  31% | +0.163 (  1891)     | 
+   NOISE NAS100 0.1                           | NOISE  |       213 | +0.124 (0.154) |  29% | +0.230 (  2148)     | 
+   RSI SPX500 OPEN 0.5 ATR RSI50              | RSI    |        65 | +0.123 (0.497) |   9% | -0.149 (   626)     | 
+   RSI SPX500 BRK 1.5 ATR RSI50               | RSI    |       331 | +0.122 (0.118) |  29% | -0.053 (  3887)     | 
+   RSI SPX500 BRK filter SPREAD               | RSI    |       331 | +0.122 (0.118) |  29% | -0.050 (  3853)     | 
+   GOLD SWEEP H4>M15 20 2R                    | GOLD   |       107 | +0.114 (0.155) |  37% | -0.143 (  1119)     | 
+   RSI NAS100 BRK 0.25 ATR RSI50              | RSI    |       488 | +0.112 (0.303) |   6% | +0.018 (  5847)     | 
+   RSI SPX500 BRK 1.5 ATR let run             | RSI    |       325 | +0.105 (0.122) |  29% | -0.030 (  3723)     | 
+   ORB SPX500 retest 0.25 exit END            | ORB    |       195 | +0.104 (0.212) |  15% | -0.093 (  1845)     | 
+   VET SCHOOLRUN                              | VET    |       759 | +0.099 (0.081) |  31% | +0.019 (  7593)     | 
+   RSI SPX500 BRK 1 ATR RSI50                 | RSI    |       379 | +0.090 (0.145) |  21% | -0.115 (  4458)     | 
+   RSI US30_U OPEN 1 ATR RSI50                | RSI    |        91 | +0.089 (0.322) |  18% | -0.096 (   774)     | 
+   ORB US30_U retest 0.25 exit END            | ORB    |       198 | +0.077 (0.191) |  19% | -0.022 (  1979)     | 
+   ORB SPX500 retest 0.5 exit END             | ORB    |       220 | +0.075 (0.141) |  26% | -0.049 (  2101)     | 
+   RSI SPX500 BRK filter EXT                  | RSI    |       188 | +0.074 (0.132) |  34% | -0.045 (  1823)     | 
+   RSI US30_U BRK filter EXT                  | RSI    |       180 | +0.072 (0.136) |  31% | -0.028 (  2073)     | 
+   RSI NAS100 BRK filter EXT                  | RSI    |       169 | +0.071 (0.132) |  34% | +0.007 (  2123)     | 
+   RSI US30_U BRK 1.5 ATR let run             | RSI    |       312 | +0.071 (0.127) |  27% | -0.019 (  3655)     | 
+   VET BRANDT 16wk TR                         | VET    |       110 | +0.065 (0.205) |  31% | +0.005 (  1804)     | 
+   ORB NAS100 retest 0.25 exit END            | ORB    |       202 | +0.054 (0.223) |  16% | +0.135 (  1987)     | 
+   RSI US30_U OPEN 1.5 ATR let run            | RSI    |        88 | +0.044 (0.276) |  19% | -0.112 (   753)     | 
+   ORB SPX500 retest 0.5 exit 2R              | ORB    |       220 | +0.044 (0.095) |  35% | -0.138 (  2101)     | 
+   RSI SPX500 BRK 1 ATR let run               | RSI    |       377 | +0.041 (0.145) |  18% | -0.097 (  4335)     | 
+   ORB NAS100 retest 0.25 exit 2R             | ORB    |       202 | +0.041 (0.100) |  35% | +0.011 (  1987)     | 
+   TI-FX NEWSFAIL                             | TI-FX  |       159 | +0.029 (0.090) |  53% | -0.051 (  1341)     | 
+   NOISE NAS100 0.5                           | NOISE  |       213 | +0.029 (0.043) |  40% | +0.052 (  2148)     | 
+   ORB SPX500 plain breakout                  | ORB    |       254 | +0.026 (0.081) |  42% | +0.026 (  2555)     | 
+   CR-IDX ORB5                                | CR-IDX |       764 | +0.025 (0.100) |  25% | +0.030 (  7599)     | 
+   VET SCHOOLRUN ADD                          | VET    |       759 | +0.020 (0.129) |  16% | +0.042 (  7593)     | 
+   GOLD SWEEP H4>M15 10 RANGE                 | GOLD   |       169 | +0.007 (0.252) |  15% | -0.176 (  1562)     | 
+   RSI US30_U BRK 0.25 ATR let run            | RSI    |       495 | +0.006 (0.312) |   5% | -0.278 (  5838)     | 
+   ORB US30_U retest 0.25 exit 2R             | ORB    |       198 | +0.004 (0.099) |  34% | -0.064 (  1979)     | 
+   ORB NAS100 retest 0.5 exit END             | ORB    |       228 | +0.003 (0.128) |  29% | +0.053 (  2176)     | 
+   RSI US30_U OPEN filter SPREAD              | RSI    |        88 | +0.000 (0.251) |  22% | -0.029 (   748)     | 
+   RSI US30_U OPEN 1.5 ATR RSI50              | RSI    |        88 | +0.000 (0.251) |  22% | -0.028 (   753)     | 
+   RSI US30_U BRK 1.5 ATR RSI50               | RSI    |       330 | +0.000 (0.104) |  29% | -0.006 (  3834)     | 
+   RSI US30_U BRK filter SPREAD               | RSI    |       326 | -0.004 (0.105) |  29% | -0.002 (  3779)     | 
+   NOISE SPX500 0.5                           | NOISE  |       235 | -0.009 (0.045) |  36% | +0.022 (  2180)     | 
+   TI-IDX VA-80                               | TI-IDX |       143 | -0.009 (0.051) |  62% | -0.010 (  1555)     | 
+   NOISE NAS100 0.25                          | NOISE  |       213 | -0.009 (0.071) |  38% | +0.120 (  2148)     | 
+   RSI US30_U BRK filter TREND                | RSI    |       166 | -0.017 (0.137) |  28% | +0.005 (  1925)     | 
+   TI-FX PINBALL                              | TI-FX  |       370 | -0.018 (0.128) |  31% | -0.181 (  3839)     | 
+   RSI US30_U BRK 0.5 ATR let run             | RSI    |       432 | -0.019 (0.200) |  10% | -0.216 (  5212)     | 
+   VET PTJ PULL                               | VET    |       228 | -0.021 (0.149) |  26% | -0.111 (  4912)     | 
+   NOISE SPX500 0.25                          | NOISE  |       235 | -0.021 (0.080) |  35% | +0.044 (  2180)     | 
+   GOLD SWEEP H1>M5 20 RANGE                  | GOLD   |       457 | -0.022 (0.144) |  16% | -0.193 (  4018)     | 
+   RSI US30_U BRK 1 ATR let run               | RSI    |       356 | -0.022 (0.142) |  19% | -0.071 (  4225)     | 
+   NOISE US30_U 0.5                           | NOISE  |       215 | -0.024 (0.041) |  33% | +0.005 (  2225)     | 
+   TI-IDX VA-RETEST                           | TI-IDX |       318 | -0.027 (0.066) |  41% | -0.027 (  3209)     | 
+   TI-IDX PD-BREAK                            | TI-IDX |       451 | -0.027 (0.090) |  35% | -0.027 (  4495)     | 
+   TI-FX VA-80                                | TI-FX  |       534 | -0.032 (0.045) |  54% | -0.043 (  5468)     | 
+   CR-IDX VWAPTREND                           | CR-IDX |      5770 | -0.038 (0.029) |  22% | -0.056 ( 58052)     | 
+   NOISE US30_U 0.25                          | NOISE  |       215 | -0.042 (0.079) |  33% | +0.048 (  2225)     | 
+   CR-FX VOLBO                                | CR-FX  |      1183 | -0.042 (0.047) |  43% | -0.049 ( 12889)     | 
+   ORB US30_U plain breakout                  | ORB    |       252 | -0.049 (0.062) |  40% | -0.001 (  2542)     | 
+   RSI US30_U BRK 1 ATR RSI50                 | RSI    |       369 | -0.050 (0.123) |  23% | -0.055 (  4354)     | 
+   TI-IDX PINBALL                             | TI-IDX |        77 | -0.051 (0.094) |  48% | -0.065 (   950)     | 
+   RSI US30_U BRK 0.25 ATR RSI50              | RSI    |       496 | -0.051 (0.282) |   6% | -0.275 (  5874)     | 
+   TI-FX 8020                                 | TI-FX  |       182 | -0.052 (0.146) |  34% | -0.109 (  1875)     | 
+   TI-FX DBB-D                                | TI-FX  |       292 | -0.053 (0.048) |  27% | -0.063 (  2828)     | 
+   TI-IDX DBB-D                               | TI-IDX |        97 | -0.057 (0.090) |  29% | +0.027 (   878)     | 
+   ORB NAS100 plain breakout                  | ORB    |       254 | -0.057 (0.067) |  42% | +0.049 (  2551)     | 
+   ORB NAS100 retest 0.5 exit 2R              | ORB    |       228 | -0.062 (0.087) |  34% | -0.023 (  2176)     | 
+   GOLD BOUNCE True 2R                        | GOLD   |        77 | -0.067 (0.144) |  32% | -0.153 (   687)     | 
+   TI-IDX VA-FAIL                             | TI-IDX |       379 | -0.068 (0.043) |  61% | -0.031 (  4149)     | 
+   GOLD SWEEP H4>M15 10 2R                    | GOLD   |       174 | -0.069 (0.109) |  32% | -0.121 (  1581)     | 
+   RSI US30_U BRK 0.5 ATR RSI50               | RSI    |       439 | -0.072 (0.175) |  13% | -0.175 (  5290)     | 
+   TI-IDX 8020                                | TI-IDX |        53 | -0.082 (0.180) |  34% | -0.121 (   677)     | 
+   RSI SPX500 BRK filter VOL15                | RSI    |       153 | -0.082 (0.139) |  29% | -0.118 (  1578)     | 
+   VET TURTLE 20 1U                           | VET    |       606 | -0.083 (0.061) |  33% | -0.062 ( 12331)     | 
+   TI-FX INSIDE2                              | TI-FX  |        34 | -0.093 (0.211) |  44% | -0.049 (   280)     | 
+   RSI NAS100 BRK filter VOL15                | RSI    |        67 | -0.100 (0.177) |  27% | +0.035 (  1257)     | 
+   TI-IDX PD-SWEEP                            | TI-IDX |       374 | -0.104 (0.056) |  36% | -0.022 (  3739)     | 
+   TI-FX HG-H4                                | TI-FX  |        54 | -0.109 (0.215) |  37% | -0.175 (   616)     | 
+   GOLD BOUNCE False 2R                       | GOLD   |       212 | -0.110 (0.087) |  31% | -0.149 (  2184)     | 
+   VET BRANDT 16wk MM                         | VET    |       105 | -0.110 (0.205) |  26% | +0.015 (  1746)     | 
+   RSI SPX500 BRK 0.5 ATR let run             | RSI    |       458 | -0.121 (0.160) |   9% | -0.286 (  5446)     | 
+   RSI SPX500 OPEN 0.5 ATR let run            | RSI    |        65 | -0.124 (0.420) |   8% | -0.272 (   626)     | 
+   RSI SPX500 BRK filter VOL20                | RSI    |       112 | -0.126 (0.144) |  29% | -0.116 (  1105)     | 
+   CR-FX RSI2                                 | CR-FX  |        86 | -0.129 (0.050) |  50% | -0.012 (   987)     | 
+   RSI US30_U BRK filter VOL20                | RSI    |        70 | -0.133 (0.136) |  33% | +0.032 (   940)     | 
+   ORB US30_U retest 0.5 exit END             | ORB    |       218 | -0.133 (0.109) |  28% | +0.008 (  2194)     | 
+   VET KOVNER                                 | VET    |       381 | -0.135 (0.094) |  28% | -0.114 (  7792)     | 
+   TI-IDX HG-H1                               | TI-IDX |        53 | -0.136 (0.154) |  43% | -0.149 (   871)     | 
+   TI-FX VA-FAIL                              | TI-FX  |      1384 | -0.136 (0.023) |  54% | -0.103 ( 14305)     | 
+   RSI SPX500 BRK 0.5 ATR RSI50               | RSI    |       459 | -0.138 (0.148) |  11% | -0.280 (  5508)     | 
+   RSI NAS100 OPEN 0.25 ATR RSI50             | RSI    |        81 | -0.138 (0.545) |   4% | +0.363 (   897)     | 
+   ORB SPX500 retest 0.25 exit 2R             | ORB    |       195 | -0.140 (0.097) |  29% | -0.151 (  1845)     | 
+   TI-FX PD-BREAK                             | TI-FX  |      1308 | -0.140 (0.079) |  24% | -0.110 ( 14054)     | 
+   NOISE US30_U 0.1                           | NOISE  |       215 | -0.140 (0.163) |  21% | +0.050 (  2225)     | 
+   GOLD SWEEP H1>M5 20 2R                     | GOLD   |       463 | -0.144 (0.068) |  30% | -0.194 (  4065)     | 
+   RSI US30_U OPEN 0.5 ATR RSI50              | RSI    |        94 | -0.153 (0.400) |   6% | -0.167 (   790)     | 
+   TI-FX PD-SWEEP                             | TI-FX  |       955 | -0.153 (0.039) |  35% | -0.092 (  9968)     | 
+   CR-IDX EMACLOUD                            | CR-IDX |       788 | -0.154 (0.062) |  26% | -0.026 (  7875)     | 
+   NOISE SPX500 0.1                           | NOISE  |       235 | -0.156 (0.124) |  23% | +0.039 (  2180)     | 
+   VET PTJ BRK                                | VET    |       482 | -0.156 (0.114) |  17% | -0.058 (  8826)     | 
+   CR-IDX STRAT212                            | CR-IDX |       460 | -0.157 (0.065) |  31% | -0.135 (  5585)     | 
+   ORB US30_U retest 0.5 exit 2R              | ORB    |       218 | -0.167 (0.084) |  31% | -0.052 (  2194)     | 
+   RSI US30_U OPEN filter TREND               | RSI    |        43 | -0.174 (0.328) |  14% | +0.103 (   365)     | 
+   GOLD SWEEP H1>M5 10 2R                     | GOLD   |       679 | -0.175 (0.054) |  29% | -0.213 (  6856)     | 
+   VET BRANDT 8wk TR                          | VET    |       165 | -0.180 (0.111) |  25% | -0.036 (  3362)     | 
+   RSI US30_U BRK filter VOL15                | RSI    |       113 | -0.181 (0.118) |  30% | -0.004 (  1379)     | 
+   RSI SPX500 BRK filter DESK                 | RSI    |        34 | -0.184 (0.301) |  29% | -0.052 (   286)     | 
+   GOLD SWEEP H1>M5 10 RANGE                  | GOLD   |       666 | -0.185 (0.093) |  15% | -0.243 (  6602)     | 
+   TI-FX FAKEY-D                              | TI-FX  |       106 | -0.202 (0.128) |  29% | -0.099 (   878)     | 
+   TI-FX VA-RETEST                            | TI-FX  |      1107 | -0.202 (0.043) |  30% | -0.151 ( 11349)     | 
+   CR-IDX VOLBO                               | CR-IDX |       540 | -0.226 (0.054) |  34% | -0.134 (  5262)     | 
+   VET SEYKOTA                                | VET    |       250 | -0.229 (0.163) |  17% | -0.057 (  4896)     | 
+   RSI NAS100 BRK filter VOL20                | RSI    |        30 | -0.230 (0.188) |  30% | +0.078 (   770)     | 
+   TI-IDX FAKEY-H4                            | TI-IDX |       209 | -0.232 (0.106) |  27% | -0.095 (  2121)     | 
+   CR-FX EMACLOUD                             | CR-FX  |      2859 | -0.233 (0.041) |  21% | -0.182 ( 28441)     | 
+   VET TURTLE 55 1U                           | VET    |       307 | -0.237 (0.077) |  28% | -0.053 (  5742)     | 
+   RSI SPX500 BRK 0.25 ATR RSI50              | RSI    |       521 | -0.238 (0.175) |   5% | -0.469 (  6041)     | 
+   TI-FX FAKEY-H4                             | TI-FX  |       617 | -0.238 (0.055) |  28% | -0.148 (  6292)     | 
+   VET TURTLE 20 4U                           | VET    |       657 | -0.238 (0.179) |  22% | -0.205 ( 13252)     | 
+   RSI SPX500 BRK 0.25 ATR let run            | RSI    |       521 | -0.242 (0.185) |   4% | -0.475 (  6018)     | 
+   RSI US30_U OPEN 0.5 ATR let run            | RSI    |        94 | -0.273 (0.389) |   4% | -0.245 (   790)     | 
+   TI-FX HG-H1                                | TI-FX  |       295 | -0.302 (0.075) |  33% | -0.270 (  2630)     | 
+   VET SOUP TRAIL                             | VET    |       737 | -0.306 (0.103) |  13% | -0.253 ( 14168)     | 
+   VET SOUP 5R                                | VET    |       721 | -0.319 (0.087) |  13% | -0.230 ( 13836)     | 
+   VET BRANDT 8wk MM                          | VET    |       161 | -0.322 (0.109) |  26% | -0.013 (  3221)     | 
+   GOLD BOUNCE False TL                       | GOLD   |        33 | -0.329 (0.230) |  21% | -0.230 (   248)     | 
+   RSI NAS100 OPEN 0.25 ATR let run           | RSI    |        81 | -0.402 (0.419) |   2% | +0.540 (   897)     | 
+   RSI US30_U OPEN 0.25 ATR RSI50             | RSI    |        94 | -0.427 (0.406) |   3% | -0.035 (   795)     | 
+   RSI US30_U BRK filter DESK                 | RSI    |        25 | -0.449 (0.146) |  28% | -0.103 (   336)     | 
+   CR-FX STRAT212                             | CR-FX  |      1792 | -0.456 (0.037) |  21% | -0.366 ( 18353)     | 
+   VET TURTLE 55 4U                           | VET    |       353 | -0.550 (0.206) |  17% | -0.180 (  6724)     | 
+   RSI US30_U OPEN 0.25 ATR let run           | RSI    |        94 | -0.638 (0.360) |   1% | -0.120 (   795)     | 
+   RSI SPX500 OPEN 0.25 ATR let run           | RSI    |        65 | -0.647 (0.351) |   2% | -0.474 (   631)     | 
+   RSI SPX500 OPEN 0.25 ATR RSI50             | RSI    |        65 | -0.720 (0.237) |   3% | -0.456 (   631)     | 
+   RSI SPX500 OPEN filter VOL15               | RSI    |        19 | +0.434 (0.547) |  26% | -0.021 (   137)     |   (<20 trades)
+   TI-IDX HG-H4                               | TI-IDX |        17 | -0.145 (0.308) |  35% | +0.113 (   217)     |   (<20 trades)
+   GOLD BOUNCE True TL                        | GOLD   |        17 | -0.310 (0.312) |  24% | -0.397 (    71)     |   (<20 trades)
+   TI-IDX FAKEY-D                             | TI-IDX |        10 | +0.500 (0.474) |  50% | -0.033 (   181)     |   (<20 trades)
+   RSI NAS100 BRK filter DESK                 | RSI    |        10 | -0.119 (0.482) |  20% | -0.087 (   254)     |   (<20 trades)
+   RSI SPX500 OPEN filter VOL20               | RSI    |        10 | +0.412 (0.842) |  20% | +0.061 (    73)     |   (<20 trades)
+   RSI SPX500 OPEN filter EXT                 | RSI    |        10 | -0.941 (0.056) |   0% | +0.619 (    50)     |   (<20 trades)
+   RSI US30_U OPEN filter EXT                 | RSI    |         9 | +0.858 (0.908) |  33% | -0.518 (    78)     |   (<20 trades)
+   RSI US30_U OPEN filter VOL15               | RSI    |         5 | +3.106 (2.217) |  60% | -0.064 (   136)     |   (<20 trades)
+   TI-IDX INSIDE2                             | TI-IDX |         4 | -0.372 (0.327) |  50% | -0.105 (    42)     |   (<20 trades)
+   RSI NAS100 OPEN filter EXT                 | RSI    |         4 | -1.000 (0.000) |   0% | -0.058 (    85)     |   (<20 trades)
+   RSI SPX500 OPEN filter DESK                | RSI    |         2 | -1.000 (0.000) |   0% | +0.490 (     6)     |   (<20 trades)
+   RSI NAS100 OPEN filter VOL15               | RSI    |         0 | +nan (nan) | nan% | +0.280 (   115)     |   (<20 trades)
+   RSI NAS100 OPEN filter VOL20               | RSI    |         0 | +nan (nan) | nan% | -0.165 (    60)     |   (<20 trades)
+   RSI NAS100 OPEN filter DESK                | RSI    |         0 | +nan (nan) | nan% | -0.930 (     5)     |   (<20 trades)
+   RSI US30_U OPEN filter VOL20               | RSI    |         0 | +nan (nan) | nan% | +0.164 (    62)     |   (<20 trades)
+   RSI US30_U OPEN filter DESK                | RSI    |         0 | +nan (nan) | nan% | -0.490 (     9)     |   (<20 trades)
+
+######## SUMMARY ########
+   versions with >= 20 trades last year: 156 of 173
+   positive last year: 62;  >= +0.5 R: 13;  >= +1.0 R: 10
+   positive in the earlier years: 53;  positive in both: 35
+   rank correlation, earlier years vs last year: +0.55
+   TI-FX  :  14 versions, last-year median -0.123 R, best +0.029
+   TI-IDX :  10 versions, last-year median -0.062 R, best -0.009
+   CR-FX  :   4 versions, last-year median -0.181 R, best -0.042
+   CR-IDX :   6 versions, last-year median -0.096 R, best +0.149
+   VET    :  16 versions, last-year median -0.168 R, best +0.099
+   RSI    :  71 versions, last-year median +0.071 R, best +1.616
+   NOISE  :   9 versions, last-year median -0.021 R, best +0.124
+   ORB    :  15 versions, last-year median +0.004 R, best +0.104
+   GOLD   :  11 versions, last-year median -0.069 R, best +0.223
+   versions >= +1.0 R last year that ALSO beat the random-direction check (z > 2): ['RSI NAS100 OPEN 1.5 ATR RSI50', 'RSI NAS100 OPEN filter SPREAD', 'RSI NAS100 OPEN 1.5 ATR let run', 'RSI SPX500 OPEN 1.5 ATR RSI50', 'RSI SPX500 OPEN filter SPREAD', 'RSI SPX500 OPEN 1.5 ATR let run']

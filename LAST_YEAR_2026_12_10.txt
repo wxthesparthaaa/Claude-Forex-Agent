@@ -1,0 +1,92 @@
+WINDOW 2025-12-10 .. 2026-12-10 (one year)
+
+== 1. AI DESK filters on the RSI entries (live exit: 1.5 ATR stop, RSI back through 50) ==
+   cell                                       |    n | net R (se)      | win
+   NAS100 BRK no filter                       |  316 | +0.181 (0.133) | win  30%
+   NAS100 BRK VOL15                           |   67 | -0.100 (0.177) | win  27%
+   NAS100 BRK VOL20                           |   30 | -0.230 (0.188) | win  30%
+   NAS100 BRK EXT                             |  169 | +0.071 (0.132) | win  34%
+   NAS100 BRK TREND                           |  162 | +0.137 (0.171) | win  31%
+   NAS100 BRK SPREAD                          |  310 | +0.189 (0.136) | win  30%
+   NAS100 BRK DESK                            |   10 | -0.119 (0.482) | win  20%
+   NAS100 OPEN no filter                      |   70 | +1.401 (0.471) | win  39%
+   NAS100 OPEN VOL15                          |    0 | +nan (nan) | win   0%
+   NAS100 OPEN VOL20                          |    0 | +nan (nan) | win   0%
+   NAS100 OPEN EXT                            |    4 | -1.000 (0.000) | win   0%
+   NAS100 OPEN TREND                          |   40 | +0.958 (0.511) | win  40%
+   NAS100 OPEN SPREAD                         |   70 | +1.401 (0.471) | win  39%
+   NAS100 OPEN DESK                           |    0 | +nan (nan) | win   0%
+   SPX500 BRK no filter                       |  331 | +0.122 (0.118) | win  29%
+   SPX500 BRK VOL15                           |  153 | -0.082 (0.139) | win  29%
+   SPX500 BRK VOL20                           |  112 | -0.126 (0.144) | win  29%
+   SPX500 BRK EXT                             |  188 | +0.074 (0.132) | win  34%
+   SPX500 BRK TREND                           |  165 | +0.177 (0.175) | win  28%
+   SPX500 BRK SPREAD                          |  331 | +0.122 (0.118) | win  29%
+   SPX500 BRK DESK                            |   34 | -0.184 (0.301) | win  29%
+   SPX500 OPEN no filter                      |   59 | +1.264 (0.553) | win  31%
+   SPX500 OPEN VOL15                          |   19 | +0.434 (0.547) | win  26%
+   SPX500 OPEN VOL20                          |   10 | +0.412 (0.842) | win  20%
+   SPX500 OPEN EXT                            |   10 | -0.941 (0.056) | win   0%
+   SPX500 OPEN TREND                          |   30 | +0.780 (0.678) | win  23%
+   SPX500 OPEN SPREAD                         |   59 | +1.264 (0.553) | win  31%
+   SPX500 OPEN DESK                           |    2 | -1.000 (0.000) | win   0%
+   US30_U BRK no filter                       |  330 | +0.000 (0.104) | win  29%
+   US30_U BRK VOL15                           |  113 | -0.181 (0.118) | win  30%
+   US30_U BRK VOL20                           |   70 | -0.133 (0.136) | win  33%
+   US30_U BRK EXT                             |  180 | +0.072 (0.136) | win  31%
+   US30_U BRK TREND                           |  166 | -0.017 (0.137) | win  28%
+   US30_U BRK SPREAD                          |  326 | -0.004 (0.105) | win  29%
+   US30_U BRK DESK                            |   25 | -0.449 (0.146) | win  28%
+   US30_U OPEN no filter                      |   88 | +0.000 (0.251) | win  22%
+   US30_U OPEN VOL15                          |    5 | +3.106 (2.217) | win  60%
+   US30_U OPEN VOL20                          |    0 | +nan (nan) | win   0%
+   US30_U OPEN EXT                            |    9 | +0.858 (0.908) | win  33%
+   US30_U OPEN TREND                          |   43 | -0.174 (0.328) | win  14%
+   US30_U OPEN SPREAD                         |   88 | +0.000 (0.251) | win  22%
+   US30_U OPEN DESK                           |    0 | +nan (nan) | win   0%
+
+== 2. CAVEMAN opening-range retest ==
+   cell                                       |    n | net R (se)      | win  | gross-null
+   NAS100 plain breakout (reference)          |  254 | -0.057 (0.067) | win  42% | gross-null -0.026 (z -0.3)
+   NAS100 retest zone 0.25 exit 2R            |  202 | +0.041 (0.100) | win  35% | gross-null -0.045 (z -0.4)
+   NAS100 retest zone 0.25 exit END           |  202 | +0.054 (0.223) | win  16% | gross-null -0.025 (z -0.1)
+   NAS100 retest zone 0.5 exit 2R             |  228 | -0.062 (0.087) | win  34% | gross-null -0.081 (z -0.8)
+   NAS100 retest zone 0.5 exit END            |  228 | +0.003 (0.128) | win  29% | gross-null -0.013 (z -0.1)
+   SPX500 plain breakout (reference)          |  254 | +0.026 (0.081) | win  42% | gross-null +0.023 (z +0.2)
+   SPX500 retest zone 0.25 exit 2R            |  195 | -0.140 (0.097) | win  29% | gross-null -0.183 (z -1.2)
+   SPX500 retest zone 0.25 exit END           |  195 | +0.104 (0.212) | win  15% | gross-null +0.015 (z +0.0)
+   SPX500 retest zone 0.5 exit 2R             |  220 | +0.044 (0.095) | win  35% | gross-null +0.024 (z +0.2)
+   SPX500 retest zone 0.5 exit END            |  220 | +0.075 (0.141) | win  26% | gross-null -0.020 (z -0.1)
+   US30_U plain breakout (reference)          |  252 | -0.049 (0.062) | win  40% | gross-null -0.040 (z -0.4)
+   US30_U retest zone 0.25 exit 2R            |  198 | +0.004 (0.099) | win  34% | gross-null -0.019 (z -0.1)
+   US30_U retest zone 0.25 exit END           |  198 | +0.077 (0.191) | win  19% | gross-null +0.106 (z +0.4)
+   US30_U retest zone 0.5 exit 2R             |  218 | -0.167 (0.084) | win  31% | gross-null -0.113 (z -0.9)
+   US30_U retest zone 0.5 exit END            |  218 | -0.133 (0.109) | win  28% | gross-null -0.086 (z -0.5)
+
+== 3/4. GOLD time-frame sweep and trend-line bounce ==
+   cell                                       |    n | net R (se)      | win  | gross-null
+   SWEEP H1>M5 L10 RANGE                      |  666 | -0.185 (0.093) | win  15% | gross-null -0.089 (z -0.6)
+   SWEEP H1>M5 L10 2R                         |  679 | -0.175 (0.054) | win  29% | gross-null -0.074 (z -1.0)
+   SWEEP H1>M5 L20 RANGE                      |  457 | -0.022 (0.144) | win  16% | gross-null +0.073 (z +0.3)
+   SWEEP H1>M5 L20 2R                         |  463 | -0.144 (0.068) | win  30% | gross-null -0.025 (z -0.3)
+   SWEEP H4>M15 L10 RANGE                     |  169 | +0.007 (0.252) | win  15% | gross-null +0.073 (z +0.2)
+   SWEEP H4>M15 L10 2R                        |  174 | -0.069 (0.109) | win  32% | gross-null -0.023 (z -0.2)
+   SWEEP H4>M15 L20 RANGE                     |  106 | +0.223 (0.390) | win  19% | gross-null +0.259 (z +0.5)
+   SWEEP H4>M15 L20 2R                        |  107 | +0.114 (0.155) | win  37% | gross-null +0.172 (z +0.8)
+   BOUNCE H4 filter TL                        |   17 | -0.310 (0.312) | win  24% | gross-null -0.604 (z -0.8)
+   BOUNCE H4 filter 2R                        |   77 | -0.067 (0.144) | win  32% | gross-null -0.048 (z -0.2)
+   BOUNCE no filter TL                        |   33 | -0.329 (0.230) | win  21% | gross-null -0.147 (z -0.4)
+   BOUNCE no filter 2R                        |  212 | -0.110 (0.087) | win  31% | gross-null -0.065 (z -0.5)
+
+== RANKED (net R per trade, last year, cells with >= 20 trades) ==
+   +1.401  n=  70  desk NAS100 OPEN no filter
+   +1.401  n=  70  desk NAS100 OPEN SPREAD
+   +1.264  n=  59  desk SPX500 OPEN no filter
+   +1.264  n=  59  desk SPX500 OPEN SPREAD
+   +0.958  n=  40  desk NAS100 OPEN TREND
+   +0.780  n=  30  desk SPX500 OPEN TREND
+   +0.223  n= 106  gold SWEEP H4>M15 L20 RANGE
+   +0.189  n= 310  desk NAS100 BRK SPREAD
+   +0.181  n= 316  desk NAS100 BRK no filter
+   +0.177  n= 165  desk SPX500 BRK TREND
+   cells tested: 69; with >= +1.0 R and >= 20 trades: ['desk NAS100 OPEN no filter', 'desk NAS100 OPEN SPREAD', 'desk SPX500 OPEN no filter', 'desk SPX500 OPEN SPREAD']

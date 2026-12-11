@@ -12596,3 +12596,25 @@ Research result: 2026-12-07, 2 ideas tested, 0 credible
 Verified: the live rule code reproduces the research trades exactly on real NAS100 data 2016-01..2026-12-04 (2361 of 2361); a read-only run on today's prices worked; no order was placed while building; 647 tests pass.
 NETTING (the account has hedgingEnabled False, so an order the other way would close another strategy's trade): all three index strategies now check positions and place orders under one lock; NAS100 Momentum and RSI Open never open against an open position; RSI Breakout is no longer blocked by a NAS100 Momentum trade in the SAME direction (it would otherwise have lost about 15% of its NAS100 entries) and is still blocked by the opposite one (0.9% of its NAS100 entries, 2016-2026 replay); the momentum rule itself was never opposite an RSI Breakout trade at its entry time in that replay, and joins one the same way on 57% of entries, so NAS100 risk can stack.
 Test safety: tests/conftest.py now removes the broker credentials in every test (app.py loads .env at import), and patches the RSI Open and NAS100 Momentum Telegram sends.
+
+## 2026-12-08 -- research (user: interviews with famous veteran traders, popular ones; find R per trade of at least 1)
+Veteran-trader rules (rebuilt from secondary write-ups; popularity judged by YouTube view counts only): 16 cells on 50 instruments, 2005-2026, real spreads plus a holding-cost assumption. None reached +1 R and none has a real edge in 2016-2025. Several trend methods worked in 2005-2015 and stopped after 2016.
+Follow-up, pre-registered after that result: tighter stops and let-run exits on the entries that already have an edge here (NAS100). No cell reached +1 R in 2021-25. Closest honest candidate: RSI Open held to 15:55 New York instead of exiting at RSI 50 (net +0.63 R in 2021-25, +1.20 R on 85 trades since 2025-10, +0.30 R in 2016-20); US30 does not show it. Not built: the live bot is unchanged.
+
+## 2026-12-10 -- research (user: four social-media ideas)
+AI trading desk filters, the 15-minute opening-range retest, the gold time-frame sweep and the gold trend-line bounce: all ruled out (details in RESEARCH_INDEX section H). Nothing built; live bot unchanged.
+
+## 2026-12-10 -- live entry delay of the index RSI add-ons (user: why does the bot enter 2 minutes late)
+Cause: until the 2026-12-05 fix the RSI checks ran on a 5-minute interval timer whose phase was set by the last restart, so orders went in 14-275 s after the bar close (3 Dec: 125 s; NAS100 RSI Open filled 34.5 points above the bar open, +0.55 R worse, and was stopped where the backtest trade made +3.1 R).
+Since the fix (cron at 20 and 50 s after each close) all 26 index entries went in 22-31 s after the close. Fill versus the bar open the backtest assumes: before the fix average +0.175 R worse (n 6), after +0.034 R (n 26, median +0.023; single fills swing about +-1 R at the open).
+OANDA marks a completed M5 bar within about 1 s of the close (measured at 14:25 and 14:30 UTC on 2026-12-10), so the first pass could move from 20 s to about 5 s with the 20/50 s passes kept as fallbacks. Not changed: needs the user's go-ahead (a deploy restarts the bot).
+
+## 2026-12-10 -- research (user: three more videos)
+Gold 09:30 opening range + 200 EMA + flip-zone entry (fxtradewithpat), and re-reviews of the gold time-frame sweep (rebuilt with swing-high levels and pullback-low targets as drawn in the video) and the gold trend-line bounce (rules unchanged from the earlier test): none shows an edge; details in RESEARCH_INDEX section H. Nothing built; live bot unchanged.
+Update to the entry-delay entry above: the 5-second first pass was made and pushed on 2026-12-10 at the user's request (commit 6992e831f); restart confirmed about 15:14 UTC.
+
+## 2026-12-11 -- research (user: test the video ideas on major pairs and commodities, three more videos)
+New read-only OANDA downloads: M5 bid/ask 2016-on for the 7 USD majors and 11 commodities; M1 bid/ask 2019-on (09:00-16:00 New York only) for all 19 instruments (scripts/research_xau_m5_fetch_2026_12_10.py now takes a list and skips saved files; new scripts/research_m1_fetch_2026_12_10.py). The three gold ideas and the three new opening-range videos (3-candle retest, 15-minute range retest, first-candle rule) show no edge on either universe; details in RESEARCH_INDEX section H. Two floating-point bugs in the zero-spread / null columns found and fixed (see the index). Nothing built; live bot unchanged.
+
+## 2026-12-11 -- research (user: fill in what the video creators leave out)
+Read-only M1 download for NAS100 / SPX500 / US30 (2019 on). scripts/research_video_ideas_completed_2026_12_11.py tests 384 gap-filled versions of the opening-range, first-candle, sweep and trend-line videos with a 2016-20 walk-forward pick per idea. No real edge; the only consistently positive version is the NAS100 opening-range break with the RSI Open stop and exit (+0.17 R holdout, flat last 12 months), weaker than the live RSI Open. Nothing built; live bot unchanged.

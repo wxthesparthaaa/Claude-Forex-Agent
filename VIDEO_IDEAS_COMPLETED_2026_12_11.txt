@@ -1,0 +1,83 @@
+   [I2 first-candle rule / SPX500_USD: 8 configs]
+   [I2 first-candle rule / US30_USD: 8 configs]
+   [I2 first-candle rule / NAS100_USD: 8 configs]
+   [I2 first-candle rule / XAU_USD: 8 configs]
+   [I1 opening-range retest / XAU_USD: 24 configs]
+   [I1 opening-range retest / SPX500_USD: 24 configs]
+   [I1 opening-range retest / NAS100_USD: 24 configs]
+   [I1 opening-range retest / US30_USD: 24 configs]
+   [I3 liquidity sweep / NAS100_USD: 24 configs]
+   [I3 liquidity sweep / XAU_USD: 24 configs]
+   [I3 liquidity sweep / EUR_USD: 24 configs]
+   [I3 liquidity sweep / GBP_USD: 24 configs]
+   [I4 trend-line bounce / NAS100_USD: 24 configs]
+   [I4 trend-line bounce / XAU_USD: 24 configs]
+   [I4 trend-line bounce / GBP_USD: 24 configs]
+   [I4 trend-line bounce / EUR_USD: 24 configs]
+
+######## WALK-FORWARD SELECTION (2016-2020 net R; I2 2019-2020) ########
+
+   I1 opening-range retest: 96 configs, 96 with >= 100 discovery trades
+      rank  market       config                              | disc net (n)    | holdout net (n) | last 12 mo (n)
+         1  NAS100_USD   ('break', 'gap', 'atr', 'hold')     | +0.160 ( 478) | +0.167 ( 479) | -0.001 ( 99)
+         2  NAS100_USD   ('break', 'ema200', 'atr', 'hold')  | +0.116 (1046) | +0.144 ( 994) | -0.092 (209)
+         3  NAS100_USD   ('retest', 'gap', 'atr', 'hold')    | +0.109 ( 397) | +0.255 ( 392) | +0.265 ( 86)
+         4  NAS100_USD   ('break', 'none', 'atr', 'hold')    | +0.084 (1252) | +0.141 (1212) | -0.135 (252)
+         5  NAS100_USD   ('break', 'gap', 'range', 'hold')   | +0.053 ( 478) | +0.110 ( 479) | +0.124 ( 99)
+      HINDSIGHT best holdout (not evidence): NAS100_USD ('retest', 'gap', 'atr', 'hold') holdout +0.255 (392), discovery +0.109 (397), last 12 mo +0.265 (86)
+      configs with holdout net > 0 (n >= 50): 61 of 96
+
+   I2 first-candle rule: 32 configs, 32 with >= 40 discovery trades
+      rank  market       config                              | disc net (n)    | holdout net (n) | last 12 mo (n)
+         1  NAS100_USD   ('engulf', 'hold', 'gap')           | +0.705 (  79) | +0.257 ( 186) | -0.114 ( 46)
+         2  NAS100_USD   ('engulf', 'hold', 'none')          | +0.213 ( 150) | +0.226 ( 369) | -0.366 ( 82)
+         3  NAS100_USD   ('engulf', '3R', 'none')            | +0.189 ( 150) | +0.036 ( 369) | -0.343 ( 82)
+         4  US30_USD     ('atr', 'hold', 'none')             | +0.176 ( 148) | -0.119 ( 404) | +0.312 ( 77)
+         5  US30_USD     ('atr', 'hold', 'gap')              | +0.156 (  72) | -0.077 ( 197) | -0.134 ( 42)
+      HINDSIGHT best holdout (not evidence): SPX500_USD ('atr', 'hold', 'gap') holdout +0.423 (177), discovery -0.080 (79), last 12 mo +0.253 (35)
+      configs with holdout net > 0 (n >= 50): 16 of 32
+
+   I3 liquidity sweep: 96 configs, 74 with >= 100 discovery trades
+      rank  market       config                              | disc net (n)    | holdout net (n) | last 12 mo (n)
+         1  XAU_USD      ('swing', 'ny', 'wick', '2R')       | +0.163 ( 110) | -0.164 ( 115) | -0.393 ( 20)
+         2  NAS100_USD   ('swing', 'london', 'wick', 'hold') | +0.130 ( 148) | -0.189 ( 187) | -0.308 ( 32)
+         3  XAU_USD      ('swing', 'ny', 'atr', '2R')        | +0.123 ( 120) | -0.306 ( 118) | +0.085 ( 20)
+         4  XAU_USD      ('swing', 'ny', 'wick', 'hold')     | +0.094 ( 110) | -0.270 ( 115) | -0.163 ( 20)
+         5  EUR_USD      ('swing', 'london', 'wick', 'hold') | +0.073 ( 320) | -0.196 ( 268) | -0.571 ( 33)
+      HINDSIGHT best holdout (not evidence): NAS100_USD ('pdhl', 'ny', 'wick', 'hold') holdout +0.272 (133), discovery -0.162 (132), last 12 mo -0.428 (32)
+      configs with holdout net > 0 (n >= 50): 20 of 96
+
+   I4 trend-line bounce: 96 configs, 32 with >= 100 discovery trades
+      rank  market       config                              | disc net (n)    | holdout net (n) | last 12 mo (n)
+         1  XAU_USD      (2, 'h4', 'sessions', 'hold')       | +0.040 ( 138) | +0.035 ( 139) | +0.027 ( 34)
+         2  NAS100_USD   (2, 'd1', 'sessions', 'hold')       | +0.003 ( 220) | +0.331 ( 191) | -0.203 ( 42)
+         3  NAS100_USD   (2, 'd1', 'any', 'hold')            | -0.000 ( 435) | -0.013 ( 382) | -0.023 ( 86)
+         4  XAU_USD      (2, 'd1', 'sessions', 'hold')       | -0.073 ( 210) | +0.131 ( 236) | +0.544 ( 45)
+         5  GBP_USD      (2, 'd1', 'any', 'hold')            | -0.085 ( 482) | -0.298 ( 476) | -0.081 (113)
+      HINDSIGHT best holdout (not evidence): NAS100_USD (2, 'd1', 'sessions', 'hold') holdout +0.331 (191), discovery +0.003 (220), last 12 mo -0.203 (42)
+      configs with holdout net > 0 (n >= 50): 7 of 34
+
+######## THE PICKS, TESTED (K=4) ########
+   pick                                                        period     |     n | net R (se)      | +20% spr | gross-null      | win | avg win | trades/wk
+   I1 opening-range retest: NAS100_USD ('break', 'gap', 'atr', 'hold') 2016-20    |   478 | +0.160 (0.103) | +0.157 | +0.261 (z +2.2) |  27% | +3.32 |   1.8
+                                                                2021-25    |   479 | +0.167 (0.096) | +0.158 | +0.266 (z +2.2) |  28% | +3.14 |   1.9
+                                                                2025-26    |   117 | -0.032 (0.181) | -0.033 | -0.042 (z -0.2) |  25% | +2.88 |   1.9
+                                                                last 12 mo |    99 | -0.001 (0.197) | -0.002 | -0.029 (z -0.1) |  26% | +2.77 |   1.9
+   I2 first-candle rule: NAS100_USD ('engulf', 'hold', 'gap')   2016-20    |    79 | +0.705 (0.517) | +0.675 | +0.906 (z +1.4) |  16% | +9.36 |   0.3
+                                                                2021-25    |   186 | +0.257 (0.258) | +0.244 | +0.389 (z +1.2) |  15% | +7.65 |   0.8
+                                                                2025-26    |    52 | -0.216 (0.360) | -0.222 | -0.462 (z -0.8) |  10% | +7.15 |   0.8
+                                                                last 12 mo |    46 | -0.114 (0.405) | -0.121 | -0.456 (z -0.7) |  11% | +7.15 |   0.9
+   I3 liquidity sweep: XAU_USD ('swing', 'ny', 'wick', '2R')    2016-20    |   110 | +0.163 (0.131) | +0.183 | +0.389 (z +2.3) |  42% | +1.71 |   0.4
+                                                                2021-25    |   115 | -0.164 (0.120) | -0.257 | -0.042 (z -0.2) |  30% | +1.78 |   0.5
+                                                                2025-26    |    23 | -0.211 (0.255) | -0.213 | -0.214 (z -0.7) |  30% | +1.50 |   0.4
+                                                                last 12 mo |    20 | -0.393 (0.241) | -0.394 | -0.405 (z -1.4) |  25% | +1.30 |   0.4
+   I4 trend-line bounce: XAU_USD (2, 'h4', 'sessions', 'hold')  2016-20    |   138 | +0.040 (0.295) | -0.002 | +0.230 (z +0.7) |  21% | +3.75 |   0.5
+                                                                2021-25    |   139 | +0.035 (0.205) | +0.014 | +0.030 (z +0.1) |  24% | +3.28 |   0.6
+                                                                2025-26    |    39 | +0.007 (0.366) | -0.001 | -0.420 (z -0.6) |  26% | +2.86 |   0.6
+                                                                last 12 mo |    34 | +0.027 (0.411) | +0.022 | -0.522 (z -0.7) |  24% | +3.28 |   0.7
+
+######## VERDICT ########
+   I1 opening-range retest: pick NAS100_USD ('break', 'gap', 'atr', 'hold') -> REAL EDGE NO, +1 R goal NO; holdout +0.167 (z +2.2, n 479), last 12 mo -0.001 (n 99)
+   I2 first-candle rule: pick NAS100_USD ('engulf', 'hold', 'gap') -> REAL EDGE NO, +1 R goal NO; holdout +0.257 (z +1.2, n 186), last 12 mo -0.114 (n 46)
+   I3 liquidity sweep: pick XAU_USD ('swing', 'ny', 'wick', '2R') -> REAL EDGE NO, +1 R goal NO; holdout -0.164 (z -0.2, n 115), last 12 mo -0.393 (n 20)
+   I4 trend-line bounce: pick XAU_USD (2, 'h4', 'sessions', 'hold') -> REAL EDGE NO, +1 R goal NO; holdout +0.035 (z +0.1, n 139), last 12 mo +0.027 (n 34)

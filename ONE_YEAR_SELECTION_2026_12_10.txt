@@ -1,0 +1,37 @@
+done NAS100_USD
+done SPX500_USD
+done US30_USD
+done gold 69 cells
+
+  year Y -> Y+1 | one-year top 5 in Y+1 | long-history top 5 in Y+1 | all cells in Y+1 | rank corr (Y vs Y+1), cells
+  2017 -> 2018   |        +0.010         |          +0.385            |      +0.013      |   +0.37, 56
+        one-year picks: NAS100 BRK VOL20, SPX500 OPEN none, SPX500 OPEN SPREAD, NAS100 BRK TREND, NAS100 BRK VOL15
+        long picks:     NAS100 OPEN none, NAS100 OPEN SPREAD, NAS100 OPEN TREND, NAS100 BRK VOL20, NAS100 BRK TREND
+  2018 -> 2019   |        +0.285         |          +0.468            |      -0.059      |   +0.32, 57
+        one-year picks: US30_U OPEN TREND, NAS100 OPEN TREND, NAS100 BRK TREND, NAS100 OPEN none, NAS100 OPEN SPREAD
+        long picks:     NAS100 OPEN TREND, NAS100 OPEN none, NAS100 OPEN VOL15, NAS100 OPEN SPREAD, NAS100 BRK TREND
+  2019 -> 2020   |        -0.030         |          +0.021            |      -0.108      |   -0.15, 55
+        one-year picks: NAS100 OPEN none, NAS100 OPEN SPREAD, NAS100 OPEN TREND, NAS100 ORB retest 0.25 END, NAS100 ORB retest 0.5 END
+        long picks:     NAS100 OPEN TREND, NAS100 OPEN none, NAS100 OPEN SPREAD, NAS100 BRK TREND, NAS100 BRK SPREAD
+  2020 -> 2021   |        +0.026         |          +0.486            |      +0.072      |   +0.04, 56
+        one-year picks: US30_U BRK DESK, US30_U ORB retest 0.5 END, US30_U ORB retest 0.25 END, NAS100 BRK VOL20, US30_U ORB plain
+        long picks:     NAS100 OPEN TREND, NAS100 OPEN none, NAS100 OPEN SPREAD, NAS100 BRK TREND, NAS100 BRK VOL20
+  2021 -> 2022   |        +0.535         |          +0.466            |      +0.148      |   +0.59, 58
+        one-year picks: NAS100 OPEN TREND, SPX500 OPEN TREND, NAS100 OPEN none, NAS100 OPEN SPREAD, SPX500 OPEN none
+        long picks:     NAS100 OPEN TREND, NAS100 OPEN none, NAS100 OPEN SPREAD, NAS100 OPEN VOL15, NAS100 BRK TREND
+  2022 -> 2023   |        -0.106         |          -0.020            |      -0.026      |   +0.32, 54
+        one-year picks: SPX500 OPEN none, SPX500 OPEN SPREAD, NAS100 OPEN TREND, NAS100 OPEN none, NAS100 OPEN SPREAD
+        long picks:     NAS100 OPEN TREND, NAS100 OPEN none, NAS100 OPEN SPREAD, NAS100 BRK TREND, NAS100 BRK SPREAD
+  2023 -> 2024   |        +0.206         |          +0.406            |      +0.068      |   +0.46, 56
+        one-year picks: NAS100 ORB retest 0.25 END, SPX500 OPEN TREND, NAS100 ORB retest 0.5 END, SPX500 BRK VOL20, SPX500 ORB plain
+        long picks:     NAS100 OPEN none, NAS100 OPEN TREND, NAS100 OPEN SPREAD, NAS100 BRK TREND, NAS100 BRK SPREAD
+  2024 -> 2025   |        +0.281         |          +0.411            |      +0.078      |   +0.49, 55
+        one-year picks: SPX500 BRK DESK, NAS100 ORB retest 0.25 END, NAS100 OPEN TREND, NAS100 OPEN none, NAS100 OPEN SPREAD
+        long picks:     NAS100 OPEN none, NAS100 OPEN TREND, NAS100 OPEN SPREAD, NAS100 BRK TREND, NAS100 ORB retest 0.25 END
+  2025 -> 2026   |        +1.231         |          +0.838            |      +0.104      |   +0.42, 57
+        one-year picks: SPX500 OPEN TREND, NAS100 OPEN TREND, SPX500 OPEN SPREAD, NAS100 OPEN SPREAD, SPX500 OPEN none
+        long picks:     NAS100 OPEN TREND, NAS100 OPEN none, NAS100 OPEN SPREAD, NAS100 BRK TREND, NAS100 BRK SPREAD
+
+  AVERAGE        |        +0.271         |          +0.384            |      +0.032      |   +0.32
+  one-year pick beat the long-history pick in 2 of 9 years; beat the all-cell average in 6 of 9
+  one-year picks that made >= +1.0 R per trade the next year: 1 of 9
