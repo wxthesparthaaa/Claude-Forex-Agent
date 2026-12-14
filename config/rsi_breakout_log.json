@@ -395,5 +395,17 @@
     "rsi": 29.67,
     "atr": 37.8429,
     "reason": "order not filled: duplicate"
+  },
+  {
+    "instrument": "NAS100_USD",
+    "bar": "2026-12-14T14:30",
+    "result": "opened",
+    "at": "2026-12-14T14:35:12.765683+00:00",
+    "direction": "LONG",
+    "rsi": 72.13,
+    "atr": 40.0071,
+    "gap": 52.2,
+    "gap_aligned": true,
+    "open_window": true
   }
 ]
