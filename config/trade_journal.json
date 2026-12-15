@@ -2246,5 +2246,37 @@
     "vol_ratio": null,
     "spread_to_stop": null,
     "target_multiple": null
+  },
+  {
+    "trade_id": "10112",
+    "instrument": "US30_USD",
+    "direction": "SHORT",
+    "units": -0.11,
+    "entry_price": 48294.8,
+    "stop_loss": 48414.0,
+    "take_profit": 47515.4,
+    "confidence_pct": 0.0,
+    "rationale": [
+      "RSI Open (forward test): RSI(14) crossed below 25 on the 2026-12-15T14:55 UTC 5-minute bar, inside the first 30 minutes of the US cash session (RSI 23.8); stop 1.5 x ATR14 (78.14); exits when RSI crosses back through 50 or at 15:55 New York"
+    ],
+    "opened_at": "2026-12-15T15:00:15.054046+00:00",
+    "account_currency": "SGD",
+    "risk_amount": 17.88797025,
+    "confidence_components": {},
+    "confidence_components_available": {},
+    "status": "OPEN",
+    "closed_at": null,
+    "exit_price": null,
+    "realized_pnl": null,
+    "pyramided": false,
+    "experiment_tag": "RSI_OPEN",
+    "parent_trade_id": null,
+    "in_liquidity_window": null,
+    "decision_entry_price": 48296.8,
+    "entry_z": 23.753915131410494,
+    "session_drift_z": null,
+    "vol_ratio": null,
+    "spread_to_stop": null,
+    "target_multiple": null
   }
 ]
