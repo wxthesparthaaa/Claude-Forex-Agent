@@ -2376,5 +2376,37 @@
     "vol_ratio": null,
     "spread_to_stop": null,
     "target_multiple": null
+  },
+  {
+    "trade_id": "10140",
+    "instrument": "SPX500_USD",
+    "direction": "SHORT",
+    "units": -0.97,
+    "entry_price": 6892.9,
+    "stop_loss": 6907.8,
+    "take_profit": 6801.3,
+    "confidence_pct": 0.0,
+    "rationale": [
+      "RSI Open (forward test): RSI(14) crossed below 25 on the 2026-12-16T14:50 UTC 5-minute bar, inside the first 30 minutes of the US cash session (RSI 23.1); stop 1.5 x ATR14 (9.26); exits when RSI crosses back through 50 or at 15:55 New York"
+    ],
+    "opened_at": "2026-12-16T14:55:09.793945+00:00",
+    "account_currency": "SGD",
+    "risk_amount": 17.729532000000003,
+    "confidence_components": {},
+    "confidence_components_available": {},
+    "status": "OPEN",
+    "closed_at": null,
+    "exit_price": null,
+    "realized_pnl": null,
+    "pyramided": false,
+    "experiment_tag": "RSI_OPEN",
+    "parent_trade_id": null,
+    "in_liquidity_window": null,
+    "decision_entry_price": 6893.9,
+    "entry_z": 23.10762704084854,
+    "session_drift_z": null,
+    "vol_ratio": null,
+    "spread_to_stop": null,
+    "target_multiple": null
   }
 ]
