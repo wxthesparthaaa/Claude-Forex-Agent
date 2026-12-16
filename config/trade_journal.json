@@ -2443,5 +2443,37 @@
     "vol_ratio": null,
     "spread_to_stop": null,
     "target_multiple": null
+  },
+  {
+    "trade_id": "10154",
+    "instrument": "SPX500_USD",
+    "direction": "LONG",
+    "units": 0.89,
+    "entry_price": 6983.6,
+    "stop_loss": 6967.5,
+    "take_profit": 7087.0,
+    "confidence_pct": 0.0,
+    "rationale": [
+      "RSI Breakout (forward test): RSI(14) crossed above 70 on the 2026-12-16T18:45 UTC 5-minute bar (RSI 72.3); stop 1.5 x ATR14 (10.39); exits when RSI crosses back through 50 or at 15:55 New York"
+    ],
+    "opened_at": "2026-12-16T18:50:07.257052+00:00",
+    "account_currency": "SGD",
+    "risk_amount": 18.197781,
+    "confidence_components": {},
+    "confidence_components_available": {},
+    "status": "OPEN",
+    "closed_at": null,
+    "exit_price": null,
+    "realized_pnl": null,
+    "pyramided": false,
+    "experiment_tag": "RSI_BREAKOUT",
+    "parent_trade_id": null,
+    "in_liquidity_window": null,
+    "decision_entry_price": 6983.1,
+    "entry_z": 72.27073524155193,
+    "session_drift_z": null,
+    "vol_ratio": null,
+    "spread_to_stop": null,
+    "target_multiple": null
   }
 ]
