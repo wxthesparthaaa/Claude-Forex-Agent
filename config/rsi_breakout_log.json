@@ -597,5 +597,15 @@
     "rsi": 71.54,
     "atr": 31.9571,
     "reason": "order not filled: duplicate"
+  },
+  {
+    "instrument": "NAS100_USD",
+    "bar": "2026-12-17T17:40",
+    "result": "skipped",
+    "at": "2026-12-17T17:45:09.249353+00:00",
+    "direction": "LONG",
+    "rsi": 70.43,
+    "atr": 30.8143,
+    "reason": "order not filled: duplicate"
   }
 ]
