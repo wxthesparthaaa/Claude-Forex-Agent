@@ -2635,5 +2635,37 @@
     "vol_ratio": null,
     "spread_to_stop": null,
     "target_multiple": null
+  },
+  {
+    "trade_id": "10190",
+    "instrument": "NAS100_USD",
+    "direction": "LONG",
+    "units": 0.21,
+    "entry_price": 26890.2,
+    "stop_loss": 26828.0,
+    "take_profit": 27320.1,
+    "confidence_pct": 0.0,
+    "rationale": [
+      "RSI Open (forward test): RSI(14) crossed above 75 on the 2026-12-17T14:40 UTC 5-minute bar, inside the first 30 minutes of the US cash session (RSI 76.7); stop 1.5 x ATR14 (42.79); exits when RSI crosses back through 50 or at 15:55 New York"
+    ],
+    "opened_at": "2026-12-17T14:45:18.044071+00:00",
+    "account_currency": "SGD",
+    "risk_amount": 18.197781,
+    "confidence_components": {},
+    "confidence_components_available": {},
+    "status": "OPEN",
+    "closed_at": null,
+    "exit_price": null,
+    "realized_pnl": null,
+    "pyramided": false,
+    "experiment_tag": "RSI_OPEN",
+    "parent_trade_id": null,
+    "in_liquidity_window": null,
+    "decision_entry_price": 26892.2,
+    "entry_z": 76.71239377242915,
+    "session_drift_z": null,
+    "vol_ratio": null,
+    "spread_to_stop": null,
+    "target_multiple": null
   }
 ]
