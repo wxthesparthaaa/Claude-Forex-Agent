@@ -2699,5 +2699,37 @@
     "vol_ratio": null,
     "spread_to_stop": null,
     "target_multiple": null
+  },
+  {
+    "trade_id": "10198",
+    "instrument": "NAS100_USD",
+    "direction": "LONG",
+    "units": 0.04,
+    "entry_price": 26987.9,
+    "stop_loss": 26705.1,
+    "take_profit": 31754.0,
+    "confidence_pct": 0.0,
+    "rationale": [
+      "NAS100 Momentum (forward test): at 10:00 New York price 27013.5 was above 26899.7; stop 0.5 x average daily range (594); exits at a half-hour check when price returns through the line, or at the close"
+    ],
+    "opened_at": "2026-12-17T15:00:13.747211+00:00",
+    "account_currency": "SGD",
+    "risk_amount": 15.484451400000001,
+    "confidence_components": {},
+    "confidence_components_available": {},
+    "status": "OPEN",
+    "closed_at": null,
+    "exit_price": null,
+    "realized_pnl": null,
+    "pyramided": false,
+    "experiment_tag": "NAS100_MOMENTUM",
+    "parent_trade_id": null,
+    "in_liquidity_window": null,
+    "decision_entry_price": 27002.1,
+    "entry_z": null,
+    "session_drift_z": null,
+    "vol_ratio": null,
+    "spread_to_stop": null,
+    "target_multiple": null
   }
 ]
