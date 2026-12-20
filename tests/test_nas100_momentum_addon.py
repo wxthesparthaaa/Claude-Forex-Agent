@@ -358,7 +358,7 @@ def test_dashboard_card_switch_scheduler_and_catch_up(tmp_path, monkeypatch):
         flask_app.start_scheduler()
     assert any(c.args[0] is flask_app.check_nas100_momentum for c in scheduler.return_value.add_job.call_args_list)
     with patch.object(flask_app, "pull_state_from_github"), patch.object(flask_app, "check_rsi_breakout"), patch.object(flask_app, "check_rsi_open"), \
-         patch.object(flask_app, "check_nas100_momentum") as check:
+         patch.object(flask_app, "check_nas100_momentum") as check, patch.object(flask_app, "check_usdjpy_breakout"):
         flask_app.catch_up_rsi_checks()
     check.assert_called_once()
 

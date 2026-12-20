@@ -177,6 +177,34 @@ class OandaClient:
         }
         return self._request("POST", f"/v3/accounts/{self.account_id}/orders", json=order)
 
+    def place_stop_entry_order(self, instrument: str, units: int, price: str, stop_loss_distance: str,
+                                take_profit_price: str, gtd_time: str) -> dict:
+        """A pending STOP entry (units > 0 buys when the ask reaches `price`, units < 0 sells when the bid reaches it), good until `gtd_time`
+        (RFC 3339 UTC). The stop-loss is attached as a distance from the real fill price and the take-profit as a price, both ON FILL, so
+        the position is broker-protected from its first moment -- the same invariant place_market_order_with_sltp keeps."""
+        order = {
+            "order": {
+                "type": "STOP",
+                "instrument": instrument,
+                "units": str(units),
+                "price": price,
+                "timeInForce": "GTD",
+                "gtdTime": gtd_time,
+                "positionFill": "DEFAULT",
+                "triggerCondition": "DEFAULT",
+                "stopLossOnFill": {"distance": stop_loss_distance},
+                "takeProfitOnFill": {"price": take_profit_price},
+            }
+        }
+        return self._request("POST", f"/v3/accounts/{self.account_id}/orders", json=order)
+
+    def get_order(self, order_id: str) -> dict:
+        """One order by id with its state (PENDING / FILLED / CANCELLED / TRIGGERED); a filled order names the trade it opened in tradeOpenedID."""
+        return self._request("GET", f"/v3/accounts/{self.account_id}/orders/{order_id}").get("order", {})
+
+    def cancel_order(self, order_id: str) -> dict:
+        return self._request("PUT", f"/v3/accounts/{self.account_id}/orders/{order_id}/cancel")
+
     def close_trade(self, trade_id: str) -> dict:
         return self._request("PUT", f"/v3/accounts/{self.account_id}/trades/{trade_id}/close")
 

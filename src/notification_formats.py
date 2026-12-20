@@ -29,7 +29,7 @@ def format_market_open_message(close_sgt) -> str:
 
 def format_scan_digest_message(scan_count: int, instruments: list, window_start_sgt=None,
                                 open_trades: list | None = None, risk_skips: list | None = None,
-                                vwap_buckets: list | None = None, rsi_stats: dict | None = None, noise_stats: dict | None = None) -> str:
+                                vwap_buckets: list | None = None, rsi_stats: dict | None = None, noise_stats: dict | None = None, breakout_stats: dict | None = None) -> str:
     """The interval scanner is deliberately silent otherwise -- only an
     actual executed trade notifies -- so this periodic digest is the only
     proof-of-life during a stretch where nothing qualified. window_start_sgt:
@@ -185,6 +185,20 @@ def format_scan_digest_message(scan_count: int, instruments: list, window_start_
         if noise_stats.get("stop_rule"):
             lines.append(f"  ⛔ {noise_stats['stop_rule']}: switch it off and review")
         base += "\n\n🧭 <b>NAS100 Momentum (forward test)</b>\n" + "\n".join(lines)
+
+    if breakout_stats:
+        n = breakout_stats["closed"]
+        decided = breakout_stats["wins"] + breakout_stats["losses"]
+        win = f", {100 * breakout_stats['wins'] / decided:.0f}% win" if decided else ""
+        r = f", mean {breakout_stats['mean_r']:+.2f} R, total {breakout_stats['total_r']:+.1f} R" if breakout_stats.get("mean_r") is not None else ""
+        lines = [
+            f"  Closed: {n} ({breakout_stats['wins']}W/{breakout_stats['losses']}L{win}), P&L {breakout_stats['pnl']:+.2f} {breakout_stats.get('currency', '')}{r}",
+            f"  Open now: {breakout_stats['open']}, opened today (UTC): {breakout_stats['opened_today']}",
+            f"  Trial: {min(n, 150)}/150 trades to the first check; the expected +0.10 R needs about 900 trades to confirm",
+        ]
+        if breakout_stats.get("stop_rule"):
+            lines.append(f"  ⛔ {breakout_stats['stop_rule']}: switch it off and review")
+        base += "\n\n🧭 <b>USD/JPY Breakout (forward test)</b>\n" + "\n".join(lines)
 
     return base
 

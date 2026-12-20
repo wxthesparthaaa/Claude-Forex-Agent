@@ -172,6 +172,9 @@ class DashboardState:
     # NAS100 Momentum (2026-12-07): a small-size forward test on the PRACTICE account only. ON by default because the user asked for it to be built switched on
     # (state saved before it existed has no value, so it takes this one); see src/nas100_momentum_addon.py for the pre-registered trial and the stop rule.
     noise_momentum_enabled: bool = True
+    # USD/JPY Breakout (2026-12-20): a small-size forward test on the PRACTICE account only. ON by default because the user asked for it to be built switched on
+    # (state saved before it existed takes this value); see src/usdjpy_breakout_addon.py for the pre-registered trial and the stop rule.
+    usdjpy_breakout_enabled: bool = True
     # VWAP Scalp's OWN daily trade cap (2026-09-03) -- separate from and
     # tighter than the shared account-wide max_trades_per_day (real
     # incident: VWAP Scalp alone burned 18 of the account's 30-trade

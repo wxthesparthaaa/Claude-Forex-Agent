@@ -48,7 +48,8 @@ def _block_real_telegram_sends():
          patch("crypto_flow_addon.send_message"), \
          patch("rsi_breakout_addon.send_message"), \
          patch("rsi_open_addon.send_message"), \
-         patch("nas100_momentum_addon.send_message"):
+         patch("nas100_momentum_addon.send_message"), \
+         patch("usdjpy_breakout_addon.send_message"):
         yield
 
 

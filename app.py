@@ -60,6 +60,7 @@ from rsi_breakout_addon import (check_rsi_breakout, RSI_BREAKOUT_TAG, STATUS as 
                                 NEW_YORK, signal_window_ok)
 from rsi_open_addon import check_rsi_open, RSI_OPEN_TAG, STATUS as RSI_OPEN_STATUS
 from nas100_momentum_addon import check_nas100_momentum, NOISE_TAG, STATUS as NOISE_STATUS
+from usdjpy_breakout_addon import check_usdjpy_breakout, BREAKOUT_TAG, STATUS as BREAKOUT_STATUS
 from risk_engine import risk_amount_for_trade
 from dashboard_state import tracked_equity
 from headline_archive import archive_headlines
@@ -79,6 +80,9 @@ app.secret_key = os.environ.get("FLASK_SECRET_KEY", "claude-forex-agent-local-de
 # dashboard) -- add one line here per notable change when it ships, and
 # a fuller problem/solution/date entry there.
 DEVELOPER_NOTES = [
+    ("2026-12-20", "New strategy, switched on: USD/JPY Breakout, a small practice forward test. Each weekday evening it takes the 20:00-23:00 New York range, places a buy "
+                    "stop above it and a sell stop below it, keeps whichever fills, and is out at 11:00 New York. It held up across 21 years of history at about +0.1 R "
+                    "per trade, so judging it takes close to 900 trades."),
     ("2026-12-07", "New strategy, switched on: NAS100 Momentum, a small practice forward test of a published intraday rule. It checks every half hour in the US "
                     "session and is out by the close. Expected edge is small, so judging it takes hundreds of trades."),
     ("2026-12-05", "New dashboard: capital, this week's gain and win rate at the top, a weekly gain chart, one switch per strategy with its own record, "
@@ -483,6 +487,7 @@ STRATEGY_SWITCHES = [
     ("rsi_breakout_enabled", "RSI Breakout", RSI_BREAKOUT_TAG, "Follows 5-minute momentum: buys when RSI crosses above 70, sells below 30. SPX500, NAS100 and US30 during the US session.", True),
     ("rsi_open_enabled", "RSI Open", RSI_OPEN_TAG, "The same idea in the first 30 minutes of the US session only, with stricter lines (75 / 25). Often adds to a trade RSI Breakout already holds.", True),
     ("noise_momentum_enabled", "NAS100 Momentum", NOISE_TAG, "Checks NAS100 every half hour from 10:00 New York: buys when price breaks above its usual range for that time of day, sells below it, and is out by the close. About 4 trades a week.", True),
+    ("usdjpy_breakout_enabled", "USD/JPY Breakout", BREAKOUT_TAG, "Each weekday evening, places orders just above and below the 20:00-23:00 New York USD/JPY range and keeps whichever one the price breaks first; out at 11:00 New York. About 5 trades a week, small edge.", True),
     ("vwap_scalp_enabled", "VWAP Scalp", VWAP_SCALP_TAG, "Fades a stretched move from the session average. Did not pass the evidence bar.", False),
     ("crypto_flow_enabled", "Crypto Flow", CRYPTO_FLOW_TAG, "Small one-day crypto experiment, about 1-2 trades a week. Unproven.", False),
 ]
@@ -500,7 +505,7 @@ def _record(journal: list, tags) -> dict:
 
 
 def _strategy_cards(state, journal: list) -> list:
-    checks = {"rsi_breakout_enabled": RSI_BREAKOUT_STATUS, "rsi_open_enabled": RSI_OPEN_STATUS, "noise_momentum_enabled": NOISE_STATUS}
+    checks = {"rsi_breakout_enabled": RSI_BREAKOUT_STATUS, "rsi_open_enabled": RSI_OPEN_STATUS, "noise_momentum_enabled": NOISE_STATUS, "usdjpy_breakout_enabled": BREAKOUT_STATUS}
     return [{"field": field, "name": name, "rule": rule, "main": main, "enabled": bool(getattr(state, field)),
              "record": _record(journal, {tag}), "last_check": checks[field].lines() if field in checks else []}
             for field, name, tag, rule, main in STRATEGY_SWITCHES]
@@ -1062,7 +1067,7 @@ def catch_up_rsi_checks():
         pull_state_from_github()
     except Exception as e:
         print(f"WARNING: catch-up: pull_state_from_github failed, continuing with local state: {e}", flush=True)
-    for name, fn in (("RSI Breakout", check_rsi_breakout), ("RSI Open", check_rsi_open), ("NAS100 Momentum", check_nas100_momentum)):
+    for name, fn in (("RSI Breakout", check_rsi_breakout), ("RSI Open", check_rsi_open), ("NAS100 Momentum", check_nas100_momentum), ("USD/JPY Breakout", check_usdjpy_breakout)):
         try:
             fn()
         except Exception as e:
@@ -1127,6 +1132,8 @@ def start_scheduler():
     scheduler.add_job(check_rsi_open, rsi_bar_close_trigger(), misfire_grace_time=30, coalesce=True)
     # NAS100 Momentum (on by default, practice account only): decides at 10:00, 10:30 ... 15:30 New York and closes at 16:00; same bar-close timing.
     scheduler.add_job(check_nas100_momentum, rsi_bar_close_trigger(), misfire_grace_time=30, coalesce=True)
+    # USD/JPY Breakout (on by default, practice account only): every minute at second 10, but no price requests unless it is 23:00-23:10 New York on a trading evening or it holds orders / a position.
+    scheduler.add_job(check_usdjpy_breakout, CronTrigger(minute="*", second=10, timezone=timezone.utc), misfire_grace_time=30, coalesce=True, max_instances=1)
     # One-off catch-up check 60 seconds after boot for the two RSI add-ons (see catch_up_rsi_checks); misfire_grace_time keeps it from being dropped if the scheduler is briefly busy.
     scheduler.add_job(catch_up_rsi_checks, DateTrigger(run_date=now + timedelta(seconds=60)), misfire_grace_time=180)
     # Headline archive (read-only research data, no trading effect): hourly, collects market headlines from Finnhub and public RSS feeds into config/headline_archive.json
