@@ -43,7 +43,7 @@
   "last_review_date": "2026-12-19",
   "last_health_check_date": "2026-12-18",
   "last_reflection_sent_at": "2026-12-18T22:00:12.165067+00:00",
-  "last_market_status": "closed",
+  "last_market_status": "open",
   "last_market_status_sent_at": "2026-12-18T22:00:04.818984+00:00",
   "peak_tracked_equity": 5859.0896,
   "friday_preclose_cancel_enabled": false,
@@ -64,5 +64,5 @@
   "vwap_scalp_global_cooldown_minutes_min": 20,
   "vwap_scalp_global_cooldown_minutes_max": 120,
   "vwap_scalp_global_cooldown_minutes_step": 20,
-  "last_process_heartbeat_at": "2026-12-20T21:57:48.164372+00:00"
+  "last_process_heartbeat_at": "2026-12-20T22:02:48.163775+00:00"
 }
