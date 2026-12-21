@@ -28,5 +28,13 @@
     "buy_order": "10281",
     "sell_order": "10282",
     "exit_at": "2026-12-21T16:00:00+00:00"
+  },
+  {
+    "instrument": "USD_JPY",
+    "bar": "2026-12-20",
+    "result": "filled",
+    "at": "2026-12-21T04:58:14.868018+00:00",
+    "direction": "LONG",
+    "trade_id": "10283"
   }
 ]
