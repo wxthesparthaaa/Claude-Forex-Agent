@@ -31,8 +31,8 @@
   "last_nightly_equity": null,
   "week_start_equity": null,
   "strategy_starting_capital": 5000.0,
-  "strategy_realized_pnl": 844.9042000000001,
-  "last_review_timestamp": "2026-12-18T22:00:10.273190+00:00",
+  "strategy_realized_pnl": 779.0898000000001,
+  "last_review_timestamp": "2026-12-21T17:02:48.163866+00:00",
   "week_start_timestamp": "2026-12-18T22:00:10.273190+00:00",
   "capital_reset_at": "2026-12-05T14:32:19.378742+00:00",
   "scan_digest_interval_minutes": 180,
@@ -64,5 +64,5 @@
   "vwap_scalp_global_cooldown_minutes_min": 20,
   "vwap_scalp_global_cooldown_minutes_max": 120,
   "vwap_scalp_global_cooldown_minutes_step": 20,
-  "last_process_heartbeat_at": "2026-12-21T16:57:48.158997+00:00"
+  "last_process_heartbeat_at": "2026-12-21T17:02:48.160572+00:00"
 }
