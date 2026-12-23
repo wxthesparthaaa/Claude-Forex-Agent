@@ -163,5 +163,16 @@
     "atr": 54.9357,
     "gap": 142.2,
     "gap_aligned": false
+  },
+  {
+    "instrument": "NAS100_USD",
+    "bar": "2026-12-23T14:40",
+    "result": "opened",
+    "at": "2026-12-23T14:45:18.709162+00:00",
+    "direction": "LONG",
+    "rsi": 76.3,
+    "atr": 47.7143,
+    "gap": -50.6,
+    "gap_aligned": false
   }
 ]
