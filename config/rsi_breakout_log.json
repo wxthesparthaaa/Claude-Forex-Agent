@@ -747,5 +747,17 @@
     "rsi": 71.22,
     "atr": 53.3286,
     "reason": "order not filled: duplicate"
+  },
+  {
+    "instrument": "SPX500_USD",
+    "bar": "2026-12-23T17:40",
+    "result": "opened",
+    "at": "2026-12-23T17:45:13.106271+00:00",
+    "direction": "LONG",
+    "rsi": 73.42,
+    "atr": 4.2786,
+    "gap": -1.9,
+    "gap_aligned": false,
+    "open_window": false
   }
 ]
