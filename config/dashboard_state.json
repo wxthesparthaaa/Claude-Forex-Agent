@@ -64,5 +64,5 @@
   "vwap_scalp_global_cooldown_minutes_min": 20,
   "vwap_scalp_global_cooldown_minutes_max": 120,
   "vwap_scalp_global_cooldown_minutes_step": 20,
-  "last_process_heartbeat_at": "2026-12-23T07:07:48.159352+00:00"
+  "last_process_heartbeat_at": "2026-12-23T07:12:48.159242+00:00"
 }
