@@ -39,7 +39,7 @@
   "interval_scan_count_since_digest": 0,
   "interval_scanned_instruments_since_digest": [],
   "risk_limit_skips_since_digest": [],
-  "last_scan_digest_sent_at": "2026-12-23T23:07:48.158669+00:00",
+  "last_scan_digest_sent_at": "2026-12-24T02:12:48.158427+00:00",
   "last_review_date": "2026-12-24",
   "last_health_check_date": "2026-12-23",
   "last_reflection_sent_at": "2026-12-18T22:00:12.165067+00:00",
