@@ -30,7 +30,7 @@ discovery aligned +0.029 vs all +0.034 (implied non-aligned +0.04). It was NOT c
 CLOSED trades, aligned mean R minus non-aligned mean R is at least 2 standard errors above 0; at about 2.7 + 1.5 trades a week that is roughly 75 weeks, so this is a slow test; rsi_open_gap_stats() computes it.
 
 MECHANICS: runs 5, 20 and 50 seconds after every 5-minute bar close (5 s since 2026-12-10, 20 and 50 s since 2026-12-05), and does nothing (no API calls) outside 09:30-10:10 New York unless one of its positions is open. Sized at 25% of
-the app's normal risk per trade (RISK_FRACTION; Half size mode applies on top), a take-profit 10 ATR away (the app requires one on every order), the usual risk gates apply.
+the app's normal risk per trade (RISK_FRACTION; Half size mode applies on top), a take-profit 100 ATR away, 10 ATR until 2026-12-26 (the app requires one on every order), the usual risk gates apply.
 Needs the toggle ON and autopilot active. Journal tag RSI_OPEN, own log config/rsi_open_log.json, own Telegram messages.
 """
 from __future__ import annotations

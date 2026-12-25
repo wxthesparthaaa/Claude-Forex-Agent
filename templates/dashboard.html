@@ -100,6 +100,10 @@
     .row { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 0; border-top: 1px solid var(--line-soft); }
     .row .hint { color: var(--ink-3); font-size: .79rem; }
     .field { padding: 12px 0; border-top: 1px solid var(--line-soft); }
+    .field .hint { color: var(--ink-3); font-size: .79rem; }
+    .row:has(input:not(:checked)) + .field.depends { display: none; }
+    details.unused { border-top: 1px solid var(--line-soft); }
+    details.unused > summary { padding: 12px 0; font-weight: 500; color: var(--ink-3); font-size: .88rem; }
     .out-of-range { color: var(--down); font-size: .8rem; }
 
     .banner { padding: 12px 16px; border-radius: 10px; margin: 0 0 14px; border: 1px solid; font-size: .88rem; }
@@ -275,79 +279,100 @@
 
   <h2>More</h2>
   <details class="panel" id="advanced">
-    <summary>Safety limits and settings</summary>
+    <summary>Safety limits</summary>
     <form method="post" action="/settings" class="body">
-      <div class="row">
-        <div><div>Half size mode</div><div class="hint">Halves the money risked on every trade.</div></div>
-        <label class="switch"><input type="checkbox" name="half_size_mode_enabled" {{ 'checked' if risk_config.half_size_mode_enabled }}><span class="track"></span></label>
-      </div>
       <div class="field">
-        <label>Risk per trade: <b id="riskVal">{{ risk_config.risk_per_trade_pct }}</b>%
-          <input type="range" name="risk_per_trade_pct" min="1" max="2" step="0.1" value="{{ risk_config.risk_per_trade_pct }}" oninput="riskVal.textContent = this.value"></label>
+        <label>Risk per trade: <b id="riskNow"></b>
+          <input type="range" name="risk_per_trade_pct" min="1" max="2" step="0.1" value="{{ risk_config.risk_per_trade_pct }}"></label>
+        <div class="hint">What you lose if a trade hits its stop-loss.</div>
       </div>
       <div class="row">
-        <div><div>Close everything before the weekend</div><div class="hint">10 minutes before Friday's close.</div></div>
-        <label class="switch"><input type="checkbox" name="friday_preclose_cancel_enabled" {{ 'checked' if friday_preclose_cancel_enabled }}><span class="track"></span></label>
+        <div><div>Half size</div><div class="hint">Cuts the risk per trade in half.</div></div>
+        <label class="switch"><input type="checkbox" name="half_size_mode_enabled" {{ 'checked' if risk_config.half_size_mode_enabled }} aria-label="Half size"><span class="track"></span></label>
       </div>
       <div class="row">
-        <div><div>Daily loss limit</div><div class="hint">Stops new trades for the day.</div></div>
-        <label class="switch"><input type="checkbox" name="daily_loss_limit_enabled" {{ 'checked' if risk_config.daily_loss_limit_enabled }}><span class="track"></span></label>
+        <div><div>Stop after a big fall</div><div class="hint">No new trades once your capital falls too far below its highest point. You are {{ "%.1f"|format(drawdown_now_pct) }}% below the peak of {{ "{:,.0f}".format(peak_equity) }} {{ account_currency }} now. Reset capital to start again.</div></div>
+        <label class="switch"><input type="checkbox" name="max_drawdown_enabled" {{ 'checked' if risk_config.max_drawdown_enabled }} aria-label="Stop after a big fall"><span class="track"></span></label>
       </div>
-      <div class="field">
-        <label>Daily limit: -<b id="dailyVal">{{ risk_config.max_daily_loss_pct }}</b>%
+      <div class="field depends">
+        <label>Stop after a <b id="ddVal">{{ risk_config.max_drawdown_pct|round|int }}</b>% fall, at about <b id="ddAt"></b> {{ account_currency }}
+          <input type="range" name="max_drawdown_pct" min="{{ risk_config.max_drawdown_pct_min }}" max="{{ risk_config.max_drawdown_pct_max }}" step="1" value="{{ risk_config.max_drawdown_pct }}"></label>
+      </div>
+      <div class="row">
+        <div><div>Pause after a bad day</div><div class="hint">No more new trades that day.</div></div>
+        <label class="switch"><input type="checkbox" name="daily_loss_limit_enabled" {{ 'checked' if risk_config.daily_loss_limit_enabled }} aria-label="Pause after a bad day"><span class="track"></span></label>
+      </div>
+      <div class="field depends">
+        <label>Pause after losing <b id="dailyVal">{{ risk_config.max_daily_loss_pct|round|int }}</b>% in one day
           <input type="range" name="max_daily_loss_pct" min="{{ risk_config.max_daily_loss_pct_min }}" max="{{ risk_config.max_daily_loss_pct_max }}" step="1" value="{{ risk_config.max_daily_loss_pct }}" oninput="dailyVal.textContent = this.value"></label>
       </div>
       <div class="row">
-        <div><div>Drawdown breaker</div><div class="hint">Now {{ "%.1f"|format(drawdown_now_pct) }}% below the {{ "{:,.0f}".format(peak_equity) }} peak. Only a capital reset clears it.</div></div>
-        <label class="switch"><input type="checkbox" name="max_drawdown_enabled" {{ 'checked' if risk_config.max_drawdown_enabled }}><span class="track"></span></label>
-      </div>
-      <div class="field">
-        <label>Stop at -<b id="ddVal">{{ risk_config.max_drawdown_pct }}</b>% from the peak
-          <input type="range" name="max_drawdown_pct" min="{{ risk_config.max_drawdown_pct_min }}" max="{{ risk_config.max_drawdown_pct_max }}" step="1" value="{{ risk_config.max_drawdown_pct }}" oninput="ddVal.textContent = this.value"></label>
-      </div>
-      <div class="field">
-        <label>Trades per day, whole account: <b id="tradesVal">{{ risk_config.max_trades_per_day }}</b>
-          <input type="range" name="max_trades_per_day" min="{{ risk_config.max_trades_per_day_min }}" max="{{ risk_config.max_trades_per_day_max }}" step="1" value="{{ risk_config.max_trades_per_day }}" oninput="tradesVal.textContent = this.value"></label>
-      </div>
-      <div class="row">
-        <div><div>RSI Open: skip trades against the overnight gap</div><div class="hint">Off collects evidence on both kinds.</div></div>
-        <label class="switch"><input type="checkbox" name="rsi_open_gap_filter_enabled" {{ 'checked' if rsi_open_gap_filter_enabled }}><span class="track"></span></label>
-      </div>
-      <div class="row">
-        <div><div>VWAP Scalp: daily trade cap</div><div class="hint">Only matters while VWAP Scalp is on.</div></div>
-        <label class="switch"><input type="checkbox" name="vwap_scalp_daily_cap_enabled" {{ 'checked' if vwap_scalp_daily_cap_enabled }}><span class="track"></span></label>
-      </div>
-      <div class="field">
-        <label>VWAP trades per day: <b id="vwapVal">{{ vwap_scalp_max_trades_per_day }}</b>
-          <input type="range" name="vwap_scalp_max_trades_per_day" min="{{ vwap_scalp_max_trades_per_day_min }}" max="{{ vwap_scalp_max_trades_per_day_max }}" step="1" value="{{ vwap_scalp_max_trades_per_day }}" oninput="vwapVal.textContent = this.value"></label>
-      </div>
-      <div class="field">
-        <label>VWAP cooldown: <b id="coolVal">{{ vwap_scalp_global_cooldown_label }}</b>
-          <input type="range" name="vwap_scalp_global_cooldown_minutes" min="{{ vwap_scalp_global_cooldown_minutes_min }}" max="{{ vwap_scalp_global_cooldown_minutes_max }}" step="{{ vwap_scalp_global_cooldown_minutes_step }}" value="{{ vwap_scalp_global_cooldown_minutes }}" oninput="coolVal.textContent = this.value + ' min'"></label>
-      </div>
-      <div class="row">
-        <div><div>VWAP Scalp: 3x target experiment</div></div>
-        <label class="switch"><input type="checkbox" name="vwap_scalp_target_multiple_enabled" {{ 'checked' if vwap_scalp_target_multiple_enabled }}><span class="track"></span></label>
-      </div>
-      <div class="row">
-        <div>Telegram "still scanning" check-in</div>
-        <select name="scan_digest_interval_minutes" aria-label="Check-in interval">
-          {% for value, text in [(0, 'Off'), (60, '1 hr'), (120, '2 hr'), (180, '3 hr'), (240, '4 hr'), (360, '6 hr')] %}
+        <div>Telegram "still running" message</div>
+        <select name="scan_digest_interval_minutes" aria-label="Message interval">
+          {% for value, text in [(0, 'Off'), (60, 'Every hour'), (120, 'Every 2 hours'), (180, 'Every 3 hours'), (240, 'Every 4 hours'), (360, 'Every 6 hours')] %}
             <option value="{{ value }}" {{ 'selected' if scan_digest_interval_minutes == value }}>{{ text }}</option>
           {% endfor %}
         </select>
       </div>
-      <div class="row">
-        <div><div>Mode</div><div class="hint">Real money also needs OANDA_ENV=live on the server.</div></div>
-        <select name="mode" aria-label="Mode">
-          <option value="demo" {{ 'selected' if mode == 'demo' }}>Demo</option>
-          <option value="actual" {{ 'selected' if mode == 'actual' }}>Actual</option>
-        </select>
-      </div>
-      {% for warning in out_of_range_warnings %}<p class="out-of-range">{{ warning }}</p>{% endfor %}
-      <div class="save-row"><button class="btn" type="submit" data-busy="Saving...">Save settings</button></div>
+
+      <details class="unused">
+        <summary>Not needed for your current strategies</summary>
+        <div class="row">
+          <div><div>Close everything before the weekend</div><div class="hint">Your strategies already close the same day.</div></div>
+          <label class="switch"><input type="checkbox" name="friday_preclose_cancel_enabled" {{ 'checked' if friday_preclose_cancel_enabled }} aria-label="Close before the weekend"><span class="track"></span></label>
+        </div>
+        <div class="field">
+          <label>Most trades in a day: <b id="tradesVal">{{ risk_config.max_trades_per_day }}</b>
+            <input type="range" name="max_trades_per_day" min="{{ risk_config.max_trades_per_day_min }}" max="{{ risk_config.max_trades_per_day_max }}" step="1" value="{{ risk_config.max_trades_per_day }}" oninput="tradesVal.textContent = this.value"></label>
+        </div>
+        <div class="row">
+          <div><div>RSI Open: skip trades against the overnight gap</div><div class="hint">Leave off. It is still being measured.</div></div>
+          <label class="switch"><input type="checkbox" name="rsi_open_gap_filter_enabled" {{ 'checked' if rsi_open_gap_filter_enabled }} aria-label="Overnight gap filter"><span class="track"></span></label>
+        </div>
+        <div class="row">
+          <div><div>VWAP Scalp: daily trade cap</div><div class="hint">The four VWAP settings only matter if VWAP Scalp is on.</div></div>
+          <label class="switch"><input type="checkbox" name="vwap_scalp_daily_cap_enabled" {{ 'checked' if vwap_scalp_daily_cap_enabled }} aria-label="VWAP daily limit"><span class="track"></span></label>
+        </div>
+        <div class="field">
+          <label>VWAP trades per day: <b id="vwapVal">{{ vwap_scalp_max_trades_per_day }}</b>
+            <input type="range" name="vwap_scalp_max_trades_per_day" min="{{ vwap_scalp_max_trades_per_day_min }}" max="{{ vwap_scalp_max_trades_per_day_max }}" step="1" value="{{ vwap_scalp_max_trades_per_day }}" oninput="vwapVal.textContent = this.value"></label>
+        </div>
+        <div class="field">
+          <label>VWAP wait between trades: <b id="coolVal">{{ vwap_scalp_global_cooldown_label }}</b>
+            <input type="range" name="vwap_scalp_global_cooldown_minutes" min="{{ vwap_scalp_global_cooldown_minutes_min }}" max="{{ vwap_scalp_global_cooldown_minutes_max }}" step="{{ vwap_scalp_global_cooldown_minutes_step }}" value="{{ vwap_scalp_global_cooldown_minutes }}" oninput="coolVal.textContent = this.value + ' min'"></label>
+        </div>
+        <div class="row">
+          <div>VWAP Scalp: 3x target test</div>
+          <label class="switch"><input type="checkbox" name="vwap_scalp_target_multiple_enabled" {{ 'checked' if vwap_scalp_target_multiple_enabled }}><span class="track"></span></label>
+        </div>
+        <div class="row">
+          <div><div>Account label</div><div class="hint">A label only. Real money also needs a server setting.</div></div>
+          <select name="mode" aria-label="Account label">
+            <option value="demo" {{ 'selected' if mode == 'demo' }}>Demo</option>
+            <option value="actual" {{ 'selected' if mode == 'actual' }}>Actual</option>
+          </select>
+        </div>
+      </details>
+      <div class="save-row"><button class="btn" type="submit" data-busy="Saving...">Save</button></div>
     </form>
   </details>
+  <script>
+    // Show what the sliders mean in real numbers. The strategies risk a quarter of the saved "risk per trade" figure.
+    (function () {
+      var form = document.querySelector('#advanced form');
+      var capital = {{ strategy_capital|tojson }}, peak = {{ peak_equity|tojson }}, currency = {{ account_currency|tojson }};
+      function show() {
+        var pct = form.risk_per_trade_pct.value * 0.25 * (form.half_size_mode_enabled.checked ? 0.5 : 1);
+        document.getElementById('riskNow').textContent = pct.toFixed(2) + '% (about ' + Math.round(capital * pct / 100) + ' ' + currency + ')';
+        var fall = form.max_drawdown_pct.value;
+        document.getElementById('ddVal').textContent = Math.round(fall);
+        document.getElementById('ddAt').textContent = Math.round(peak * (1 - fall / 100)).toLocaleString('en-US');
+      }
+      form.addEventListener('input', show);
+      form.addEventListener('change', show);
+      show();
+    })();
+  </script>
 
   <details class="panel" id="notes" style="margin-top:14px;">
     <summary>Developer notes</summary>

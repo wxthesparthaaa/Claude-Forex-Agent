@@ -80,6 +80,8 @@ app.secret_key = os.environ.get("FLASK_SECRET_KEY", "claude-forex-agent-local-de
 # dashboard) -- add one line here per notable change when it ships, and
 # a fuller problem/solution/date entry there.
 DEVELOPER_NOTES = [
+    ("2026-12-26", "Simpler safety limits panel: the settings that matter to the running strategies are shown in plain words, the rest are folded away. "
+                    "RSI take-profit moved from 10 to 100 ATR so it no longer cuts winning trades short."),
     ("2026-12-20", "New strategy, switched on: USD/JPY Breakout, a small practice forward test. Each weekday evening it takes the 20:00-23:00 New York range, places a buy "
                     "stop above it and a sell stop below it, keeps whichever fills, and is out at 11:00 New York. It held up across 21 years of history at about +0.1 R "
                     "per trade, so judging it takes close to 900 trades."),

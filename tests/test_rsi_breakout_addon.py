@@ -231,7 +231,7 @@ def test_open_position_sizes_small_stops_at_1_5_atr_and_tags_the_trade():
     assert captured["experiment_tag"] == rb.RSI_BREAKOUT_TAG and captured["direction"] == "LONG"
     assert abs(captured["entry_price"] - 7176.6) < 1e-9                                  # a long fills on the ask
     assert abs(captured["stop_loss"] - (7176.6 - 1.5 * 9.0)) < 0.051                     # 1.5 ATR below, rounded to 0.1
-    assert abs(captured["take_profit"] - (7176.6 + 10 * 9.0)) < 0.051
+    assert abs(captured["take_profit"] - (7176.6 + 100 * 9.0)) < 0.051                     # far enough never to be hit
     # budget = 368 x 1.5% x 0.5 (half size) x 0.25 = 0.69 SGD; one unit risks 13.5 x 1.3 = 17.55 -> 0.03 units (0.01 step)
     assert 0.0 < captured["units"] <= 0.04
     assert captured["units"] * 13.5 * 1.3 <= 0.69 + 1e-9 or captured["units"] == 0.01

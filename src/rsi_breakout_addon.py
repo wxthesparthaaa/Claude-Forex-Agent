@@ -28,7 +28,7 @@ MECHANICS (fixed here, not tuned):
     on a weekday (so the entry bar is still inside the session), and the bar closed no more than 8 minutes ago (otherwise the entry would be late; a
     stale bar also means the market is shut). Each (instrument, bar) is acted on once, whatever happens (the log), except that an order that FAILED to
     reach OANDA is retried on the next tick (up to 3 attempts) while the bar is still fresh.
-  * Entry at the live ask (long) / bid (short); stop 1.5 x ATR14 beyond it; a take-profit 10 ATR away (the app requires one on every order; the research
+  * Entry at the live ask (long) / bid (short); stop 1.5 x ATR14 beyond it; a take-profit 100 ATR away (10 ATR until 2026-12-26, when it turned out to be hit and to cut winners short: LIVE_REVIEW_2026_12_25.md; the app requires one on every order; the research
     had none and this is far beyond any normal move). One position per index; the usual risk gates (heat, trades per day, daily loss) apply.
   * Sized at 25% of the app's normal risk per trade (RISK_FRACTION; Half size mode applies on top), in the instrument's own unit step (0.01 units).
     A trade may be rounded UP to the smallest tradeable size as long as it never risks more than one normal trade.
@@ -67,7 +67,7 @@ import os
 RSI_BREAKOUT_TAG = "RSI_BREAKOUT"
 INSTRUMENTS = ["SPX500_USD", "NAS100_USD", "US30_USD"]
 RSI_N, RSI_HIGH, RSI_LOW, RSI_EXIT, ATR_N = 14, 70.0, 30.0, 50.0, 14
-STOP_ATR, TARGET_ATR = 1.5, 10.0
+STOP_ATR, TARGET_ATR = 1.5, 100.0        # the target is only there because every order needs one; 100 ATR is meant never to be hit (was 10 until 2026-12-26)
 BAR_MINUTES = 5
 HISTORY_BARS = 300
 SIGNAL_MAX_AGE_MINUTES = 8          # the signal bar must have closed this recently
