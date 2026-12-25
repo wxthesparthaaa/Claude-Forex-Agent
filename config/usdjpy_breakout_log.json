@@ -160,5 +160,12 @@
     "result": "retry",
     "at": "2026-12-25T04:03:10.632360+00:00",
     "reason": "TransientSkip: the evening's range bars are not all available yet"
+  },
+  {
+    "instrument": "USD_JPY",
+    "bar": "2026-12-24",
+    "result": "skipped",
+    "at": "2026-12-25T04:04:10.534325+00:00",
+    "reason": "TransientSkip: the evening's range bars are not all available yet"
   }
 ]
