@@ -44,7 +44,7 @@
   "last_health_check_date": "2026-12-25",
   "last_reflection_sent_at": "2026-12-18T22:00:12.165067+00:00",
   "last_market_status": "closed",
-  "last_market_status_sent_at": "2026-12-20T22:02:48.157757+00:00",
+  "last_market_status_sent_at": "2026-12-25T22:00:04.457022+00:00",
   "peak_tracked_equity": 6017.9683,
   "friday_preclose_cancel_enabled": false,
   "last_friday_preclose_cancel_at": "2026-12-04T17:00:00-05:00",
