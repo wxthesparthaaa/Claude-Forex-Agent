@@ -167,5 +167,21 @@
     "result": "skipped",
     "at": "2026-12-25T04:04:10.534325+00:00",
     "reason": "TransientSkip: the evening's range bars are not all available yet"
+  },
+  {
+    "instrument": "USD_JPY",
+    "bar": "2026-12-27",
+    "result": "placed",
+    "at": "2026-12-28T04:00:14.243566+00:00",
+    "high": 162.289,
+    "low": 161.896,
+    "width": 0.393,
+    "units": 7163.0,
+    "risk_amount": 22.565964985410588,
+    "conversion_rate": 0.008016160579728733,
+    "account_currency": "SGD",
+    "buy_order": "10471",
+    "sell_order": "10472",
+    "exit_at": "2026-12-28T16:00:00+00:00"
   }
 ]
