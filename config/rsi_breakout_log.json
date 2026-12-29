@@ -891,5 +891,17 @@
     "gap": -28.6,
     "gap_aligned": false,
     "open_window": true
+  },
+  {
+    "instrument": "US30_USD",
+    "bar": "2026-12-29T14:50",
+    "result": "opened",
+    "at": "2026-12-29T14:55:14.539565+00:00",
+    "direction": "LONG",
+    "rsi": 70.02,
+    "atr": 34.7286,
+    "gap": -28.6,
+    "gap_aligned": false,
+    "open_window": true
   }
 ]
