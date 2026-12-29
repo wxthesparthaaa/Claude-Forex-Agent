@@ -3916,17 +3916,18 @@
     "take_profit": 166.037,
     "confidence_pct": 0.0,
     "rationale": [
-      "USD/JPY Breakout (forward test): price broke above the 20:00-23:00 New York range (162.593 - 162.757); stop one range width away; out at 11:00 New York"
+      "USD/JPY Breakout (forward test): price broke above the 20:00-23:00 New York range (162.593 - 162.757); stop one range width away; out at 11:00 New York",
+      "Closed on OANDA -- its own stop-loss or take-profit fired (not closed by any feature module). P&L -23.12."
     ],
     "opened_at": "2026-12-29T05:40:10.975555+00:00",
     "account_currency": "SGD",
     "risk_amount": 22.622543024549934,
     "confidence_components": {},
     "confidence_components_available": {},
-    "status": "OPEN",
-    "closed_at": null,
-    "exit_price": null,
-    "realized_pnl": null,
+    "status": "FAILED",
+    "closed_at": "2026-12-29T08:20:53.653721+00:00",
+    "exit_price": 162.591,
+    "realized_pnl": -23.1171,
     "pyramided": false,
     "experiment_tag": "USDJPY_BREAKOUT",
     "parent_trade_id": null,
