@@ -3938,5 +3938,37 @@
     "vol_ratio": null,
     "spread_to_stop": null,
     "target_multiple": null
+  },
+  {
+    "trade_id": "10504",
+    "instrument": "US30_USD",
+    "direction": "LONG",
+    "units": 0.39,
+    "entry_price": 50580.1,
+    "stop_loss": 50532.8,
+    "take_profit": 53531.4,
+    "confidence_pct": 0.0,
+    "rationale": [
+      "RSI Breakout (forward test): RSI(14) crossed above 70 on the 2026-12-29T14:40 UTC 5-minute bar (RSI 72.7); stop 1.5 x ATR14 (29.54); exits when RSI crosses back through 50 or at 15:55 New York"
+    ],
+    "opened_at": "2026-12-29T14:45:10.045326+00:00",
+    "account_currency": "SGD",
+    "risk_amount": 22.623784500000003,
+    "confidence_components": {},
+    "confidence_components_available": {},
+    "status": "OPEN",
+    "closed_at": null,
+    "exit_price": null,
+    "realized_pnl": null,
+    "pyramided": false,
+    "experiment_tag": "RSI_BREAKOUT",
+    "parent_trade_id": null,
+    "in_liquidity_window": null,
+    "decision_entry_price": 50577.1,
+    "entry_z": 72.66855695503034,
+    "session_drift_z": null,
+    "vol_ratio": null,
+    "spread_to_stop": null,
+    "target_multiple": null
   }
 ]
