@@ -4135,5 +4135,37 @@
     "vol_ratio": null,
     "spread_to_stop": null,
     "target_multiple": null
+  },
+  {
+    "trade_id": "10546",
+    "instrument": "USD_JPY",
+    "direction": "SHORT",
+    "units": -18268.0,
+    "entry_price": 162.634,
+    "stop_loss": 162.786,
+    "take_profit": 159.602,
+    "confidence_pct": 0.0,
+    "rationale": [
+      "USD/JPY Breakout (forward test): price broke below the 20:00-23:00 New York range (162.642 - 162.794); stop one range width away; out at 11:00 New York"
+    ],
+    "opened_at": "2026-12-30T04:21:11.583772+00:00",
+    "account_currency": "SGD",
+    "risk_amount": 22.193470007595238,
+    "confidence_components": {},
+    "confidence_components_available": {},
+    "status": "OPEN",
+    "closed_at": null,
+    "exit_price": null,
+    "realized_pnl": null,
+    "pyramided": false,
+    "experiment_tag": "USDJPY_BREAKOUT",
+    "parent_trade_id": null,
+    "in_liquidity_window": true,
+    "decision_entry_price": 162.642,
+    "entry_z": null,
+    "session_drift_z": null,
+    "vol_ratio": null,
+    "spread_to_stop": null,
+    "target_multiple": null
   }
 ]
